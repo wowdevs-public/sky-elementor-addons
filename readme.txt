@@ -249,7 +249,7 @@ Through the Patchstack Vulnerability Disclosure Program. The Patchstack team val
 [https://skyaddons.com/docs/sky-addons/](https://skyaddons.com/docs/sky-addons/)
 
 = How do I get support? =
-Ask on the WordPress.org support forum, or contact us at https://wowdevs.com/support/
+https://wordpress.org/support/plugin/sky-elementor-addons/#new-topic-0
 
 = How can I contribute? =
 Development happens on GitHub: [Sky Addons repository](https://github.com/wowdevs-public/sky-elementor-addons).
