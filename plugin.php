@@ -87,7 +87,12 @@ class Sky_Addons_Plugin {
 			do_action( 'skyaddons_loaded' );
 			self::$_instance->add_actions();
 			self::$_instance->includes();
-			self::$_instance->wpml_compatibility()->init();
+
+			// WPML String Translation only; nothing WPML-related loads without it.
+			if ( defined( 'WPML_ST_VERSION' ) ) {
+				require_once SKY_ADDONS_INC_PATH . 'class-wpml-init.php';
+				self::$_instance->wpml_compatibility()->init();
+			}
 		}
 
 		return self::$_instance;
@@ -135,20 +140,41 @@ class Sky_Addons_Plugin {
 		}
 
 		/**
+		 * Starter Sites (one-click full website import)
+		 */
+		require_once SKY_ADDONS_INC_PATH . 'starter-sites/index.php';
+
+		/**
 		 * Themes Builder
 		 */
 		require_once SKY_ADDONS_INC_PATH . 'theme-builder/class-theme-builder.php';
+
+		// A template that (via Sky widgets) shows itself again renders nothing instead of a fatal.
+		require_once SKY_ADDONS_INC_PATH . 'class-template-recursion-guard.php';
+		\Sky_Addons\Includes\Template_Recursion_Guard::init();
+
+		/**
+		 * Atomic (Elementor V4) styles for templates Sky renders.
+		 * Feature-detected: does nothing on Elementor without the atomic module.
+		 */
+		require_once SKY_ADDONS_INC_PATH . 'atomic/class-atomic-template-styles.php';
+		require_once SKY_ADDONS_INC_PATH . 'atomic/class-atomic-extensions.php'; // Extension ports register into it.
+		$sky_atomic_boot = static function () {
+			if ( \Sky_Addons\Includes\Atomic\Atomic_Template_Styles::is_supported() ) {
+				\Sky_Addons\Includes\Atomic\Atomic_Template_Styles::instance();
+			}
+		};
+		if ( did_action( 'elementor/init' ) ) {
+			$sky_atomic_boot();
+		} else {
+			add_action( 'elementor/init', $sky_atomic_boot );
+		}
 
 		/**
 		 * Features
 		 */
 		require_once SKY_ADDONS_INC_PATH . 'features/class-init.php';
 		\Sky_Addons\Features\Init::get_instance();
-
-		/**
-		 * WPML
-		 */
-		require_once SKY_ADDONS_INC_PATH . 'class-wpml-init.php';
 
 		/**
 		 * Asset Manager (optimizer) — class + helpers already loaded early via
@@ -253,20 +279,17 @@ class Sky_Addons_Plugin {
 				wp_enqueue_script( 'tippyjs' );
 			}
 
-			// anime — shared by Floating Effects + Reveal Effects extensions (revealFx depends on anime).
+			// anime — shared by Floating Effects + Reveal Effects extensions.
 			if (
 				Managers::is_extension_active( 'floating-effects' )
 				|| Managers::is_extension_active( 'reveal-effects' )
 			) {
-				wp_enqueue_script( 'anime' );
+				wp_enqueue_script( 'sky-addons-anime' );
 			}
 
 			// Per-extension handlers + their dedicated vendors.
 			if ( Managers::is_extension_active( 'equal-height' ) ) {
 				wp_enqueue_script( 'equal-height' );
-			}
-			if ( Managers::is_extension_active( 'reveal-effects' ) ) {
-				wp_enqueue_script( 'revealFx' );
 			}
 			if ( Managers::is_extension_active( 'ripples-effect' ) ) {
 				wp_enqueue_script( 'ripples' );
@@ -442,34 +465,34 @@ class Sky_Addons_Plugin {
 				'jquery',
 				'elementor-frontend',
 			],
-			'1.0.0',
+			'1.6.2',
 			true
 		);
 		wp_register_script( 'momentum', SKY_ADDONS_ASSETS_URL . 'vendor/js/momentum-slider.min.js', [], '1.0.0', true );
-		wp_register_script( 'wowdevs-accordion', SKY_ADDONS_ASSETS_URL . 'vendor/js/accordion.min.js', [], '3.1.1', true );
-		wp_register_script(
-			'anime',
-			SKY_ADDONS_ASSETS_URL . 'vendor/js/anime.min.js',
-			[
-				'jquery',
-			],
-			'3.2.1',
-			true
-		);
-		wp_register_script( 'popper', SKY_ADDONS_ASSETS_URL . 'vendor/js/popper.min.js', [], '2.10.1', true );
-		wp_register_script( 'tippyjs', SKY_ADDONS_ASSETS_URL . 'vendor/js/tippy-bundle.umd.min.js', [], '6.3.1', true );
+		wp_register_script( 'wowdevs-accordion', SKY_ADDONS_ASSETS_URL . 'vendor/js/accordion.min.js', [], '4.0.0', true );
 
-		wp_register_script( 'countUp', SKY_ADDONS_ASSETS_URL . 'vendor/js/countUp.min.js', [], '2.0.4', true );
-		wp_register_script( 'metis-menu', SKY_ADDONS_ASSETS_URL . 'vendor/js/metis-menu.min.js', [ 'jquery' ], '3.0.7', true );
+		/**
+		 * anime.js 5 is not compatible with the older versions that other plugins load, and all of
+		 * them use the global `anime`. Ours moves to `SkyAddonsAnime` and the old global comes back.
+		 */
+		wp_register_script( 'sky-addons-anime', SKY_ADDONS_ASSETS_URL . 'vendor/js/anime.min.js', [], '5.1.0', true );
+		wp_add_inline_script( 'sky-addons-anime', 'window.skyAddonsPrevAnime = window.anime;', 'before' );
+		wp_add_inline_script( 'sky-addons-anime', 'window.SkyAddonsAnime = window.anime; window.anime = window.skyAddonsPrevAnime;' );
+
+		wp_register_script( 'popper', SKY_ADDONS_ASSETS_URL . 'vendor/js/popper.min.js', [], '2.11.8', true );
+		wp_register_script( 'tippyjs', SKY_ADDONS_ASSETS_URL . 'vendor/js/tippy-bundle.umd.min.js', [], '6.3.7', true );
+
 		wp_register_script( 'equal-height', SKY_ADDONS_ASSETS_URL . 'vendor/js/jquery.matchHeight.min.js', [ 'jquery' ], '0.7.2', true );
-		wp_register_script( 'pdfobject', SKY_ADDONS_ASSETS_URL . 'vendor/js/pdfobject.min.js', [ 'jquery' ], 'v2.2.7', true );
+		wp_register_script( 'pdfobject', SKY_ADDONS_ASSETS_URL . 'vendor/js/pdfobject.min.js', [ 'jquery' ], '2.3.1', true );
 		wp_register_script( 'granim', SKY_ADDONS_ASSETS_URL . 'vendor/js/granim.min.js', [], 'v2.0.0', true );
-		wp_register_script( 'ripples', SKY_ADDONS_ASSETS_URL . 'vendor/js/jquery.ripples.min.js', [ 'jquery' ], 'v0.5.3', true );
+		wp_register_script( 'ripples', SKY_ADDONS_ASSETS_URL . 'vendor/js/jquery.ripples.min.js', [ 'jquery' ], '0.6.3', true );
+		// This build reads the global `$`, which WordPress does not set.
+		wp_add_inline_script( 'ripples', 'window.skyAddonsPrev$ = window.$; window.$ = window.jQuery;', 'before' );
+		wp_add_inline_script( 'ripples', 'window.$ = window.skyAddonsPrev$;' );
 		wp_register_script( 'slinky', SKY_ADDONS_ASSETS_URL . 'vendor/js/slinky.min.js', [ 'jquery' ], '1.0.0', true );
-		wp_register_script( 'revealFx', SKY_ADDONS_ASSETS_URL . 'vendor/js/revealFx.min.js', [ 'jquery', 'anime' ], '0.0.2', true );
-		wp_register_script( 'typed', SKY_ADDONS_ASSETS_URL . 'vendor/js/typed.min.js', [], 'v2.0.12', true );
-		wp_register_script( 'morphext', SKY_ADDONS_ASSETS_URL . 'vendor/js/morphext.min.js', [], 'v2.4.4', true );
-		wp_register_script( 'plyr', SKY_ADDONS_ASSETS_URL . 'vendor/js/plyr.min.js', [], '3.8.4', true );
+		wp_register_script( 'typed', SKY_ADDONS_ASSETS_URL . 'vendor/js/typed.min.js', [], '3.0.0', true );
+		wp_register_script( 'morphext', SKY_ADDONS_ASSETS_URL . 'vendor/js/morphext.min.js', [ 'jquery' ], '2.4.7', true );
+		wp_register_script( 'plyr', SKY_ADDONS_ASSETS_URL . 'vendor/js/plyr.min.js', [], '3.8.5', true );
 
 		/**
 		 * Plyr defaults to cdn.plyr.io for its icon sprite and blank video. Both are
@@ -481,17 +504,16 @@ class Sky_Addons_Plugin {
 			'blankVideo' => SKY_ADDONS_ASSETS_URL . 'others/blank.mp4',
 		] );
 		wp_register_script( 'simple-parallax', SKY_ADDONS_ASSETS_URL . 'vendor/js/simpleParallax.min.js', [], '7.0.0', true );
-		wp_register_script( 'tocbot', SKY_ADDONS_ASSETS_URL . 'vendor/js/tocbot.min.js', [], '4.21.1', true );
+		wp_register_script( 'tocbot', SKY_ADDONS_ASSETS_URL . 'vendor/js/tocbot.min.js', [], '4.36.8', true );
 	}
 
 	public function register_vendor_styles() {
 		$direction_suffix = is_rtl() ? '.rtl' : '.min';
-		wp_register_style( 'wowdevs-accordion', SKY_ADDONS_ASSETS_URL . 'vendor/css/accordion' . $direction_suffix . '.css', [], '3.1.1' );
-		wp_register_style( 'tippy', SKY_ADDONS_ASSETS_URL . 'vendor/css/tippy-animation' . $direction_suffix . '.css', [], '6.3.1' );
+		wp_register_style( 'wowdevs-accordion', SKY_ADDONS_ASSETS_URL . 'vendor/css/accordion' . $direction_suffix . '.css', [], '4.0.0' );
+		wp_register_style( 'tippy', SKY_ADDONS_ASSETS_URL . 'vendor/css/tippy-animation' . $direction_suffix . '.css', [], '6.3.7' );
 		wp_register_style( 'momentum', SKY_ADDONS_ASSETS_URL . 'vendor/css/momentum-slider' . $direction_suffix . '.css', [], '1.0.0' );
-		wp_register_style( 'metis-menu', SKY_ADDONS_ASSETS_URL . 'vendor/css/metis-menu' . $direction_suffix . '.css', [], '13.0.7' );
 		wp_register_style( 'slinky', SKY_ADDONS_ASSETS_URL . 'vendor/css/slinky' . $direction_suffix . '.css', [], '1.0.0' );
-		wp_register_style( 'plyr', SKY_ADDONS_ASSETS_URL . 'vendor/css/plyr' . $direction_suffix . '.css', [], '3.8.4' );
+		wp_register_style( 'plyr', SKY_ADDONS_ASSETS_URL . 'vendor/css/plyr' . $direction_suffix . '.css', [], '3.8.5' );
 	}
 
 	public function enqueue_editor_scripts() {

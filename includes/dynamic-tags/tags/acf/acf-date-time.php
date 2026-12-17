@@ -181,23 +181,32 @@ class Dynamic_Tag_ACF_Date_Time extends \Elementor\Core\DynamicTags\Data_Tag {
 
 		switch ( $source ) {
 			case 'post':
-				$value = get_field( $key, $post_id );
+				$post_id = $post_id ? $post_id : get_the_ID();
+				// Post ID comes from tag settings: only a post the viewer may read.
+				$value = sky_addons_can_render_template( $post_id ) ? get_field( $key, $post_id ) : '';
 				break;
 
 			case 'taxonomy':
-				$value = get_field( $key, 'term_' . $term_id );
+				$term_id = $term_id ? $term_id : get_queried_object_id();
+				// Term ID comes from tag settings: only a term the viewer may see.
+				$value   = $this->can_read_term( $term_id ) ? get_field( $key, 'term_' . $term_id ) : '';
 				break;
 
 			case 'user':
-				$value = get_field( $key, 'user_' . $user_id );
+				$user_id = $user_id ? $user_id : get_current_user_id();
+				// User ID comes from tag settings: private data only for an allowed viewer.
+				$value   = $this->can_show_private_user_data( $user_id ) ? get_field( $key, 'user_' . $user_id ) : '';
 				break;
 
 			case 'comment':
-				$value = get_field( $key, 'comment_' . $comment_id );
+				$comment = get_comment( $comment_id ? $comment_id : get_comment_ID() );
+				// Comment ID comes from tag settings: only an approved comment on a post the viewer may read.
+				$value   = ( $comment && '1' === (string) $comment->comment_approved && sky_addons_can_render_template( $comment->comment_post_ID ) ) ? get_field( $key, 'comment_' . $comment->comment_ID ) : '';
 				break;
 
 			case 'options_page':
-				$value = get_option( 'options_' . $key );
+				// Site-wide ACF options can hold private settings: admins, or an admin-built page.
+				$value = $this->viewer_or_page_author_can( 'manage_options' ) ? get_option( 'options_' . $key ) : '';
 				break;
 		}
 		$field         = get_field_object( $this->extract_meta_field( $meta_key ) );

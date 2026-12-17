@@ -1,0 +1,838 @@
+@import url(../utils/variables.less);
+
+/**
+ * Table
+ *
+ * ARCHITECTURE — read before editing.
+ *
+ * Every design value is a CSS custom property declared on `.sa-table__wrap`.
+ * Elementor controls set those tokens; this stylesheet only ever *consumes* them
+ * with a fallback. That is deliberate: custom properties inherit and cascade by
+ * name, so a control can never "lose" to our own rules on specificity.
+ *
+ * The one place specificity still matters is the theme reset. Elementor's Theme
+ * Style emits `.elementor-kit-{id} button` (0,1,1) and themes emit
+ * `.entry-content button` (0,1,1), so every control we render is written as
+ * `.sa-table__wrap {element}.{class}` (0,2,1). The reset uses `inherit` wherever
+ * a value should still be able to flow down from a typography control.
+ *
+ * RULE: never hardcode a design value in a rule. Add a token, give it a sane
+ * fallback here, and point a control at it.
+ *
+ * Logical properties throughout, so LTR and RTL share one stylesheet.
+ * Mobile column labels come from the server-rendered `data-label` attribute —
+ * no JS clones the header into cells.
+ */
+
+// -------------------------------------------------- stacked (card) layout
+
+.sa-table-stacked() {
+    .sa-table,
+    .sa-table__body,
+    .sa-table__foot {
+        display: block;
+        width: 100%;
+    }
+
+    .sa-table__scroll {
+        overflow: visible;
+    }
+
+    .sa-table__head {
+        // Labels are re-emitted per cell, so the real header is redundant here —
+        // hidden from sight, kept for screen readers.
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .sa-table__body-row {
+        display: block;
+        margin-block-end: var(--sa-table-card-gap);
+        border: var(--sa-table-card-border-width) solid var(--sa-table-border-color);
+        border-radius: var(--sa-table-card-radius);
+        overflow: hidden;
+    }
+
+    .sa-table__body-row-cell {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sa-table-label-gap);
+        text-align: start;
+
+        &::before {
+            flex: 0 0 var(--sa-table-label-width);
+        }
+    }
+
+    .sa-table__body-row-cell-wrap {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-end;
+        text-align: end;
+    }
+
+    .sa-table__foot {
+        display: none;
+    }
+}
+
+// -------------------------------------------------- horizontal scroll layout
+
+.sa-table-scroll() {
+    .sa-table__scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sa-table {
+        width: max-content;
+        min-width: 100%;
+    }
+}
+
+// -------------------------------------------------- tokens
+
+.sa-table__wrap {
+    // Shell
+    --sa-table-accent: @color-primary;
+    --sa-table-border-color: #e3e3ea;
+    --sa-table-radius: 0px;
+    --sa-table-cell-padding: 12px 16px;
+    --sa-table-transition: .15s;
+
+    // Head
+    --sa-table-head-padding: var(--sa-table-cell-padding);
+    --sa-table-head-radius: 0px;
+    --sa-table-head-align: start;
+    --sa-table-head-gap: 8px;
+    --sa-table-head-wrap: nowrap;
+    --sa-table-sort-color: currentColor;
+    --sa-table-sort-size: 8px;
+    --sa-table-sort-opacity: .35;
+    --sa-table-sort-gap: 8px;
+
+    // Body
+    --sa-table-row-align: start;
+    --sa-table-row-gap: 8px;
+    --sa-table-row-bg: transparent;
+    --sa-table-row-color: inherit;
+    --sa-table-image-fit: cover;
+
+    // Stacked cards
+    --sa-table-card-gap: 14px;
+    --sa-table-card-radius: 8px;
+    --sa-table-card-border-width: 1px;
+    --sa-table-label-color: inherit;
+    --sa-table-label-width: 38%;
+    --sa-table-label-gap: 14px;
+
+    // Cell types
+    --sa-table-badge-bg: var(--sa-table-accent);
+    --sa-table-badge-color: #fff;
+    --sa-table-badge-padding: 4px 12px;
+    --sa-table-badge-radius: 999px;
+    --sa-table-btn-bg: var(--sa-table-accent);
+    --sa-table-btn-color: #fff;
+    --sa-table-btn-bg-hover: var(--sa-table-accent);
+    --sa-table-btn-color-hover: #fff;
+    --sa-table-btn-padding: 7px 16px;
+    --sa-table-btn-radius: 6px;
+    --sa-table-progress-color: var(--sa-table-accent);
+    --sa-table-progress-height: 8px;
+    --sa-table-progress-radius: 999px;
+    --sa-table-progress-width: 90px;
+    --sa-table-progress-track: #ececf1;
+    --sa-table-progress-label-gap: 5px;
+    --sa-table-rating-fill: var(--sa-table-accent);
+    --sa-table-rating-track: #d9d9e3;
+    --sa-table-rating-spacing: 2px;
+
+    // Toolbar / pagination
+    --sa-table-gap: 16px;
+    --sa-table-gap-row: 10px;
+    --sa-table-ui-color: @text-title;
+    --sa-table-ui-bg: transparent;
+    --sa-table-ui-border: #dcdce4;
+    --sa-table-ui-radius: 6px;
+    --sa-table-ui-padding: 8px 14px;
+    --sa-table-ui-hover-bg: fade(#000, 4%);
+    --sa-table-ui-hover-border: var(--sa-table-accent);
+    --sa-table-ui-hover-color: inherit;
+    --sa-table-search-width: 260px;
+    --sa-table-page-gap: 6px;
+    --sa-table-page-min: 38px;
+    --sa-table-page-active-bg: var(--sa-table-accent);
+    --sa-table-page-active-color: #fff;
+    --sa-table-empty-padding: 32px 16px;
+    --sa-table-empty-color: @text-sub-title;
+    --sa-table-sticky-col-bg: #fff;
+    --sa-table-sticky-top: 0px;
+
+    position: relative;
+    color: var(--sa-table-ui-color);
+
+    * {
+        box-sizing: border-box;
+    }
+
+    // Theme + Elementor reset. `inherit` wherever a typography control should
+    // still be able to reach the element; neutral values only where nothing
+    // upstream should ever apply.
+    button.sa-table__sort,
+    button.sa-table__export-btn,
+    button.sa-table__page,
+    input.sa-table__search-input,
+    select.sa-table__length-select {
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        background-color: transparent;
+        background-image: none;
+        box-shadow: none;
+        color: inherit;
+        font-family: inherit;
+        font-size: inherit;
+        font-style: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: inherit;
+        word-spacing: inherit;
+        text-align: inherit;
+        text-transform: inherit;
+        text-decoration: none;
+        text-shadow: none;
+        transition: none;
+        -webkit-appearance: none;
+        appearance: none;
+
+        &:hover,
+        &:focus,
+        &:active,
+        &:visited {
+            box-shadow: none;
+            text-decoration: none;
+            transform: none;
+        }
+    }
+
+    select.sa-table__length-select {
+        // Native arrow is removed by appearance:none — draw our own.
+        padding-inline-end: 28px;
+        // Both arrow halves share one Y. Hoisted rather than written twice: the bundled CSS
+        // minifier deletes every repeat of an extracted calc() from the rest of the
+        // declaration, so the second position lost its Y and fell back to `center`.
+        --sa-table-select-arrow-y: calc(50% + 2px);
+        background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+        background-position: calc(100% - 16px) var(--sa-table-select-arrow-y), calc(100% - 11px) var(--sa-table-select-arrow-y);
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+    }
+}
+
+// -------------------------------------------------- table
+
+.sa-table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-spacing: 0;
+    border-collapse: collapse;
+    background-image: none;
+    table-layout: auto;
+}
+
+.sa-table__scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--sa-table-radius);
+}
+
+.sa-table__caption {
+    caption-side: top;
+    color: @text-sub-title;
+    text-align: start;
+}
+
+// -------------------------------------------------- head
+
+.sa-table__head-column-cell {
+    padding: var(--sa-table-head-padding);
+    background-color: @color-primary;
+    background-image: none;
+    color: @text-white;
+    text-align: var(--sa-table-head-align);
+    vertical-align: middle;
+    white-space: var(--sa-table-head-wrap);
+
+    &:first-child {
+        border-start-start-radius: var(--sa-table-head-radius);
+    }
+
+    &:last-child {
+        border-start-end-radius: var(--sa-table-head-radius);
+    }
+}
+
+.sa-table__head-column-cell-wrap {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sa-table-head-gap);
+    min-width: 0;
+    font-weight: 600;
+}
+
+.sa-table__head-column-cell-text {
+    min-width: 0;
+}
+
+.sa-table__head-column-cell-icon,
+.sa-table__body-row-cell-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    line-height: 1;
+
+    img {
+        display: block;
+        width: 40px;
+        max-width: none;
+        object-fit: var(--sa-table-image-fit);
+    }
+
+    svg {
+        display: block;
+        width: 40px;
+        height: auto;
+        fill: currentColor;
+    }
+}
+
+// -------------------------------------------------- sorting
+
+.sa-table__wrap button.sa-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sa-table-sort-gap);
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+    }
+}
+
+// Two stacked chevrons: both dim when unsorted, one lights up when active.
+.sa-table__sort-icon {
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--sa-table-sort-size);
+    height: calc(var(--sa-table-sort-size) * 1.75);
+    color: var(--sa-table-sort-color);
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        width: 0;
+        height: 0;
+        border-inline-start: calc(var(--sa-table-sort-size) / 2) solid transparent;
+        border-inline-end: calc(var(--sa-table-sort-size) / 2) solid transparent;
+        opacity: var(--sa-table-sort-opacity);
+        transition: opacity var(--sa-table-transition) ease;
+    }
+
+    &::before {
+        top: 1px;
+        border-block-end: calc(var(--sa-table-sort-size) / 2) solid currentColor;
+    }
+
+    &::after {
+        bottom: 1px;
+        border-block-start: calc(var(--sa-table-sort-size) / 2) solid currentColor;
+    }
+}
+
+.sa-table__head-column-cell--sorted .sa-table__sort-icon::before {
+    opacity: 1;
+}
+
+.sa-table__head-column-cell--desc {
+    .sa-table__sort-icon::before {
+        opacity: var(--sa-table-sort-opacity);
+    }
+
+    .sa-table__sort-icon::after {
+        opacity: 1;
+    }
+}
+
+// -------------------------------------------------- body
+
+.sa-table__body-row {
+    background-color: var(--sa-table-row-bg);
+    color: var(--sa-table-row-color);
+    transition: background-color var(--sa-table-transition) ease;
+
+    &:nth-child(odd) {
+        --sa-table-row-bg: var(--sa-table-row-bg-odd, transparent);
+        --sa-table-row-color: var(--sa-table-row-color-odd, inherit);
+    }
+
+    &:nth-child(even) {
+        --sa-table-row-bg: var(--sa-table-row-bg-even, transparent);
+        --sa-table-row-color: var(--sa-table-row-color-even, inherit);
+    }
+
+    &:nth-child(odd):hover {
+        --sa-table-row-bg: var(--sa-table-row-bg-odd-hover, var(--sa-table-row-bg-odd, transparent));
+        --sa-table-row-color: var(--sa-table-row-color-odd-hover, var(--sa-table-row-color-odd, inherit));
+    }
+
+    &:nth-child(even):hover {
+        --sa-table-row-bg: var(--sa-table-row-bg-even-hover, var(--sa-table-row-bg-even, transparent));
+        --sa-table-row-color: var(--sa-table-row-color-even-hover, var(--sa-table-row-color-even, inherit));
+    }
+}
+
+// Once JS drives paging, parity must follow the visible rows, not the DOM order.
+.sa-table__body--managed .sa-table__body-row {
+    &--odd {
+        --sa-table-row-bg: var(--sa-table-row-bg-odd, transparent);
+        --sa-table-row-color: var(--sa-table-row-color-odd, inherit);
+
+        &:hover {
+            --sa-table-row-bg: var(--sa-table-row-bg-odd-hover, var(--sa-table-row-bg-odd, transparent));
+            --sa-table-row-color: var(--sa-table-row-color-odd-hover, var(--sa-table-row-color-odd, inherit));
+        }
+    }
+
+    &--even {
+        --sa-table-row-bg: var(--sa-table-row-bg-even, transparent);
+        --sa-table-row-color: var(--sa-table-row-color-even, inherit);
+
+        &:hover {
+            --sa-table-row-bg: var(--sa-table-row-bg-even-hover, var(--sa-table-row-bg-even, transparent));
+            --sa-table-row-color: var(--sa-table-row-color-even-hover, var(--sa-table-row-color-even, inherit));
+        }
+    }
+}
+
+.sa-table__body-row--hidden {
+    display: none;
+}
+
+.sa-table__body-row-cell {
+    padding: var(--sa-table-cell-padding);
+    border: 0;
+    border-block-end: 1px solid var(--sa-table-border-color);
+    background-image: none;
+    text-align: var(--sa-table-row-align);
+    vertical-align: middle;
+
+    // Stacked-mode label. Declared unconditionally so a typography control can
+    // reach it; only laid out as a column inside the stacked mixin.
+    &::before {
+        content: attr(data-label);
+        display: none;
+        min-width: 0;
+        color: var(--sa-table-label-color);
+        text-align: start;
+        word-break: break-word;
+    }
+
+    &:not([data-label])::before {
+        content: none;
+    }
+}
+
+.sa-table__body-row-cell-wrap {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sa-table-row-gap);
+    min-width: 0;
+}
+
+.sa-table__empty td {
+    padding: var(--sa-table-empty-padding);
+    color: var(--sa-table-empty-color);
+    text-align: center;
+}
+
+// -------------------------------------------------- cell types
+
+.sa-table__badge {
+    display: inline-block;
+    padding: var(--sa-table-badge-padding);
+    border-radius: var(--sa-table-badge-radius);
+    background-color: var(--sa-table-badge-bg);
+    color: var(--sa-table-badge-color);
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+// Element+class: Elementor's kit styles links at `.elementor-kit-{id} a`, which
+// would otherwise repaint this with the global link colour.
+.sa-table__wrap a.sa-table__btn,
+.sa-table__wrap span.sa-table__btn {
+    display: inline-block;
+    padding: var(--sa-table-btn-padding);
+    border-radius: var(--sa-table-btn-radius);
+    background-color: var(--sa-table-btn-bg);
+    color: var(--sa-table-btn-color);
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--sa-table-transition) ease, color var(--sa-table-transition) ease;
+
+    &:hover,
+    &:focus {
+        background-color: var(--sa-table-btn-bg-hover);
+        color: var(--sa-table-btn-color-hover);
+        text-decoration: none;
+    }
+}
+
+.sa-table__progress {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: var(--sa-table-progress-width);
+    height: var(--sa-table-progress-height);
+    overflow: hidden;
+    border-radius: var(--sa-table-progress-radius);
+    background-color: var(--sa-table-progress-track);
+}
+
+.sa-table__progress-bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--sa-table-progress-color);
+}
+
+.sa-table__progress-label {
+    display: block;
+    margin-block-start: var(--sa-table-progress-label-gap);
+}
+
+.sa-table__rating {
+    display: inline-block;
+    position: relative;
+    color: var(--sa-table-rating-track);
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: var(--sa-table-rating-spacing);
+    white-space: nowrap;
+
+    &::before {
+        content: "★★★★★";
+    }
+}
+
+.sa-table__rating-fill {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    color: var(--sa-table-rating-fill);
+    white-space: nowrap;
+
+    &::before {
+        content: "★★★★★";
+    }
+}
+
+// -------------------------------------------------- toolbar / footer
+
+.sa-table__toolbar,
+.sa-table__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sa-table-gap-row) var(--sa-table-gap);
+}
+
+.sa-table__toolbar {
+    margin-block-end: var(--sa-table-gap);
+}
+
+.sa-table__footer {
+    justify-content: space-between;
+    margin-block-start: var(--sa-table-gap);
+}
+
+.sa-table__search {
+    flex: 1 1 200px;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.sa-table__length {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sa-table-head-gap);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.sa-table__wrap {
+    input.sa-table__search-input,
+    select.sa-table__length-select {
+        max-width: 100%;
+        padding: var(--sa-table-ui-padding);
+        border: 1px solid var(--sa-table-ui-border);
+        border-radius: var(--sa-table-ui-radius);
+        background-color: var(--sa-table-ui-bg);
+        transition: border-color var(--sa-table-transition) ease;
+
+        &:focus {
+            border-color: var(--sa-table-accent);
+            outline: none;
+        }
+    }
+
+    input.sa-table__search-input {
+        width: var(--sa-table-search-width);
+    }
+
+    // Ghost buttons: secondary actions that should not compete with the table
+    // or the pagination for attention.
+    button.sa-table__export-btn,
+    button.sa-table__page {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--sa-table-ui-padding);
+        border: 1px solid var(--sa-table-ui-border);
+        border-radius: var(--sa-table-ui-radius);
+        background-color: var(--sa-table-ui-bg);
+        text-align: center;
+        cursor: pointer;
+        transition: background-color var(--sa-table-transition) ease, border-color var(--sa-table-transition) ease, color var(--sa-table-transition) ease;
+
+        &:hover:not(:disabled) {
+            border-color: var(--sa-table-ui-hover-border);
+            background-color: var(--sa-table-ui-hover-bg);
+            color: var(--sa-table-ui-hover-color);
+        }
+
+        &:disabled {
+            opacity: .4;
+            cursor: default;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--sa-table-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    button.sa-table__page {
+        min-width: var(--sa-table-page-min);
+    }
+
+    button.sa-table__page--active {
+        border-color: var(--sa-table-page-active-bg);
+        background-color: var(--sa-table-page-active-bg);
+        color: var(--sa-table-page-active-color);
+
+        &:hover:not(:disabled) {
+            border-color: var(--sa-table-page-active-bg);
+            background-color: var(--sa-table-page-active-bg);
+            color: var(--sa-table-page-active-color);
+        }
+    }
+}
+
+.sa-table__export {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--sa-table-page-gap);
+}
+
+.sa-table__pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sa-table-page-gap);
+    margin-inline-start: auto;
+}
+
+.sa-table__page-gap {
+    padding-inline: 2px;
+    opacity: .5;
+}
+
+.sa-table__clipboard,
+.sa-table__print-frame {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+// -------------------------------------------------- icon position (prefix class)
+
+.sa-column-icon-left .sa-table__head-column-cell-wrap {
+    flex-direction: row-reverse;
+}
+
+.sa-column-icon-top .sa-table__head-column-cell-wrap {
+    flex-direction: column-reverse;
+}
+
+.sa-column-icon-bottom .sa-table__head-column-cell-wrap {
+    flex-direction: column;
+}
+
+.sa-row-icon-left .sa-table__body-row-cell-wrap {
+    flex-direction: row-reverse;
+}
+
+.sa-row-icon-top .sa-table__body-row-cell-wrap {
+    flex-direction: column-reverse;
+}
+
+.sa-row-icon-bottom .sa-table__body-row-cell-wrap {
+    flex-direction: column;
+}
+
+// -------------------------------------------------- sticky
+
+// A sticky header must not sit inside a scroll container, or it sticks to that
+// container instead of the viewport.
+.sa-table-sticky-head-yes {
+    .sa-table__scroll {
+        overflow: visible;
+    }
+
+    .sa-table__head-column-cell {
+        position: sticky;
+        z-index: 2;
+        inset-block-start: var(--sa-table-sticky-top);
+    }
+}
+
+.sa-table-sticky-col-yes {
+    .sa-table__body-row-cell:first-child {
+        position: sticky;
+        z-index: 1;
+        inset-inline-start: 0;
+        background-color: var(--sa-table-sticky-col-bg);
+    }
+
+    .sa-table__head-column-cell:first-child {
+        position: sticky;
+        z-index: 3;
+        inset-inline-start: 0;
+    }
+}
+
+// -------------------------------------------------- responsive
+
+@media (max-width: 1024px) {
+    .sa-table-switch-tablet:not(.sa-table-responsive-scroll-yes) {
+        .sa-table-stacked();
+
+        .sa-table__body-row-cell::before {
+            display: block;
+        }
+    }
+
+    .sa-table-switch-tablet.sa-table-responsive-scroll-yes {
+        .sa-table-scroll();
+
+        &.sa-table-disable-wordwrap-yes .sa-table__body-row-cell {
+            white-space: nowrap;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .sa-table-switch-mobile:not(.sa-table-responsive-scroll-yes) {
+        .sa-table-stacked();
+
+        .sa-table__body-row-cell::before {
+            display: block;
+        }
+    }
+
+    .sa-table-switch-mobile.sa-table-responsive-scroll-yes {
+        .sa-table-scroll();
+
+        &.sa-table-disable-wordwrap-yes .sa-table__body-row-cell {
+            white-space: nowrap;
+        }
+    }
+
+    // Toolbar and footer stack rather than squeeze.
+    .sa-table__toolbar,
+    .sa-table__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sa-table__search {
+        justify-content: stretch;
+    }
+
+    .sa-table__wrap input.sa-table__search-input {
+        width: 100%;
+    }
+
+    .sa-table__export,
+    .sa-table__pagination {
+        justify-content: center;
+        margin-inline-start: 0;
+    }
+
+    .sa-table__info {
+        text-align: center;
+    }
+}
+
+// -------------------------------------------------- print
+
+@media print {
+    .sa-table__toolbar,
+    .sa-table__footer {
+        display: none;
+    }
+
+    .sa-table__body-row--hidden {
+        display: table-row;
+    }
+}
+
+// -------------------------------------------------- a11y helper
+
+.sa--screen-reader-text {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+    white-space: nowrap;
+}
+
+/** Widgets: table **/

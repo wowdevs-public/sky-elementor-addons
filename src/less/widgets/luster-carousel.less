@@ -1,0 +1,189 @@
+@import url(../utils/variables.less);
+
+.sa-luster-carousel {
+     .swiper {
+         width: 100%;
+     }
+    .swiper {
+        height: 420px;
+    }
+
+    .swiper-slide {
+        // height: auto;
+        height: initial;
+    }
+
+    .sa-post-item {
+        position: relative;
+
+        &:hover {
+            .sa-post-content-wrapper {
+                transform: translateY(-20px);
+            }
+        }
+    }
+
+    .sa-post-play-button-style-1 {
+        transform: scale(.9);
+
+        &:hover {
+            transform: scale(1.1);
+        }
+    }
+
+    .sa-post-img-wrapper {
+        position: relative;
+        width: 100%;
+
+        &:after {
+            content: "";
+            position: absolute;
+            // z-index: 2;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .9) 0, transparent 80%);
+            // opacity: 0;
+            transition: all 0.6s ease-out;
+            border-radius: 0.25rem;
+        }
+    }
+
+    .sa-post-img {
+        border-radius: 0.25rem;
+    }
+
+    .sa-post-content-wrapper {
+        position: absolute;
+        bottom: -20px;
+        // `left: 0; right: 0; width: auto` renders identically to the markup's `sa-w-100`,
+        // but leaves right/left as real offsets for the Padding control to write into.
+        left: 0;
+        right: 0;
+        width: auto;
+        transition: all 0.4s ease-out;
+    }
+
+    .sa-post-title {
+        font-size: 22px;
+
+        a {
+            color: #fff;
+        }
+    }
+
+    .sa-post-text {
+        color: #ddd;
+    }
+
+    .sa-post-category {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: auto;
+        font-size: 10px;
+
+        a {
+            border: 1px solid var(--e-global-color-secondary, @color-secondary);
+            padding: 7px 12px;
+            color: #fff;
+            background: var(--e-global-color-secondary, @color-secondary);
+        }
+    }
+
+    .sa-post-meta {
+        grid-gap: 16px;
+        flex-wrap: wrap;
+
+        a {
+            &:hover span {
+                color: var(--e-global-color-secondary, @color-secondary);
+            }
+        }
+    }
+
+    .sa-post-meta .sa-icon-wrap,
+    .sa-post-meta span {
+        font-size: var(--sa-post-meta-size, 14px);
+        color: var(--sa-post-meta-color, #fff);
+    }
+
+}
+
+
+@media (max-width:1024px) {
+    .sa-luster-carousel {
+        .swiper {
+            height: 400px;
+        }
+
+        .sa-post-title {
+            font-size: 22px;
+        }
+
+        .sa-post-text {
+            display: none;
+        }
+    }
+}
+
+@media (max-width:767px) {
+    .sa-luster-carousel {
+        .swiper {
+            height: 390px;
+        }
+
+        .sa-post-title {
+            font-size: 20px;
+        }
+
+        .sa-post-play-button-style-1 {
+            transform: scale(.8);
+
+            &:hover {
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+// bar bottom of title
+
+.sa-luster-carousel {
+    .sa-post-title {
+        &:after {
+            content: "";
+            display: block;
+            height: 3px;
+            margin-top: 20px;
+            width: 0;
+            transition: all 0.4s ease-out;
+            background-color: #fff;
+        }
+    }
+
+    .sa-post-item {
+        &:hover {
+            .sa-post-title {
+                &:after {
+                    width: 20%;
+                }
+            }
+        }
+    }
+}
+
+// play button
+.sa-luster-carousel {
+    .sa-post-play-button-wrapper {
+        z-index: 1;
+    }
+
+    .sa-post-play-button {
+        font-size: 12px;
+    }
+}
+
+// end play button

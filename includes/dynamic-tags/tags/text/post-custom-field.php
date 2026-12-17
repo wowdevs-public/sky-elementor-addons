@@ -131,8 +131,10 @@ class Dynamic_Tag_Post_Custom_Field extends \Elementor\Core\DynamicTags\Tag {
 		}
 
 		// If we have both post ID and meta key, get the value
-		if ( $post_id && $meta_key ) {
-			$value = get_post_meta( $post_id, $meta_key, true );
+		// A selected post ID comes from tag settings: only read it when the viewer may read that post.
+		if ( $post_id && $meta_key && sky_addons_can_render_template( $post_id ) ) {
+			// Free-text key from tag settings: protected keys only for someone who may edit the post.
+			$value = $this->can_read_meta_key( 'post', $meta_key, $post_id ) ? get_post_meta( $post_id, $meta_key, true ) : '';
 		}
 
 		echo wp_kses_post( $this->apply_word_limit( $value ) );

@@ -87,33 +87,34 @@
 
             onElementChange: debounce(function (prop) {
                 if (prop.indexOf('sa_agbg_') !== -1) {
-                    if ($('#' + this.Granim).length) {
-                        $('#' + this.Granim).remove();
+                    if (this.$canvas) {
+                        this.$canvas.remove();
+                        this.$canvas = null;
                     }
                     this.run();
                 }
             }, 400),
 
             run: function () {
+                // Never put the element ID into a selector or an HTML string: it is saved by
+                // whoever edits the page, so it may hold quotes or markup. Use this.$element.
                 var options = this.getDefaultSettings(),
-                    elementID = this.getID(),
-                    elementContainer = $('.elementor-element-' + elementID),
-                    element = 'sa-agbg-' + elementID;
+                    elementContainer = this.$element;
 
                 if (this.settings('enable') !== 'yes') {
                     return;
                 }
 
-                if ($(this.$element).hasClass('elementor-widget')) {
-                    elementContainer = $('.elementor-element-' + elementID + ' > :first-child');
+                if (this.$element.hasClass('elementor-widget')) {
+                    elementContainer = this.$element.children().first();
                     elementContainer.css({
                         'position': 'relative',
                         'overflow': 'hidden',
                     });
                 }
 
-                if ($(this.$element).hasClass('elementor-column')) {
-                    elementContainer = $('.elementor-element-' + elementID).find('.elementor-column-wrap');
+                if (this.$element.hasClass('elementor-column')) {
+                    elementContainer = this.$element.find('.elementor-column-wrap');
                     elementContainer.css({
                         // 'position' : 'relative',
                         'overflow': 'hidden',
@@ -148,9 +149,16 @@
                     gradients = gradients.map(function (g) { return [g[0], g[g.length - 1]]; });
                 }
 
-                elementContainer.prepend('<canvas id="' + element + '" class="sa-animated-gradient-bg sa-d-block sa-w-100 sa-h-100"></canvas>');
+                // Build the canvas as a node and keep a reference; Granim takes the element itself.
+                var $canvas = $('<canvas>', { 'class': 'sa-animated-gradient-bg sa-d-block sa-w-100 sa-h-100' });
 
-                $('#' + element).css({
+                // The id is still needed by the style controls (#sa-agbg-{{ID}}). Set as a DOM
+                // property it is plain text, never parsed as HTML.
+                $canvas[0].id = 'sa-agbg-' + this.getID();
+
+                elementContainer.first().prepend($canvas);
+
+                $canvas.css({
                     'position': 'absolute',
                     'top': 0,
                     'right': 0,
@@ -159,7 +167,8 @@
                     'pointer-events': 'none',
                 });
 
-                options.element = '#' + element;
+                this.$canvas = $canvas;
+                options.element = $canvas[0];
                 options.isPausedWhenNotInView = this.settings('pause_on_scroll') !== 'no';
 
                 if (this.settings('direction')) {
@@ -190,7 +199,6 @@
                 }
 
                 granimInstance = new Granim(options);
-                this.Granim = element;
             }
         });
 

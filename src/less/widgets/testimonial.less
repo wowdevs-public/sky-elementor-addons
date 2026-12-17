@@ -1,0 +1,88 @@
+.elementor-widget-sky-testimonial {
+    padding: 25px;
+}
+
+// shared by testimonial widget (sa-testimonial--*) and testimonial carousel widget (sa-carousel-align-*)
+
+.sa-testimonial {
+    .sa-reviewer-thumb {
+        -webkit-box-flex: 0;
+        -webkit-flex: 0 0 var(--sky-media-size, 65px);
+        -ms-flex: 0 0 var(--sky-media-size, 65px);
+        flex: 0 0 var(--sky-media-size, 65px);
+        width: var(--sky-media-size, 65px);
+        height: var(--sky-media-size, 65px);
+
+        img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            -o-object-fit: cover;
+            object-fit: cover;
+        }
+    }
+
+    .sa-reviewer {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        -ms-flex-align: center;
+        -webkit-box-flex: 1;
+        -webkit-flex: 1;
+        -ms-flex: 1;
+        flex: 1;
+    }
+
+    .sa-reviewer-meta {
+        padding-left: 1.5rem;
+    }
+
+    .sa-testimonial-name {
+        font-family: var(--e-global-typography-primary-font-family), Sans-serif;
+        font-weight: var(--e-global-typography-primary-font-weight);
+        line-height: 1;
+    }
+
+    .sa-testimonial-job {
+        color: var(--e-global-color-secondary);
+        font-family: var(--e-global-typography-secondary-font-family), Sans-serif;
+        font-weight: var(--e-global-typography-secondary-font-weight);
+        line-height: 1;
+    }
+
+}
+
+.sa-testimonial--right,
+.sa-carousel-align--right {
+    .sa-reviewer {
+        -webkit-box-orient: horizontal;
+        -webkit-box-direction: reverse;
+        -webkit-flex-direction: row-reverse;
+        -ms-flex-direction: row-reverse;
+        flex-direction: row-reverse;
+    }
+
+    .sa-reviewer-meta {
+        padding-right: 1.5rem;
+    }
+}
+
+.sa-testimonial--center,
+.sa-carousel-align--center {
+    .sa-reviewer {
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -webkit-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+
+    .sa-reviewer-meta {
+        padding-left: 0px;
+        padding-top: 1.5rem;
+    }
+}

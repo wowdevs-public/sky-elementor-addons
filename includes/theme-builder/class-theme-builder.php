@@ -30,6 +30,8 @@ class Theme_Builder {
 		add_action( 'wp', [ $this, 'apply_conditions' ] );
 		add_action( 'wp', [ $this, 'hooks' ] );
 		add_filter( 'template_include', [ $this, 'set_builder_template' ], 9999 );
+		// After Elementor's own page styles (20), so templates join them in <head>.
+		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_template_assets' ], 21 );
 	}
 
 	public function includes() {
@@ -198,16 +200,23 @@ class Theme_Builder {
 			return;
 		}
 
+		// A value that is not a list (empty string, or serialized twice by an import) counts as no condition.
+		$list = static function ( $value ) {
+			$value = maybe_unserialize( $value );
+
+			return is_array( $value ) ? $value : [];
+		};
+
 		foreach ( $this->templates as $template ) {
 			$meta = get_post_meta( $template->ID );
 
-			$display_on          = maybe_unserialize( $meta['wowdevs_theme_builder_display_on'][0] ?? [] );
-			$not_display_on      = maybe_unserialize( $meta['wowdevs_theme_builder_not_display_on'][0] ?? [] );
-			$display_special     = maybe_unserialize( $meta['wowdevs_theme_builder_display_special_pages'][0] ?? [] );
-			$not_display_special = maybe_unserialize( $meta['wowdevs_theme_builder_not_display_special_pages'][0] ?? [] );
-			$display_custom      = maybe_unserialize( $meta['wowdevs_theme_builder_display_custom_pages'][0] ?? [] );
-			$not_display_custom  = maybe_unserialize( $meta['wowdevs_theme_builder_not_display_custom_pages'][0] ?? [] );
-			$display_roles       = maybe_unserialize( $meta['wowdevs_theme_builder_display_roles'][0] ?? [] );
+			$display_on          = $list( $meta['wowdevs_theme_builder_display_on'][0] ?? [] );
+			$not_display_on      = $list( $meta['wowdevs_theme_builder_not_display_on'][0] ?? [] );
+			$display_special     = $list( $meta['wowdevs_theme_builder_display_special_pages'][0] ?? [] );
+			$not_display_special = $list( $meta['wowdevs_theme_builder_not_display_special_pages'][0] ?? [] );
+			$display_custom      = $list( $meta['wowdevs_theme_builder_display_custom_pages'][0] ?? [] );
+			$not_display_custom  = $list( $meta['wowdevs_theme_builder_not_display_custom_pages'][0] ?? [] );
+			$display_roles       = $list( $meta['wowdevs_theme_builder_display_roles'][0] ?? [] );
 
 			$should_display = $this->should_display_template( $display_on, $not_display_on, $display_special, $not_display_special, $display_custom, $not_display_custom, $display_roles );
 
@@ -344,6 +353,12 @@ class Theme_Builder {
 	private function assign_template( $template ) {
 		$type = get_post_meta( $template->ID, 'wowdevs_theme_builder_type', true );
 
+		// A Single/Archive scoped to another post type must not take the slot —
+		// the router would reject it and the screen would fall back to the theme.
+		if ( ( 'single' === $type || 'archive' === $type ) && ! Template_Router::instance()->fits_screen( $type, $template->ID ) ) {
+			return;
+		}
+
 		switch ( $type ) {
 			case 'header':
 				$this->header_template = $template->ID;
@@ -368,6 +383,80 @@ class Theme_Builder {
 			case 'custom_hooks':
 				$this->custom_hooks[] = $template->ID;
 				break;
+		}
+	}
+
+	// ── Head assets (CLS) ─────────────────────────────────────────────────────
+
+	/**
+	 * Queue header / single / archive / 404 template CSS + widget styles in <head>.
+	 *
+	 * Without this Elementor enqueues them while the body prints, WP moves
+	 * them to the footer, and the header paints unstyled then jumps (CLS).
+	 * Mirrors what Elementor does for the page itself. Later enqueue() calls
+	 * during render are no-ops.
+	 */
+	public function enqueue_template_assets() {
+		if ( $this->is_ignorable_request() || ! class_exists( '\Elementor\Plugin' ) || Live_Preview::instance()->is_preview_request() ) {
+			return;
+		}
+
+		$elementor = \Elementor\Plugin::$instance;
+
+		if ( $elementor->preview->is_preview_mode() || ( isset( $elementor->editor ) && $elementor->editor->is_edit_mode() ) ) {
+			return;
+		}
+
+		// Above-the-fold templates only. Footer and Custom Hooks stay late on
+		// purpose: usually below the fold, and in <head> they would block paint.
+		$ids = [ $this->single_template, $this->archive_template, $this->not_found_template ];
+
+		// Canvas pages print no header (see hooks()).
+		if ( 'elementor_canvas' !== basename( (string) get_page_template_slug() ) ) {
+			$ids[] = $this->header_template;
+		}
+
+		$ids = array_unique( array_filter( array_map( 'intval', $ids ) ) );
+
+		if ( ! $ids ) {
+			return;
+		}
+
+		// Base frontend CSS; Elementor guards against a second run.
+		$elementor->frontend->enqueue_styles();
+
+		$external = 'internal' !== get_option( 'elementor_css_print_method' );
+
+		foreach ( $ids as $id ) {
+			$this->enable_template_widget_assets( $id );
+
+			// Internal mode prints the <style> inline at the template's top — already not late.
+			if ( $external && class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+				\Elementor\Core\Files\CSS\Post::create( $id )->enqueue();
+			}
+		}
+	}
+
+	/**
+	 * Widget style/script deps of one template — Elementor's private
+	 * Frontend::handle_page_assets() for a non-page document.
+	 *
+	 * @param int $id Template post ID.
+	 */
+	protected function enable_template_widget_assets( $id ) {
+		$elementor = \Elementor\Plugin::$instance;
+
+		if ( ! isset( $elementor->assets_loader ) || ! method_exists( $elementor->assets_loader, 'enable_assets' ) ) {
+			return;
+		}
+
+		// Saved by Elementor when the template is saved. Missing (template not
+		// re-saved since Elementor 3.x) → no write here; styles load at render
+		// exactly as before.
+		$assets = get_post_meta( $id, '_elementor_page_assets', true );
+
+		if ( ! empty( $assets ) && is_array( $assets ) ) {
+			$elementor->assets_loader->enable_assets( $assets );
 		}
 	}
 
@@ -398,6 +487,15 @@ class Theme_Builder {
 			'home'     => $archive,
 			'search'   => $archive,
 		];
+	}
+
+	/**
+	 * Template IDs resolved for Custom Hooks on this request.
+	 *
+	 * @return int[]
+	 */
+	public static function custom_hook_ids() {
+		return array_values( (array) self::instance()->custom_hooks );
 	}
 
 	/**

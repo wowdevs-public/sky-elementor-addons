@@ -1,0 +1,187 @@
+.sa-mate-slider {
+    grid-gap: 36px;
+
+    min-height: 380px;
+
+    .sa-mate-primary.swiper {
+        //height
+        //  height: 480px;
+    }
+
+    >div {
+        width: 50%;
+    }
+
+    .sa-post-category {
+        font-size: 12px;
+        font-weight: 700;
+
+        a {
+            padding: 9px 16px;
+        }
+    }
+
+    .sa-post-title {
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .sa-post-text {
+        max-width: 80%;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.5em;
+        letter-spacing: 0.01em;
+
+        p {
+            margin-bottom: 1.5em;
+        }
+    }
+
+    .sa-post-img-wrapper {
+        .sa-post-img {
+            border-radius: 0.25rem;
+        }
+    }
+
+    /**
+   * TODO Dynamic global
+   */
+    .sa-post-author-thumb {
+        width: 48px;
+        height: 48px;
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .sa-post-author-text {
+        font-size: 14px;
+        line-height: 1.5;
+
+        a {
+            color: #8c8c8c;
+        }
+
+        &:hover a {
+            color: #E0528D;
+        }
+    }
+
+    // Two controls write here: the widget's own Author → Date → Color
+    // (`--sa-post-author-date-color`) and the shared Meta → Color from
+    // `register_post_meta_controls_style()` (`--sa-post-meta-color`). Only the first was
+    // read, so Meta → Color was a dead control in this widget while working fine in its
+    // siblings. The chain keeps the more specific Date colour winning when it is set.
+    .sa-post-date,
+    .sa-post-meta .sa-icon-wrap {
+        font-size: 12px;
+        color: var(--sa-post-author-date-color, var(--sa-post-meta-color, #8c8c8c));
+    }
+
+    //end
+
+    .sa-mate-primary {
+        position: relative;
+    }
+}
+
+//navigation
+
+.sa-mate-slider {
+
+    .sa-slider-navigation {
+        color: #000;
+    }
+
+    .sa-nav {
+        position: absolute;
+        z-index: 99;
+        transform: none;
+        top: 2em;
+        right: 2em;
+        left: auto;
+        margin: 0;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .sa-slider-navigation {
+        border: none;
+        font-size: var(--sa-navigation-size, 1em);
+        padding: 16px;
+        background: rgb(255, 255, 255);
+        transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1) 0s,
+            visibility 0.6s 0s,
+            transform 0.6s 0s;
+
+        &:hover {
+            color: #fff;
+            background: #404040;
+        }
+
+        &:first-child {
+            margin-right: var(--sa-navigation-spacing, 5px);
+        }
+    }
+
+    &:hover {
+        .sa-nav {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .sa-mate-slider {
+        grid-gap: 18px;
+
+        .sa-post-category {
+            font-size: 10px;
+        }
+
+        .sa-post-title {
+            font-size: 28px;
+        }
+
+        .sa-post-text {
+            max-width: 100%;
+            font-size: 16px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .elementor-widget-sky-mate-slider {
+        .sa-mate-slider {
+            display: grid;
+            height: auto;
+            grid-gap: 24px;
+
+            >div {
+                width: 100%;
+            }
+        }
+    }
+
+    .sa-mate-slider {
+        .sa-item {
+            padding: 10px;
+            height: auto;
+        }
+    }
+}
+
+
+.elementor-editor-active {
+    .sa-mate-slider {
+        .sa-nav {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}

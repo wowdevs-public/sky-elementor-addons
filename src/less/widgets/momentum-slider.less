@@ -1,0 +1,543 @@
+@import url(../utils/variables.less);
+
+.sa-momentum-slider {
+    --sa-ms-number-size: 7.5rem;
+
+    position: relative;
+    width: 100%;
+
+    // Direction, height, column width and alignment all arrive as custom properties written by
+    // their controls (see selectors_dictionary in the widget). Every value in those dictionaries
+    // sets every variable, so nothing here needs a per-value class or a media query.
+    .sa-ms__layout {
+        display: flex;
+        align-items: stretch;
+        gap: 40px;
+        flex-direction: var(--sa-ms-dir, row);
+        min-height: var(--sa-ms-minh-stack, var(--sa-ms-minh, 430px));
+    }
+
+    // Two variables, not one: a stacked column has to drop the percentage entirely, and
+    // `flex-basis` measures the CROSS axis once the row turns — 32% would become 32% TALL.
+    .sa-ms__aside {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: var(--sa-ms-aside-flex, 0 0 var(--sa-ms-aside-size, 32%));
+        max-width: var(--sa-ms-aside-max, var(--sa-ms-aside-size, 32%));
+        min-width: 0;
+        text-align: var(--sa-ms-align, left);
+    }
+
+    // --- Number -----------------------------------------------------------------------
+    // IN FLOW by default, not absolute. Absolute positioning made the number overlap the
+    // title the moment either one grew — at the shipped 7.5rem number and 2.75rem title they
+    // collided outright. The Watermark variant below opts back into overlap deliberately.
+    //
+    // pointer-events stay off so it never eats a drag aimed at the title beneath it, and there
+    // is no fixed height: the box is sized by its content, and a pinned height would clip a
+    // number scaled up through the Typography control.
+    .sa-ms-numbers {
+        position: relative;
+        width: 100%;
+        margin-bottom: 4px;
+        pointer-events: none;
+    }
+
+    .sa-ms-number {
+        display: inline-flex;
+        align-items: baseline;
+        gap: .12em;
+        overflow: hidden;
+        padding: .08em 0;
+        margin: -.08em 0;
+        font-size: var(--sa-ms-number-size);
+        font-weight: 700;
+        line-height: .85;
+        letter-spacing: -.02em;
+        // tabular figures: proportional ones change width between 01 and 04, so the slash and the total
+        // would twitch sideways on every slide change.
+        font-variant-numeric: tabular-nums;
+        color: #d8d8d8;
+    }
+
+    .sa-ms-number-sep,
+    .sa-ms-number-total {
+        font-size: .3em;
+        font-weight: 600;
+        letter-spacing: 0;
+        opacity: .5;
+    }
+
+    .sa-ms-number-sep { opacity: .32; }
+
+    .sa-ms-number-current { display: inline-block; }
+
+    .sa-ms-number-current.sa-is-rolling { animation: sa-ms-number-roll .55s cubic-bezier(.2, .8, .3, 1); }
+
+    // --- Title ------------------------------------------------------------------------
+    .sa-ms-titles {
+        position: relative;
+        width: 100%;
+        z-index: 1;
+    }
+
+    // height: auto is required by Swiper's autoHeight — it measures the active slide and animates the
+    // wrapper to match.
+    .sa-ms-titles .swiper-slide {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: auto;
+    }
+
+    .sa-ms-subtitle {
+        margin-bottom: 8px;
+        font-size: .8125rem;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .45s ease .05s, transform .45s ease .05s;
+    }
+
+    .sa-ms-title {
+        margin: 0;
+        font-size: 2.75rem;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -.02em;
+        margin-inline: var(--sa-ms-title-mi, 0);
+        clip-path: inset(-20% -8% 100% -8%);
+        transform: translateY(.1em);
+        transition: clip-path .6s cubic-bezier(.2, .8, .3, 1) .08s, transform .6s cubic-bezier(.2, .8, .3, 1) .08s;
+    }
+
+    .sa-ms-titles .swiper-slide-active {
+        .sa-ms-subtitle {
+            opacity: 1;
+            transform: none;
+        }
+
+        .sa-ms-title {
+            clip-path: inset(-20% -8% -20% -8%);
+            transform: none;
+        }
+    }
+
+    // --- Link (the Modern button) -------------------------------------------------------
+    .sa-ms-links {
+        width: 100%;
+        margin-top: 28px;
+    }
+
+    .sa-ms-links .swiper-slide { height: auto; }
+
+    .sa-ms-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        // 3px of margin so the 2px ring paints INSIDE the track's own box. The alternative —
+        // letting the track paint outside itself with overflow-clip-margin — added that margin to
+        // the page's scrollable overflow and gave every instance ~8px of horizontal scroll on a
+        // phone. Nothing here may paint outside the track.
+        margin: 3px;
+        gap: .25em;
+        padding: .95em 2.25em;
+        border-radius: 100px;
+        box-shadow: 0 0 0 2px currentColor;
+        overflow: hidden;
+        text-decoration: none;
+        font-weight: 600;
+        letter-spacing: .01em;
+        line-height: 1.2;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .45s ease .15s, transform .45s ease .15s, color .6s cubic-bezier(.23, 1, .32, 1), box-shadow .6s cubic-bezier(.23, 1, .32, 1), border-radius .6s cubic-bezier(.23, 1, .32, 1);
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+        }
+    }
+
+    .sa-ms-links .swiper-slide-active .sa-ms-link {
+        opacity: 1;
+        transform: none;
+    }
+
+    .sa-ms-links .swiper-slide:not(.swiper-slide-active) .sa-ms-link { visibility: hidden; }
+
+    .sa-ms-link .sa-icon-wrap {
+        position: absolute;
+        display: flex;
+        z-index: 2;
+        transition: all .8s cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .sa-ms-link .sa-icon-wrap svg {
+        width: 1em;
+        height: 1em;
+        fill: currentColor;
+    }
+
+    .sa-ms-link .sa-ms-link-arrow {
+        fill: none;
+        stroke: currentColor;
+    }
+
+    .sa-ms-link .sa-icon-after { right: 1em; }
+
+    .sa-ms-link .sa-icon-lead { left: -25%; }
+
+    .sa-ms-link .sa-button-text {
+        position: relative;
+        z-index: 2;
+        transform: translateX(-.7em);
+        transition: transform .8s cubic-bezier(.23, 1, .32, 1);
+    }
+
+    // Cannot use currentColor: the label flips to the hover ink while this has to stay the accent
+    // behind it, so it takes its own value from the Fill Color control.
+    .sa-ms-link-fill {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 0;
+        width: 1.25em;
+        height: 1.25em;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background-color: var(--sa-ms-btn-fill, #111);
+        opacity: 0;
+        transition: all .8s cubic-bezier(.23, 1, .32, 1);
+    }
+
+    .sa-ms-link:hover {
+        box-shadow: 0 0 0 .75em transparent;
+        border-radius: 12px;
+    }
+
+    .sa-ms-link:hover .sa-icon-after { right: -25%; }
+
+    .sa-ms-link:hover .sa-icon-lead { left: 1em; }
+
+    .sa-ms-link:hover .sa-button-text { transform: translateX(.7em); }
+
+    .sa-ms-link:hover .sa-ms-link-fill {
+        width: 16em;
+        height: 16em;
+        opacity: 1;
+    }
+
+    // `scale`, not transform — transform belongs to the reveal and would cancel it on every press.
+    .sa-ms-link:active {
+        scale: .95;
+        box-shadow: 0 0 0 4px currentColor;
+    }
+
+    // --- Images -----------------------------------------------------------------------
+    .sa-ms-images {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: var(--sa-ms-img-w, auto);
+        overflow: hidden;
+    }
+
+    // height: auto, NOT 100% — a slide's parent has no intrinsic height, so 100% collapsed to zero
+    // the moment the layout stacked. The frame's aspect-ratio is what sizes the images.
+    // The slide is a flex box so a ratio-shaped frame sits centred in it: in a row layout Swiper
+    // stretches the slide to the row's height, which is taller than the ratio whenever the text
+    // column is the taller of the two.
+    .sa-ms-images .swiper-slide {
+        display: flex;
+        align-items: center;
+        height: auto;
+        overflow: hidden;
+    }
+
+    // height stays AUTO so the ratio can resolve it. `height: 100%` was here, and with width also
+    // at 100% both axes were definite — which makes `aspect-ratio` inert, silently, and only in
+    // the layouts where something else gave the slide a height. The Height control writes the
+    // variable (and switches the ratio off) when an explicit height is wanted instead.
+    .sa-ms-image-frame {
+        position: relative;
+        width: 100%;
+        height: var(--sa-ms-image-h, auto);
+        aspect-ratio: var(--sa-ms-image-ratio, 4 / 3);
+        overflow: hidden;
+        transition: opacity .4s ease;
+    }
+
+    .sa-ms-image {
+        position: absolute;
+        top: 0;
+        left: -10%;
+        width: 120%;
+        height: 100%;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    // --- Controls ---------------------------------------------------------------------
+    // Deliberately NOT `margin-top: auto`. Pinning the row to the bottom looks tidier in a
+    // tall column, but an auto margin absorbs all the free space and leaves `justify-content`
+    // nothing to distribute — which would silently disable the Text Column Alignment control.
+    // Where the row sits vertically is that control's job.
+    .sa-ms__controls {
+        display: flex;
+        align-items: center;
+        justify-content: var(--sa-ms-justify, flex-start);
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .sa-ms__nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: none;
+    }
+
+    .sa-swiper-button-prev,
+    .sa-swiper-button-next {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        box-sizing: border-box;
+        border: 1px solid currentColor;
+        border-color: color-mix(in srgb, currentColor 15%, transparent);
+        border-radius: 50%;
+        background-color: transparent;
+        font-size: 16px;
+        color: inherit;
+        cursor: pointer;
+        // Explicit list, never `all`: `all` would animate width/height, which come from the Size control,
+        // so the buttons would visibly resize on first paint once Elementor's per-post stylesheet lands
+        // after this one.
+        transition: color .3s ease, background-color .3s ease, border-color .3s ease, opacity .3s ease;
+
+        svg {
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            transition: transform .3s cubic-bezier(.2, .8, .3, 1);
+        }
+
+        // Outline icons: the built-in arrows and any uploaded SVG drawn with strokes.
+        svg[fill="none"] {
+            fill: none;
+            stroke: currentColor;
+        }
+
+        &.swiper-button-disabled {
+            opacity: .3;
+            cursor: default;
+            pointer-events: none;
+        }
+    }
+
+    .sa-swiper-button-prev:hover,
+    .sa-swiper-button-next:hover {
+        border-color: color-mix(in srgb, currentColor 45%, transparent);
+        background-color: color-mix(in srgb, currentColor 8%, transparent);
+    }
+
+    .sa-swiper-button-prev:hover svg { transform: translateX(-3px); }
+
+    .sa-swiper-button-next:hover svg { transform: translateX(3px); }
+
+    .swiper-pagination {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        text-align: left;
+    }
+
+    .swiper-pagination-bullet {
+        flex: none;
+        width: 26px;
+        height: 3px;
+        margin: 0;
+        border-radius: 0;
+        background-color: #7a2fa0;
+        opacity: .35;
+        transition: opacity .3s ease, background-color .3s ease;
+    }
+
+    .swiper-pagination-bullet-active {
+        background-color: #e5257a;
+        opacity: 1;
+    }
+
+    }
+
+// The hover ink has to be white by default — the label sits on the filled circle — and it has to
+// beat `a:not([href]):not([tabindex]):hover { color: inherit }`, a theme reset that matches
+// whenever a slide has no link set and lands after this file. Hence the deliberately long
+// selector; the value arrives as a variable so the Hover > Text Color control still wins.
+.sa-momentum-slider .sa-ms-links .swiper-slide .sa-ms-link:hover { color: var(--sa-ms-btn-ink, #fff); }
+
+// --- Number style variants ----------------------------------------------------------------
+
+.sa-ms-num-watermark .sa-momentum-slider {
+    .sa-ms-numbers {
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin-bottom: 0;
+        z-index: 0;
+        opacity: .5;
+    }
+
+    .sa-ms-number { font-size: calc(var(--sa-ms-number-size) * 1.6); }
+
+    .sa-ms-titles { z-index: 1; }
+}
+
+// --- Bullet shapes: rail (default) and pill --------------------------------------------
+
+.sa-ms-bullet-rail .sa-momentum-slider {
+    .swiper-pagination {
+        flex: var(--sa-ms-rail-flex, 1 1 auto);
+        // No gap — the segments must touch or it is a row of dashes again, which is why the Spacing
+        // control does nothing under this shape.
+        gap: 0;
+        min-width: 100px;
+    }
+
+    .swiper-pagination-bullet {
+        position: relative;
+        flex: 1 1 0;
+        width: auto;
+        height: 2px;
+        margin: 0;
+        border-radius: 0;
+        // Not the base .35: the track has to stay legible under a full-strength fill, and an opacity here
+        // would drag the fill down with it — a child cannot be more opaque than its parent.
+        opacity: 1;
+        background-color: color-mix(in srgb, currentColor 16%, transparent);
+        transition: background-color .3s ease;
+    }
+
+    // Bullets stay clickable under this shape, and a 2px-tall target is not one.
+    .swiper-pagination-bullet::before {
+        content: '';
+        position: absolute;
+        inset: -9px 0;
+    }
+
+    // Same mechanism as Timeline, but the fallback duration is .5s, not 0s: Timeline is opt-in and
+    // autoplay-only, while the rail is the default and has to look deliberate on a slider driven by
+    // hand.
+    .swiper-pagination-bullet::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: currentColor;
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+    .swiper-pagination-bullet-active::after { animation: sa-ms-timeline var(--sa-autoplay-duration, .5s) linear forwards; }
+}
+
+.sa-ms-bullet-pill .sa-momentum-slider {
+    .swiper-pagination-bullet {
+        width: 10px;
+        height: 6px;
+        border-radius: 999px;
+        transition: width .35s cubic-bezier(.2, .8, .3, 1), opacity .3s ease, background-color .3s ease;
+    }
+
+    .swiper-pagination-bullet-active { width: 34px; }
+}
+
+@keyframes sa-ms-timeline {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+@keyframes sa-ms-number-roll {
+    from { transform: translateY(.6em); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+
+// --- Responsive ----------------------------------------------------------------------------
+@media (max-width: 1024px) {
+
+    .sa-momentum-slider {
+        --sa-ms-number-size: 5.5rem;
+
+        .sa-ms-title { font-size: 2rem; }
+
+        .sa-ms__controls {
+            gap: 20px;
+            margin-top: 32px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+
+    .sa-momentum-slider {
+        --sa-ms-number-size: 4.5rem;
+
+        .sa-ms-title { font-size: 1.75rem; }
+
+        .sa-ms__controls {
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 28px;
+        }
+    }
+
+    }
+
+@media (max-width: 479px) {
+    .sa-momentum-slider {
+        --sa-ms-number-size: 3.75rem;
+
+        .sa-ms-title { font-size: 1.5rem; }
+
+        .sa-swiper-button-prev,
+        .sa-swiper-button-next {
+            width: 38px;
+            height: 38px;
+            font-size: 14px;
+        }
+
+        .swiper-pagination { flex-wrap: wrap; }
+    }
+
+    // The rail is the exception: its segments are flex: 1 1 0, so they shrink to fit and never need to
+    // wrap.
+    .sa-ms-bullet-rail .sa-momentum-slider .swiper-pagination { flex-wrap: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sa-momentum-slider {
+        .sa-ms-number,
+        .sa-ms-subtitle,
+        .sa-ms-title,
+        .sa-ms-link,
+        .sa-ms-link .sa-icon-wrap,
+        .sa-ms-link-fill { transition-duration: .01ms; }
+
+        // The digit roll is an animation, so the rule above never reached it.
+        .sa-ms-number-current.sa-is-rolling { animation-duration: .01ms; }
+    }
+
+    // The rail fill is an animation, not a transition, so the rule above never reached it.
+    .sa-ms-bullet-rail .sa-momentum-slider .swiper-pagination-bullet-active::after,
+    .sa-ms-bullet-timeline .sa-momentum-slider .swiper-pagination-bullet-active::after { animation-duration: .01ms; }
+}

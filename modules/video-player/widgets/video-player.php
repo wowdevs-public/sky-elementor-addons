@@ -2866,7 +2866,7 @@ class Video_Player extends Widget_Base {
 		}
 
 		if ( 'vimeo' === $video['provider'] ) {
-			return 'https://vumbnail.com/' . rawurlencode( $video['video_id'] ) . '.jpg';
+			return sky_addons_get_vimeo_thumbnail( $video['video_id'] );
 		}
 
 		return '';

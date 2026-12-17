@@ -1,0 +1,26 @@
+@import url(../utils/variables.less);
+
+.elementor-widget-sky-number {
+    .sa-number {
+        // height: var(--sky-number-size, 50px);
+        // width: var(--sky-number-size, 50px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // border-radius: 50%;
+        // background: @color-primary;
+        // color: #fff;
+        font-weight: bold;
+        transform: rotate(var(--sky-number-bg-rotate, 0));
+
+        .sa-text {
+            transform: rotate(var(--sky-number-text-rotate, 0));
+        }
+    }
+}
+
+.sa-overflow-yes {
+    .sa-number {
+        overflow: hidden;
+    }
+}

@@ -70,6 +70,12 @@ class Dynamic_Tag_Product_Purchase_Note extends Tag {
 			return;
 		}
 
+		// Purchase notes are meant for buyers: only when the viewer (or the page author on the
+		// front end) may edit the product, so a Contributor cannot read them in the editor.
+		if ( ! $this->viewer_or_page_author_can( 'edit_post', (int) $product_id ) ) {
+			return;
+		}
+
 		$purchase_note = $product->get_purchase_note();
 
 		if ( empty( $purchase_note ) ) {

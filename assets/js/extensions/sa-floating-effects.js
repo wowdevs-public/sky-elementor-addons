@@ -49,27 +49,22 @@
         isBlank = function (v) {
             return '' === v || null === v || undefined === v;
         },
-        // anime.js 3.x resolves an easing name through its Penner table and calls
-        // `.apply` on the result, so an unknown name (CSS names like 'ease-in-out'
-        // from imported or hand-edited data) throws "Cannot read properties of
-        // undefined (reading 'apply')" and kills every handler after it. Map the
-        // CSS names, accept anything anime knows, fall back to the default otherwise.
+        // anime.js 5 names drop the `ease` prefix ('easeInOutSine' -> 'inOutSine'), and an unknown
+        // name silently becomes linear. Saved values and CSS names are mapped here, anything else
+        // falls back to the default.
         CSS_EASING_MAP = {
             'linear': 'linear',
-            'ease': 'easeInOutSine',
-            'ease-in': 'easeInSine',
-            'ease-out': 'easeOutSine',
-            'ease-in-out': 'easeInOutSine'
+            'ease': 'inOutSine',
+            'ease-in': 'inSine',
+            'ease-out': 'outSine',
+            'ease-in-out': 'inOutSine'
         },
-        ANIME_EASING = /^(linear|spring|steps|cubicBezier|ease(In|Out|InOut|OutIn)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Bounce|Elastic))(\(.*\))?$/,
+        ANIME_EASING = /^ease(InOut|OutIn|In|Out)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Bounce|Elastic)$/,
         normalizeEasing = function (value, fallback) {
-            if (typeof value !== 'string' || '' === value) {
-                return fallback;
-            }
             if (CSS_EASING_MAP[value]) {
                 return CSS_EASING_MAP[value];
             }
-            return ANIME_EASING.test(value) ? value : fallback;
+            return ANIME_EASING.test(value) ? value.charAt(4).toLowerCase() + value.slice(5) : fallback;
         };
     $window.on('elementor/frontend/init', function () {
         var ModuleHandler = elementorModules.frontend.handlers.Base,
@@ -83,8 +78,8 @@
 
             getDefaultSettings: function () {
                 return {
-                    direction: 'alternate',
-                    easing: 'easeInOutSine',
+                    alternate: true,
+                    ease: 'inOutSine',
                     loop: true
                 };
             },
@@ -122,7 +117,10 @@
 
             onElementChange: debounce(function (prop) {
                 if (prop.indexOf('sa_floating') !== -1) {
-                    this.anime && this.anime.restart();
+                    if (this.anime) {
+                        this.anime.revert();
+                        this.anime = null;
+                    }
                     this.run();
                 }
             }, 400),
@@ -130,8 +128,6 @@
             run: function () {
                 var options = this.getDefaultSettings(),
                     element = this.$element.get(0);
-
-                options.targets = element;
 
                 if (this.settings('enable') !== 'yes') {
                     return;
@@ -142,11 +138,20 @@
                     addAxis = function (prop, key, group) {
                         var range = self.axis(key);
                         if (!range) { return; }
-                        options[prop] = {
-                            value: range,
-                            duration: self.settings(group + '_duration.size'),
-                            delay: self.settings(group + '_delay.size') || 0
-                        };
+                        var delay = self.settings(group + '_delay.size') || 0,
+                            move = {
+                                to: range[1],
+                                duration: self.settings(group + '_duration.size') || 1000
+                            };
+
+                        // The delay is a resting keyframe, so it repeats in every loop. anime.js 5
+                        // runs a `delay` only once, before the first loop.
+                        if (delay) {
+                            options[prop] = [{ from: range[0], to: range[0], duration: delay }, move];
+                        } else {
+                            move.from = range[0];
+                            options[prop] = move;
+                        }
                     };
 
                 if (this.settings('translate_toggle')) {
@@ -170,7 +175,7 @@
                     addAxis('skewY', 'skew_y', 'skew');
                 }
 
-                options.easing = normalizeEasing(this.settings('easing'), options.easing);
+                options.ease = normalizeEasing(this.settings('easing'), options.ease);
 
                 if (
                     this.settings('translate_toggle') ||
@@ -178,12 +183,15 @@
                     this.settings('scale_toggle') ||
                     this.settings('skew_toggle')
                 ) {
-                    this.anime = window.anime && window.anime(options);
+                    this.anime = window.SkyAddonsAnime && window.SkyAddonsAnime.animate(element, options);
                 }
 
             }
         });
 
+
+        // Atomic (V4) elements: the bridge runs this same handler (includes/atomic in Sky Addons Core).
+        (window.SkyAddonsAtomic = window.SkyAddonsAtomic || { handlers: {} }).handlers['floating-effects'] = FloatingEffects;
 
         elementorFrontend.hooks.addAction('frontend/element_ready/widget', function ($scope) {
             elementorFrontend.elementsHandler.addHandler(FloatingEffects, {

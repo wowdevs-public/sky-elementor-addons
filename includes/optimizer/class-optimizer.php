@@ -33,7 +33,7 @@ class Optimizer {
 		add_action( 'sky_addons_auto_regenerate', [ $this, 'auto_regenerate' ] );
 
 		// Background runner — bypasses the AJAX/admin PHP execution limit by running
-		// inside a wp-cron lifetime where we can lift set_time_limit and ignore_user_abort.
+		// inside wp-cron, where the build gets a longer time limit of its own.
 		add_action( 'sky_addons_run_regenerate_background', [ $this, 'run_background_regenerate' ] );
 
 		// Regenerate when either Sky Addons plugin is updated, so a stale bundle never
@@ -139,6 +139,9 @@ class Optimizer {
 	 */
 	const PROGRESS_STALE_AFTER = 60;
 
+	/** Seconds one bundle build may take. */
+	const BUILD_TIME_LIMIT = 300;
+
 	/**
 	 * Queue a background regenerate and nudge wp-cron so it fires on the next
 	 * request without waiting for natural traffic. Returns the initial progress
@@ -177,8 +180,8 @@ class Optimizer {
 	}
 
 	/**
-	 * Background runner — executed inside wp-cron so we can safely lift PHP
-	 * execution limits. Honours the runner lock to prevent double-execution
+	 * Background runner — executed inside wp-cron. Only the build itself runs with
+	 * a longer time limit. Honours the runner lock to prevent double-execution
 	 * when wp-cron fires the same event twice in quick succession.
 	 */
 	public function run_background_regenerate() {
@@ -192,9 +195,6 @@ class Optimizer {
 			}
 		}
 
-		@set_time_limit( 0 );        // phpcs:ignore WordPress.PHP.NoSilencedErrors
-		@ignore_user_abort( true );  // phpcs:ignore WordPress.PHP.NoSilencedErrors
-
 		$trigger = isset( $current['trigger'] ) ? (string) $current['trigger'] : 'manual';
 
 		// Only 'generated' mode maintains an uploads bundle. 'full' uses the shipped
@@ -206,12 +206,29 @@ class Optimizer {
 
 		self::write_progress( 'collecting', 0, 'running', '', $trigger );
 
-		$manager = new Asset_Manager();
-		$ok      = (bool) $manager->generate(
-			static function ( $phase, $percent ) use ( $trigger ) {
-				self::write_progress( $phase, $percent, 'running', '', $trigger );
+		// Only the build itself gets more time. Both values go back afterwards, so other
+		// cron jobs in this request keep the limits of the server.
+		$time_limit = (int) ini_get( 'max_execution_time' );
+		$user_abort = (bool) ignore_user_abort( true );
+		$can_extend = $time_limit > 0 && $time_limit < self::BUILD_TIME_LIMIT && function_exists( 'set_time_limit' );
+
+		if ( $can_extend ) {
+			set_time_limit( self::BUILD_TIME_LIMIT );
+		}
+
+		try {
+			$manager = new Asset_Manager();
+			$ok      = (bool) $manager->generate(
+				static function ( $phase, $percent ) use ( $trigger ) {
+					self::write_progress( $phase, $percent, 'running', '', $trigger );
+				}
+			);
+		} finally {
+			if ( $can_extend ) {
+				set_time_limit( $time_limit );
 			}
-		);
+			ignore_user_abort( $user_abort );
+		}
 
 		if ( $ok ) {
 			self::write_progress( 'done', 100, 'done', '', $trigger );

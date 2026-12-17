@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Sky Addons for Elementor
  * Plugin URI: https://skyaddons.com/
- * Description: <a href="https://skyaddons.com/">Sky Addons for Elementor</a> offers a range of advanced and engaging widgets for your website. With features like Free Elementor Templates Library, card, advanced accordion, advanced slider, advanced skill bars, dual button, image compare, info box, list group, logo grid, team member, floating effects  and many more, it's easy to find what you're looking for. Install it today to create a better web!
- * Version: 4.0.0
+ * Description: <a href="https://skyaddons.com/">Sky Addons for Elementor</a> is an animation builder and Elementor addons plugin in one: 119 widgets, a free header footer and theme builder, 77 dynamic tags, 167+ ready templates and 2,000+ ready sections and blocks.
+ * Version: 4.4.0
  * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: wowDevs
@@ -13,7 +13,7 @@
  * License: GPLv3 or later
  * License URI: https://opensource.org/licenses/GPL-3.0
  * Elementor requires at least: 3.0.0
- * Elementor tested up to: 4.2
+ * Elementor tested up to: 4.4
  *
  * @package Sky_Addons
  */
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKY_ADDONS_VERSION', '4.0.0' );
+define( 'SKY_ADDONS_VERSION', '4.4.0' );
 define( 'SKY_ADDONS_SLUG', 'sky-addons' );
 
 define( 'SKY_ADDONS__FILE__', __FILE__ );
@@ -69,6 +69,18 @@ if ( ! function_exists( '_is_sky_addons_pro_activated' ) ) {
 
 if ( ! _is_sky_addons_pro_activated() ) {
 	require_once SKY_ADDONS_INC_PATH . 'pro-widget-map.php';
+}
+
+// wowDevs sale banner: on the Sky Addons screen only. The AJAX request is the close button.
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only screen check.
+if ( is_admin() && ( wp_doing_ajax() || ( isset( $_GET['page'] ) && 'sky-addons' === $_GET['page'] ) ) ) {
+	require_once SKY_ADDONS_INC_PATH . 'wowdevs-offer/loader.php';
+	wowdevs_offer_register(
+		[
+			'product' => 'sky-addons',
+			'page'    => 'sky-addons',
+		]
+	);
 }
 
 function sky_addons_load_plugin() {
@@ -140,7 +152,7 @@ function sky_addons_fail_load() {
 
 		$install_url = wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ), 'install-plugin_elementor' );
 
-		$message  = '<p>' . esc_html__( 'Sky Addons for Elementor is not working because you need to install the Elemenor plugin', 'sky-elementor-addons' ) . '</p>';
+		$message  = '<p>' . esc_html__( 'Sky Addons for Elementor is not working because you need to install the Elementor plugin', 'sky-elementor-addons' ) . '</p>';
 		$message .= '<p>' . sprintf( '<a href="%s" class="button-primary">%s</a>', $install_url, esc_html__( 'Install Elementor Now', 'sky-elementor-addons' ) ) . '</p>';
 	}
 
@@ -191,69 +203,3 @@ function sky_addons_activate() {
 }
 
 register_activation_hook( SKY_ADDONS__FILE__, 'sky_addons_activate' );
-
-
-/**
- * SDK Integration
- */
-
-if ( ! function_exists( 'dci_plugin_sky_addons' ) ) {
-	function dci_plugin_sky_addons() {
-
-		// Include DCI SDK.
-		require_once __DIR__ . '/dci/start.php';
-
-		dci_dynamic_init(
-			[
-				'product_id'           => 1,
-				'plugin_name'          => 'Sky Addons for Elementor', // make simple, must not empty
-				'plugin_title'         => 'Love using Sky Addons? Congrats 🎉  ( Never miss an Important Update )', // You can describe your plugin title here
-				'plugin_icon'          => SKY_ADDONS_ASSETS_URL . 'images/sky-logo-gradient.svg', // delete the line of you don't need
-				'api_endpoint'         => 'https://dashboard.wowdevs.com/wp-json/dci/v1/data-insights',
-				'slug'                 => 'sky-elementor-addons',
-				'core_file'            => false,
-				'plugin_deactivate_id' => false,
-				'menu'                 => [
-					'slug' => 'sky-addons',
-				],
-				'public_key'           => 'pk_KBsDjbVN4rZidFoSQzBFrXIuMmHvOJvm',
-				'is_premium'           => false,
-				'popup_notice'         => false,
-				'deactivate_feedback'  => true,
-				'delay_time'           => [
-					'time' => 3 * DAY_IN_SECONDS,
-				],
-				'text_domain'          => 'sky-elementor-addons',
-				'plugin_msg'           => '<p>Be Top-contributor by sharing non-sensitive plugin data and create an impact to the global WordPress community today! You can receive valuable emails periodically.</p>',
-			]
-		);
-	}
-	add_action( 'admin_init', 'dci_plugin_sky_addons' );
-}
-
-
-/**
- * Review Automation Integration
- */
-
-if ( ! function_exists( 'sky_addons_rc_plugin' ) ) {
-	function sky_addons_rc_plugin() {
-
-		require_once SKY_ADDONS_PATH . 'includes/feedbacks/start.php';
-
-		rc_dynamic_init(
-			[
-				'plugin_name'  => 'Sky Addons for Elementor',
-				'plugin_icon'  => SKY_ADDONS_ASSETS_URL . 'images/sky-logo-gradient.svg',
-				'slug'         => 'sky-elementor-addons',
-				'menu'         => [
-					'slug' => 'sky-addons',
-				],
-				'review_url'   => 'https://wordpress.org/support/plugin/sky-elementor-addons/reviews/#new-post',
-				'plugin_title' => 'Yay! Great that you\'re using Sky Addons',
-				'plugin_msg'   => '<p>Loved using Sky Addons on your website? Share your experience in a review and help us spread the love to everyone right now. Good words will help the community.</p>',
-			]
-		);
-	}
-	add_action( 'admin_init', 'sky_addons_rc_plugin' );
-}

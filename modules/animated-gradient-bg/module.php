@@ -54,12 +54,10 @@ class Module extends Module_Base {
 			]
 		);
 
-		$sa_agbg_direction_value = ( true === sky_addons_init_pro() ) ? true : false;
-
 		$element->add_control(
 			'sa_agbg_direction',
 			[
-				'label'              => esc_html__( 'Direction', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+				'label'              => esc_html__( 'Direction', 'sky-elementor-addons' ),
 				'type'               => Controls_Manager::SELECT,
 				'default'            => 'left-right',
 				'options'            => [
@@ -69,7 +67,7 @@ class Module extends Module_Base {
 					'radial'     => esc_html__( 'Radial', 'sky-elementor-addons' ),
 					// 'custom'  => esc_html__('custom', 'sky-elementor-addons'), // todo
 				],
-				'frontend_available' => $sa_agbg_direction_value,
+				'frontend_available' => true,
 				'condition'          => [
 					'sa_agbg_enable' => 'yes',
 				],

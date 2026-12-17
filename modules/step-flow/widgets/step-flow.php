@@ -1316,9 +1316,9 @@ class Step_Flow extends Widget_Base {
 			if ( $settings['link']['nofollow'] ) {
 				$this->add_render_attribute( 'link_attr', 'rel', 'nofollow' );
 			}
-		} else {
-			$this->add_render_attribute( 'link_attr', 'href', 'javascript:void(0);' );
 		}
+		// No URL → no href. A `javascript:void(0)` href fails Lighthouse "Links are not
+		// crawlable"; the bare <a> keeps the title's current colour (themes style `a`).
 		?>
 		<div class="sa-step-flow sa-text-center">
 			<?php

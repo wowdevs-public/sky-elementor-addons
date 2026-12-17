@@ -73,40 +73,43 @@ class Dynamic_Tag_User_Info extends \Elementor\Core\DynamicTags\Tag {
 			return;
 		}
 
+		// Any registered user writes these fields, so brackets are encoded against do_shortcode().
 		$user_info_type = $this->get_settings_for_display( 'user_info_type' );
 		switch ( $user_info_type ) {
 			case 'id':
 				echo esc_html( $user_id );
 				break;
 			case 'name':
-				echo esc_html( $user->display_name );
+				echo $this->neutralize_shortcodes( esc_html( $user->display_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'email':
-				echo esc_html( $user->user_email );
+				if ( $this->can_show_private_user_data( $user_id ) ) {
+					echo esc_html( $user->user_email );
+				}
 				break;
 			case 'website':
-				echo esc_html( $user->user_url );
+				echo $this->neutralize_shortcodes( esc_html( $user->user_url ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'display_name':
-				echo esc_html( $user->display_name );
+				echo $this->neutralize_shortcodes( esc_html( $user->display_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'nickname':
-				echo esc_html( $user->nickname );
+				echo $this->neutralize_shortcodes( esc_html( $user->nickname ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'first_name':
-				echo esc_html( $user->first_name );
+				echo $this->neutralize_shortcodes( esc_html( $user->first_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'last_name':
-				echo esc_html( $user->last_name );
+				echo $this->neutralize_shortcodes( esc_html( $user->last_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'description':
-				echo esc_html( $user->description );
+				echo $this->neutralize_shortcodes( esc_html( $user->description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 			case 'role':
 				echo esc_html( $user->roles[0] );
 				break;
 			default:
-				echo esc_html( $user->display_name );
+				echo $this->neutralize_shortcodes( esc_html( $user->display_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 				break;
 		}
 	}

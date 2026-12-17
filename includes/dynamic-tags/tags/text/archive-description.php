@@ -40,7 +40,8 @@ class Dynamic_Tag_Archive_Description extends \Elementor\Core\DynamicTags\Tag {
 		if ( is_category() || is_tag() || is_tax() ) {
 			$description = term_description();
 		} elseif ( is_author() ) {
-			$description = get_the_author_meta( 'description' );
+			// Written by the author: encode [ ] so do_shortcode() cannot run it.
+			$description = $this->neutralize_shortcodes( get_the_author_meta( 'description' ) );
 		} elseif ( is_post_type_archive() ) {
 			$description = get_the_post_type_description();
 		}

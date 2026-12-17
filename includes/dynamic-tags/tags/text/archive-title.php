@@ -58,7 +58,8 @@ class Dynamic_Tag_Archive_Title extends \Elementor\Core\DynamicTags\Tag {
 				? sprintf( esc_html__( 'Search Results for: %s', 'sky-elementor-addons' ), get_search_query() )
 				: get_search_query();
 
-			echo wp_kses_post( $this->apply_word_limit( $title ) );
+			// Visitor input: escape, then encode [ ] so do_shortcode() cannot run it.
+			echo $this->neutralize_shortcodes( esc_html( $this->apply_word_limit( $title ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_html() first.
 
 			return;
 		}
@@ -67,7 +68,7 @@ class Dynamic_Tag_Archive_Title extends \Elementor\Core\DynamicTags\Tag {
 			$blog_page_id = (int) get_option( 'page_for_posts' );
 			$title        = $blog_page_id ? get_the_title( $blog_page_id ) : esc_html__( 'Blog', 'sky-elementor-addons' );
 
-			echo wp_kses_post( $this->apply_word_limit( $title ) );
+			echo $this->neutralize_shortcodes( wp_kses_post( $this->apply_word_limit( $title ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered with wp_kses_post() first.
 
 			return;
 		}
@@ -96,6 +97,6 @@ class Dynamic_Tag_Archive_Title extends \Elementor\Core\DynamicTags\Tag {
 			}
 		}
 
-		echo wp_kses_post( $this->apply_word_limit( $title ) );
+		echo $this->neutralize_shortcodes( wp_kses_post( $this->apply_word_limit( $title ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered with wp_kses_post() first.
 	}
 }

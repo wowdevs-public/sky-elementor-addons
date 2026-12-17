@@ -116,7 +116,7 @@ if ( ! function_exists( 'sky_addons_core' ) ) {
 
 if ( ! function_exists( 'sky_addons_get_icon' ) ) {
 	function sky_addons_get_icon() {
-		return '<span class="sky-ctrl-section-icon-wrapper"><img src="' . SKY_ADDONS_ASSETS_URL . 'images/sky-logo-gradient.png" class="sky-ctrl-section-icon" alt="Sky Addons" title="Sky Addons"></span>';
+		return '<span class="sky-ctrl-section-icon-wrapper"><img src="' . SKY_ADDONS_ASSETS_URL . 'images/app-icon-256x256.png" class="sky-ctrl-section-icon" alt="Sky Addons" title="Sky Addons"></span>';
 	}
 }
 
@@ -580,6 +580,112 @@ if ( ! function_exists( 'sky_addons_display_el_tem_by_id' ) ) {
 	}
 }
 
+
+/**
+ * Whether an Elementor template chosen in a widget may be rendered for the current visitor.
+ *
+ * Elementor renders any post id it is handed, whatever its status. A widget's template id is
+ * saved by whoever edited the page, so without this check a Contributor could point a widget at
+ * someone else's draft or private post and read it in their own preview. Published content is
+ * always allowed; anything else only for a user who is allowed to read that post.
+ *
+ * @param int $template_id Template post ID.
+ * @return bool
+ */
+if ( ! function_exists( 'sky_addons_can_render_template' ) ) {
+	function sky_addons_can_render_template( $template_id ) {
+		$template_id = is_scalar( $template_id ) ? absint( $template_id ) : 0;
+
+		if ( ! $template_id ) {
+			return false;
+		}
+
+		$status = get_post_status( $template_id );
+
+		if ( 'publish' === $status ) {
+			return true;
+		}
+
+		return false !== $status && current_user_can( 'read_post', $template_id );
+	}
+}
+
+/**
+ * Thumbnail address of a Vimeo video, asked from Vimeo's own oEmbed endpoint and cached.
+ *
+ * A failed answer is cached too (one hour), so a blocked host does not slow down every page view.
+ *
+ * @param string $video_id Numeric Vimeo ID.
+ * @return string Image URL, or an empty string.
+ */
+if ( ! function_exists( 'sky_addons_get_vimeo_thumbnail' ) ) {
+	function sky_addons_get_vimeo_thumbnail( $video_id ) {
+		$video_id = (string) $video_id;
+
+		if ( ! ctype_digit( $video_id ) ) {
+			return '';
+		}
+
+		$key   = 'sky_vimeo_thumb_' . $video_id;
+		$thumb = get_transient( $key );
+
+		if ( is_string( $thumb ) ) {
+			return $thumb;
+		}
+
+		$data  = _wp_oembed_get_object()->get_data( 'https://vimeo.com/' . $video_id, [ 'width' => 1280 ] );
+		$thumb = is_object( $data ) && ! empty( $data->thumbnail_url ) ? esc_url_raw( $data->thumbnail_url, [ 'https' ] ) : '';
+
+		if ( ! preg_match( '/(^|\.)vimeocdn\.com$/', (string) wp_parse_url( $thumb, PHP_URL_HOST ) ) ) {
+			$thumb = '';
+		}
+
+		set_transient( $key, $thumb, $thumb ? WEEK_IN_SECONDS : HOUR_IN_SECONDS );
+
+		return $thumb;
+	}
+}
+
+/**
+ * Encode shortcode brackets in HTML that holds text written by a visitor or a low-level user.
+ *
+ * Widget output becomes part of the_content, where WordPress runs do_shortcode() on it.
+ * The hex entities are on purpose: unescape_invalid_shortcodes() turns the decimal ones
+ * (&#91; and &#93;) back into brackets, so a second do_shortcode() pass, such as the one of
+ * Elementor's element cache, would still run the shortcode. Script and style blocks are kept
+ * as they are, because an entity inside them would break the code.
+ *
+ * @param string $html Escaped HTML.
+ * @return string
+ */
+if ( ! function_exists( 'sky_addons_neutralize_shortcodes' ) ) {
+	function sky_addons_neutralize_shortcodes( $html ) {
+		$html   = (string) $html;
+		$encode = [
+			'['     => '&#x5B;',
+			']'     => '&#x5D;',
+			'&#91;' => '&#x5B;',
+			'&#93;' => '&#x5D;',
+		];
+		$parts  = preg_split( '#(<(script|style)\b[^>]*>.*?</\2\s*>)#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+
+		if ( ! is_array( $parts ) ) {
+			return strtr( $html, $encode );
+		}
+
+		// Each match adds two parts: the whole block, then its tag name.
+		$output = '';
+		foreach ( $parts as $index => $part ) {
+			if ( 0 === $index % 3 ) {
+				$output .= strtr( $part, $encode );
+			} elseif ( 1 === $index % 3 ) {
+				$output .= $part;
+			}
+		}
+
+		return $output;
+	}
+}
 
 /**
  * Render Elementor Content

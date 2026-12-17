@@ -1410,7 +1410,8 @@ class Glory_Slider extends Widget_Base {
 		} elseif ( 'dailymotion' === $video_type ) {
 			$thumb_url = '//www.dailymotion.com/thumbnail/video/' . $video_id;
 		} elseif ( 'vimeo' === $video_type ) {
-			$thumb_url = '//vumbnail.com/' . $video_id . '.jpg';
+			$thumb_url = sky_addons_get_vimeo_thumbnail( $video_id );
+			$thumb_url = $thumb_url ? $thumb_url : Utils::get_placeholder_image_src();
 		} else {
 			$thumb_url = Utils::get_placeholder_image_src();
 		}

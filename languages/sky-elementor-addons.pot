@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sky Addons for Elementor 4.0.0\n"
+"Project-Id-Version: Sky Addons for Elementor 4.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sky-elementor-addons\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-15T02:19:27+00:00\n"
+"POT-Creation-Date: 2026-12-17T13:19:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: sky-elementor-addons\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: sky-elementor-addons.php
-msgid "<a href=\"https://skyaddons.com/\">Sky Addons for Elementor</a> offers a range of advanced and engaging widgets for your website. With features like Free Elementor Templates Library, card, advanced accordion, advanced slider, advanced skill bars, dual button, image compare, info box, list group, logo grid, team member, floating effects  and many more, it's easy to find what you're looking for. Install it today to create a better web!"
+msgid "<a href=\"https://skyaddons.com/\">Sky Addons for Elementor</a> is an animation builder and Elementor addons plugin in one: 119 widgets, a free header footer and theme builder, 77 dynamic tags, 167+ ready templates and 2,000+ ready sections and blocks."
 msgstr ""
 
 #. Author of the plugin
@@ -46,194 +46,66 @@ msgstr ""
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: class-core.php:168
+#: class-core.php:171
 #: modules/table/widgets/table.php:436
-#: plugin.php:544
+#: plugin.php:566
 msgid "Sky Addons"
 msgstr ""
 
-#: class-core.php:212
+#: class-core.php:243
 msgid "PHP Version"
 msgstr ""
 
-#: class-core.php:218
+#: class-core.php:249
 msgid "WordPress Version"
 msgstr ""
 
-#: class-core.php:224
+#: class-core.php:255
 msgid "Max Execution Time"
 msgstr ""
 
-#: class-core.php:230
+#: class-core.php:261
 msgid "Memory Limit"
 msgstr ""
 
-#: class-core.php:236
+#: class-core.php:267
 msgid "Max Post Limit"
 msgstr ""
 
-#: class-core.php:242
+#: class-core.php:273
 msgid "Max Upload Size"
 msgstr ""
 
-#: class-core.php:248
+#: class-core.php:279
 msgid "Uploads Folder Writable"
 msgstr ""
 
-#: class-core.php:254
+#: class-core.php:285
 msgid "MultiSite"
 msgstr ""
 
-#: class-core.php:255
+#: class-core.php:286
 msgid "Multisite"
 msgstr ""
 
-#: class-core.php:255
+#: class-core.php:286
 msgid "Single Site"
 msgstr ""
 
-#: class-core.php:260
+#: class-core.php:291
 msgid "GZip Enabled"
 msgstr ""
 
-#: class-core.php:266
+#: class-core.php:297
 msgid "Debug Mode"
 msgstr ""
 
-#: class-core.php:267
+#: class-core.php:298
 msgid "Turned On"
 msgstr ""
 
-#: class-core.php:267
+#: class-core.php:298
 msgid "Turned Off"
-msgstr ""
-
-#: dci/deactivate-feedback.php:48
-msgid "Give feedback"
-msgstr ""
-
-#: dci/deactivate-feedback.php:50
-msgid "Goodbyes are never easy. If you have a moment, please share your feedback on how we can improve."
-msgstr ""
-
-#: dci/deactivate-feedback.php:76
-msgid "Switching Domain"
-msgstr ""
-
-#: dci/deactivate-feedback.php:99
-msgid "Couldn't understand"
-msgstr ""
-
-#: dci/deactivate-feedback.php:146
-msgid "Found a better plugin"
-msgstr ""
-
-#: dci/deactivate-feedback.php:163
-msgid "Missing a specific feature"
-msgstr ""
-
-#: dci/deactivate-feedback.php:201
-msgid "Not working"
-msgstr ""
-
-#: dci/deactivate-feedback.php:225
-msgid "Others"
-msgstr ""
-
-#: dci/deactivate-feedback.php:233
-msgid "What is the main reason for deactivating?"
-msgstr ""
-
-#: dci/deactivate-feedback.php:239
-msgid "Skip & Deactivate"
-msgstr ""
-
-#: dci/deactivate-feedback.php:243
-msgid "Cancel"
-msgstr ""
-
-#: dci/deactivate-feedback.php:248
-msgid "Submit & Deactivate"
-msgstr ""
-
-#: dci/insights.php:659
-msgid "Learn More"
-msgstr ""
-
-#: dci/insights.php:668
-msgid "Yes, I'd Love To Contribute"
-msgstr ""
-
-#: dci/insights.php:671
-msgid "Skip For Now"
-msgstr ""
-
-#: dci/insights.php:674
-msgid "No Thanks"
-msgstr ""
-
-#: dci/insights.php:709
-msgid "What we"
-msgstr ""
-
-#: dci/insights.php:710
-msgid "collect"
-msgstr ""
-
-#: dci/insights.php:718
-msgid "Allow"
-msgstr ""
-
-#: dci/insights.php:721
-msgid "I'll Skip For Now"
-msgstr ""
-
-#: dci/insights.php:724
-msgid "Don't Allow"
-msgstr ""
-
-#: dci/notice.php:21
-msgid "Never miss an important update."
-msgstr ""
-
-#: dci/notice.php:24
-msgid "Get notified when there are new updates available for your plugins and themes. In the current version of this message it is clear that you are being sent a confirmation email to confirm your opt-in."
-msgstr ""
-
-#: dci/notice.php:42
-msgid "Allow & Continue"
-msgstr ""
-
-#: dci/notice.php:46
-msgid "Skip"
-msgstr ""
-
-#: dci/notice.php:52
-msgid "Which permission are being granted?"
-msgstr ""
-
-#: dci/notice.php:64
-msgid "View Basic Profile Info."
-msgstr ""
-
-#: dci/notice.php:67
-msgid "Your WordPress user's first & last name, and email address."
-msgstr ""
-
-#: dci/notice.php:79
-msgid "View Basic Website Info."
-msgstr ""
-
-#: dci/notice.php:82
-msgid "Homepage URL & title, WP & PHP versions, and site language."
-msgstr ""
-
-#: dci/notice.php:94
-msgid "View Basic Plugin Info."
-msgstr ""
-
-#: dci/notice.php:97
-msgid "Current Plugin & SDK versions, and if active or uninstalled."
 msgstr ""
 
 #: includes/admin/class-menu.php:95
@@ -264,32 +136,40 @@ msgid "Theme Builder"
 msgstr ""
 
 #: includes/admin/class-menu.php:125
-#: includes/admin/Classes/class-sky-addons-admin.php:1885
+msgid "Starter Sites"
+msgstr ""
+
+#: includes/admin/class-menu.php:130
+#: includes/admin/Classes/class-sky-addons-admin.php:1844
 #: includes/custom-scripts/class-custom-scripts-data.php:121
 #: includes/custom-scripts/class-custom-scripts-data.php:123
 #: includes/custom-scripts/class-custom-scripts-data.php:124
 msgid "Custom Scripts"
 msgstr ""
 
-#: includes/admin/class-menu.php:130
+#: includes/admin/class-menu.php:137
+msgid "Form Entries"
+msgstr ""
+
+#: includes/admin/class-menu.php:143
 #: includes/dynamic-tags/tags/text/post-title.php:116
 #: includes/dynamic-tags/utils.php:87
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-menu.php:136
+#: includes/admin/class-menu.php:149
 msgid "Get PRO"
 msgstr ""
 
-#: includes/admin/class-menu.php:143
+#: includes/admin/class-menu.php:156
 msgid "License"
 msgstr ""
 
-#: includes/admin/class-menu.php:149
+#: includes/admin/class-menu.php:162
 msgid "Help & Support"
 msgstr ""
 
-#: includes/admin/class-menu.php:193
+#: includes/admin/class-menu.php:206
 #: modules/advanced-accordion/widgets/advanced-accordion.php:420
 #: modules/advanced-slider/widgets/advanced-slider.php:685
 #: modules/changelog/widgets/changelog.php:65
@@ -298,75 +178,120 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:542
 #: modules/slinky-menu/widgets/slinky-menu.php:90
 #: modules/stellar-slider/widgets/stellar-slider.php:630
+#: modules/sticky/module.php:74
 #: modules/table/widgets/table.php:1065
 #: modules/video-player/widgets/video-player.php:461
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-menu.php:201
+#: includes/admin/class-menu.php:214
 msgid "Get 30% OFF!"
 msgstr ""
 
-#: includes/admin/class-menu.php:202
-#: includes/admin/Classes/class-sky-addons-admin.php:69
+#: includes/admin/class-menu.php:215
 msgid "Get Pro"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:69
-msgid "Get 70% OFF on Sky Addons Pro. Limited Time Offer! "
+#: includes/admin/class-review-notice.php:39
+msgid "Enjoying Sky Addons?"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:86
-msgid "<strong>Widgets Analytics not working. </strong> Please activate Data Sharing features to make it workable from here - <strong> Elementor > Settings > General > Usage Data Sharing</strong>"
+#: includes/admin/class-review-notice.php:40
+msgid "A short review on WordPress.org helps other people find the plugin."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:257
+#: includes/admin/class-review-notice.php:42
+msgid "Write a review"
+msgstr ""
+
+#: includes/admin/class-review-notice.php:43
+msgid "Maybe later"
+msgstr ""
+
+#: includes/admin/class-review-notice.php:44
+msgid "Do not show again"
+msgstr ""
+
+#: includes/admin/class-review-notice.php:71
+#: includes/admin/class-usage-tracking.php:186
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:144
+msgid "Help improve Sky Addons?"
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:146
+msgid "If you agree, this site sends a report to wowDevs once a month: the site admin email address, the site URL, the Sky Addons, WordPress and PHP versions, the site language, whether it is a multisite, the name and version of the active theme, and the name, version and file name of the active plugins. We use it to plan features and may email you about Sky Addons."
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:149
+msgid "Nothing is sent unless you agree. You can stop it at any time under Sky Addons → Advanced → Privacy."
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:150
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:153
+msgid "Yes, share"
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:154
+msgid "No, thanks"
+msgstr ""
+
+#: includes/admin/class-usage-tracking.php:155
+msgid "Ask me later"
+msgstr ""
+
+#: includes/admin/Classes/class-sky-addons-admin.php:216
 #: modules/advanced-accordion/module.info.php:8
 #: modules/advanced-accordion/widgets/advanced-accordion.php:65
 msgid "Advanced Accordion"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:270
+#: includes/admin/Classes/class-sky-addons-admin.php:229
 msgid "Advanced Counter"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:283
+#: includes/admin/Classes/class-sky-addons-admin.php:242
 msgid "Advanced Search"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:296
+#: includes/admin/Classes/class-sky-addons-admin.php:255
 #: modules/advanced-skill-bars/module.info.php:8
 #: modules/advanced-skill-bars/widgets/advanced-skill-bars.php:26
 msgid "Advanced Skill Bars"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:309
+#: includes/admin/Classes/class-sky-addons-admin.php:268
 #: modules/advanced-slider/module.info.php:8
 #: modules/advanced-slider/widgets/advanced-slider.php:55
 msgid "Advanced Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:322
+#: includes/admin/Classes/class-sky-addons-admin.php:281
 #: modules/animated-heading/module.info.php:8
 #: modules/animated-heading/widgets/animated-heading.php:23
 msgid "Animated Heading"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:335
+#: includes/admin/Classes/class-sky-addons-admin.php:294
 #: modules/audio-player/module.info.php:8
 #: modules/audio-player/widgets/audio-player.php:26
 msgid "Audio Player"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:348
+#: includes/admin/Classes/class-sky-addons-admin.php:307
 msgid "Breadcrumbs"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:361
+#: includes/admin/Classes/class-sky-addons-admin.php:320
 msgid "Calculator"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:374
+#: includes/admin/Classes/class-sky-addons-admin.php:333
 #: modules/audio-player/widgets/audio-player.php:82
 #: modules/audio-player/widgets/audio-player.php:395
 #: modules/card/module.info.php:8
@@ -376,265 +301,269 @@ msgstr ""
 msgid "Card"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:387
+#: includes/admin/Classes/class-sky-addons-admin.php:346
 #: modules/changelog/module.info.php:8
 #: modules/changelog/widgets/changelog.php:25
 msgid "Changelog"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:400
+#: includes/admin/Classes/class-sky-addons-admin.php:359
 #: modules/content-switcher/module.info.php:8
 #: modules/content-switcher/widgets/content-switcher.php:27
 #: modules/content-switcher/widgets/content-switcher.php:72
 msgid "Content Switcher"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:413
+#: includes/admin/Classes/class-sky-addons-admin.php:372
 msgid "Circle Hub"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:426
+#: includes/admin/Classes/class-sky-addons-admin.php:385
 msgid "Comparison Table"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:439
+#: includes/admin/Classes/class-sky-addons-admin.php:398
 msgid "Diamond Gallery"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:452
+#: includes/admin/Classes/class-sky-addons-admin.php:411
 #: modules/table/module.info.php:8
 #: modules/table/widgets/table.php:47
 #: modules/table/widgets/table.php:1210
 msgid "Table"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:465
+#: includes/admin/Classes/class-sky-addons-admin.php:424
 #: modules/dual-button/module.info.php:8
 #: modules/dual-button/widgets/dual-button.php:26
 msgid "Dual Button"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:478
+#: includes/admin/Classes/class-sky-addons-admin.php:437
 #: modules/fellow-slider/module.info.php:8
 #: modules/fellow-slider/widgets/fellow-slider.php:40
 #: modules/fellow-slider/widgets/fellow-slider.php:551
 msgid "Fellow Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:491
+#: includes/admin/Classes/class-sky-addons-admin.php:450
 msgid "Facebook Feed Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:504
+#: includes/admin/Classes/class-sky-addons-admin.php:463
 #: modules/fancy-testimonial/module.info.php:8
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:60
 msgid "Fancy Testimonial"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:517
+#: includes/admin/Classes/class-sky-addons-admin.php:476
 msgid "Flow Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:530
+#: includes/admin/Classes/class-sky-addons-admin.php:489
 msgid "Facebook Feed"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:543
-#: includes/admin/Classes/class-sky-addons-admin.php:2178
+#: includes/admin/Classes/class-sky-addons-admin.php:502
+#: includes/admin/Classes/class-sky-addons-admin.php:2137
 msgid "Form Builder"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:556
+#: includes/admin/Classes/class-sky-addons-admin.php:515
 msgid "Google Reviews"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:569
+#: includes/admin/Classes/class-sky-addons-admin.php:528
 msgid "Google Reviews Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:582
+#: includes/admin/Classes/class-sky-addons-admin.php:541
 msgid "Full Page Menu"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:595
+#: includes/admin/Classes/class-sky-addons-admin.php:554
 msgid "Hover Video"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:608
+#: includes/admin/Classes/class-sky-addons-admin.php:567
+#: modules/loop-grid/widgets/loop-grid.php:726
 msgid "Horizontal Scroll"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:621
+#: includes/admin/Classes/class-sky-addons-admin.php:580
 #: modules/generic-grid/module.info.php:8
 #: modules/generic-grid/widgets/generic-grid.php:37
 #: modules/generic-grid/widgets/generic-grid.php:341
 msgid "Generic Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:634
+#: includes/admin/Classes/class-sky-addons-admin.php:593
 #: modules/generic-carousel/module.info.php:8
 #: modules/generic-carousel/widgets/generic-carousel.php:40
 #: modules/generic-carousel/widgets/generic-carousel.php:354
 msgid "Generic Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:647
-#: includes/admin/Classes/class-sky-addons-admin.php:2228
+#: includes/admin/Classes/class-sky-addons-admin.php:606
+#: includes/admin/Classes/class-sky-addons-admin.php:2187
 msgid "Google Maps"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:660
+#: includes/admin/Classes/class-sky-addons-admin.php:619
 msgid "Glory Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:673
+#: includes/admin/Classes/class-sky-addons-admin.php:632
 msgid "Iframe"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:686
+#: includes/admin/Classes/class-sky-addons-admin.php:645
 msgid "Instagram Feed"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:699
+#: includes/admin/Classes/class-sky-addons-admin.php:658
 msgid "Instagram Feed Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:712
+#: includes/admin/Classes/class-sky-addons-admin.php:671
 msgid "Interactive Timeline"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:725
+#: includes/admin/Classes/class-sky-addons-admin.php:684
 msgid "Image Accordion"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:738
+#: includes/admin/Classes/class-sky-addons-admin.php:697
+#: modules/nav-menu/module.info.php:8
+#: modules/nav-menu/widgets/nav-menu.php:28
+#: modules/nav-menu/widgets/nav-menu.php:432
 msgid "Nav Menu"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:751
+#: includes/admin/Classes/class-sky-addons-admin.php:710
 msgid "Image Stack"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:764
+#: includes/admin/Classes/class-sky-addons-admin.php:723
 msgid "News Ticker"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:777
+#: includes/admin/Classes/class-sky-addons-admin.php:736
 #: modules/image-compare/module.info.php:8
 #: modules/image-compare/widgets/image-compare.php:27
 #: modules/image-compare/widgets/image-compare.php:70
 msgid "Image Compare"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:790
+#: includes/admin/Classes/class-sky-addons-admin.php:749
 #: modules/info-box/module.info.php:8
 #: modules/info-box/widgets/info-box.php:29
 #: modules/info-box/widgets/info-box.php:400
 msgid "Info Box"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:803
+#: includes/admin/Classes/class-sky-addons-admin.php:762
 #: modules/list-group/module.info.php:8
 #: modules/list-group/widgets/list-group.php:50
 #: modules/list-group/widgets/list-group.php:86
 msgid "List Group"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:816
+#: includes/admin/Classes/class-sky-addons-admin.php:775
 msgid "Login Form"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:829
+#: includes/admin/Classes/class-sky-addons-admin.php:788
 #: modules/logo-carousel/module.info.php:8
 #: modules/logo-carousel/widgets/logo-carousel.php:34
 msgid "Logo Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:842
+#: includes/admin/Classes/class-sky-addons-admin.php:801
 #: modules/logo-grid/module.info.php:8
 #: modules/logo-grid/widgets/logo-grid.php:28
 #: modules/logo-grid/widgets/logo-grid.php:420
 msgid "Logo Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:855
+#: includes/admin/Classes/class-sky-addons-admin.php:814
 msgid "Modal"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:868
+#: includes/admin/Classes/class-sky-addons-admin.php:827
 #: modules/luster-grid/module.info.php:8
 #: modules/luster-grid/widgets/luster-grid.php:34
 #: modules/luster-grid/widgets/luster-grid.php:348
 msgid "Luster Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:881
+#: includes/admin/Classes/class-sky-addons-admin.php:840
 #: modules/luster-carousel/module.info.php:8
 #: modules/luster-carousel/widgets/luster-carousel.php:38
 #: modules/luster-carousel/widgets/luster-carousel.php:375
 msgid "Luster Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:894
+#: includes/admin/Classes/class-sky-addons-admin.php:853
 #: modules/mate-list/module.info.php:8
 #: modules/mate-list/widgets/mate-list.php:36
 #: modules/mate-list/widgets/mate-list.php:390
 msgid "Mate List"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:907
+#: includes/admin/Classes/class-sky-addons-admin.php:866
 #: modules/mate-slider/module.info.php:8
 #: modules/mate-slider/widgets/mate-slider.php:37
 msgid "Mate Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:920
+#: includes/admin/Classes/class-sky-addons-admin.php:879
 #: modules/mate-carousel/module.info.php:8
 #: modules/mate-carousel/widgets/mate-carousel.php:40
 #: modules/mate-carousel/widgets/mate-carousel.php:391
 msgid "Mate Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:933
+#: includes/admin/Classes/class-sky-addons-admin.php:892
 #: modules/momentum-slider/module.info.php:8
 #: modules/momentum-slider/widgets/momentum-slider.php:78
 #: modules/momentum-slider/widgets/momentum-slider.php:132
 msgid "Momentum Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:946
+#: includes/admin/Classes/class-sky-addons-admin.php:905
 #: modules/naive-list/module.info.php:8
 #: modules/naive-list/widgets/naive-list.php:36
 #: modules/naive-list/widgets/naive-list.php:464
 msgid "Naive List"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:959
+#: includes/admin/Classes/class-sky-addons-admin.php:918
 #: modules/naive-carousel/module.info.php:8
 #: modules/naive-carousel/widgets/naive-carousel.php:39
 #: modules/naive-carousel/widgets/naive-carousel.php:466
 msgid "Naive Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:972
+#: includes/admin/Classes/class-sky-addons-admin.php:931
 msgid "Off-Canvas"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:985
+#: includes/admin/Classes/class-sky-addons-admin.php:944
 msgid "Off-Canvas Menu"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:998
+#: includes/admin/Classes/class-sky-addons-admin.php:957
 msgid "Pace Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1011
+#: includes/admin/Classes/class-sky-addons-admin.php:970
 #: modules/panel-slider/module.info.php:8
 #: modules/panel-slider/widgets/panel-slider.php:55
 msgid "Panel Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1024
+#: includes/admin/Classes/class-sky-addons-admin.php:983
 #: modules/pdf-viewer/module.info.php:8
 #: modules/pdf-viewer/widgets/pdf-viewer.php:28
 #: modules/pdf-viewer/widgets/pdf-viewer.php:72
@@ -642,7 +571,7 @@ msgstr ""
 msgid "PDF Viewer"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1037
+#: includes/admin/Classes/class-sky-addons-admin.php:996
 #: includes/dynamic-tags/tags/text/post-comments.php:21
 #: modules/post-comments/module.info.php:8
 #: modules/post-comments/widgets/post-comments.php:23
@@ -650,32 +579,32 @@ msgstr ""
 msgid "Post Comments"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1050
+#: includes/admin/Classes/class-sky-addons-admin.php:1009
 #: modules/post-list/module.info.php:8
 #: modules/post-list/widgets/post-list.php:36
 #: modules/post-list/widgets/post-list.php:363
 msgid "Post List"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1063
+#: includes/admin/Classes/class-sky-addons-admin.php:1022
 #: modules/portion-effect/module.info.php:8
 #: modules/portion-effect/widgets/portion-effect.php:23
 msgid "Portion Effect"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1076
+#: includes/admin/Classes/class-sky-addons-admin.php:1035
 msgid "Pricing Table"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1089
+#: includes/admin/Classes/class-sky-addons-admin.php:1048
 msgid "Register Form"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1102
+#: includes/admin/Classes/class-sky-addons-admin.php:1061
 msgid "QR Code"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1115
+#: includes/admin/Classes/class-sky-addons-admin.php:1074
 #: modules/reading-progress/module.info.php:8
 #: modules/reading-progress/widgets/reading-progress.php:21
 #: modules/reading-progress/widgets/reading-progress.php:73
@@ -683,7 +612,7 @@ msgstr ""
 msgid "Reading Progress"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1128
+#: includes/admin/Classes/class-sky-addons-admin.php:1087
 #: modules/review-carousel/widgets/review-carousel.php:112
 #: modules/review-carousel/widgets/review-carousel.php:154
 #: modules/review-carousel/widgets/review-carousel.php:1277
@@ -695,64 +624,64 @@ msgstr ""
 msgid "Review"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1141
+#: includes/admin/Classes/class-sky-addons-admin.php:1100
 #: modules/review-carousel/module.info.php:8
 #: modules/review-carousel/widgets/review-carousel.php:32
 #: modules/review-carousel/widgets/review-carousel.php:742
 msgid "Review Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1154
+#: includes/admin/Classes/class-sky-addons-admin.php:1113
 msgid "Remote Arrows"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1167
+#: includes/admin/Classes/class-sky-addons-admin.php:1126
 msgid "Remote Pagination"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1180
+#: includes/admin/Classes/class-sky-addons-admin.php:1139
 msgid "Remote Thumbs"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1193
+#: includes/admin/Classes/class-sky-addons-admin.php:1152
 msgid "Rounded Cursor"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1206
+#: includes/admin/Classes/class-sky-addons-admin.php:1165
 msgid "Reveal Gallery"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1219
+#: includes/admin/Classes/class-sky-addons-admin.php:1178
 msgid "Scrolling Gallery"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1232
+#: includes/admin/Classes/class-sky-addons-admin.php:1191
 #: modules/sapling-grid/module.info.php:8
 #: modules/sapling-grid/widgets/sapling-grid.php:36
 #: modules/sapling-grid/widgets/sapling-grid.php:396
 msgid "Sapling Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1245
+#: includes/admin/Classes/class-sky-addons-admin.php:1204
 #: modules/sapling-carousel/module.info.php:8
 #: modules/sapling-carousel/widgets/sapling-carousel.php:38
 #: modules/sapling-carousel/widgets/sapling-carousel.php:410
 msgid "Sapling Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1258
+#: includes/admin/Classes/class-sky-addons-admin.php:1217
 msgid "Showcase Flow"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1271
+#: includes/admin/Classes/class-sky-addons-admin.php:1230
 msgid "Showcase Wall"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1284
+#: includes/admin/Classes/class-sky-addons-admin.php:1243
 msgid "Slinky Menu (Vertical)"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1297
+#: includes/admin/Classes/class-sky-addons-admin.php:1256
 #: modules/social-icons/module.info.php:8
 #: modules/social-icons/widgets/social-icons.php:27
 #: modules/social-icons/widgets/social-icons.php:64
@@ -766,40 +695,40 @@ msgstr ""
 msgid "Social Icons"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1310
+#: includes/admin/Classes/class-sky-addons-admin.php:1269
 msgid "Social Share"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1323
+#: includes/admin/Classes/class-sky-addons-admin.php:1282
 #: modules/stellar-slider/module.info.php:8
 #: modules/stellar-slider/widgets/stellar-slider.php:41
 msgid "Stellar Blog Slider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1336
+#: includes/admin/Classes/class-sky-addons-admin.php:1295
 #: modules/step-flow/module.info.php:8
 #: modules/step-flow/widgets/step-flow.php:26
 #: modules/step-flow/widgets/step-flow.php:225
 msgid "Step Flow"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1349
+#: includes/admin/Classes/class-sky-addons-admin.php:1308
 msgid "Table of Contents"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1362
+#: includes/admin/Classes/class-sky-addons-admin.php:1321
 #: modules/team-member/module.info.php:8
 #: modules/team-member/widgets/team-member.php:29
 msgid "Team Member"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1375
+#: includes/admin/Classes/class-sky-addons-admin.php:1334
 #: modules/team-member-carousel/module.info.php:8
 #: modules/team-member-carousel/widgets/team-member-carousel.php:54
 msgid "Team Member Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1388
+#: includes/admin/Classes/class-sky-addons-admin.php:1347
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:158
 #: modules/testimonial-carousel/widgets/testimonial-carousel.php:76
 #: modules/testimonial-carousel/widgets/testimonial-carousel.php:109
@@ -813,129 +742,133 @@ msgstr ""
 msgid "Testimonial"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1401
+#: includes/admin/Classes/class-sky-addons-admin.php:1360
 #: modules/testimonial-carousel/module.info.php:8
 #: modules/testimonial-carousel/widgets/testimonial-carousel.php:32
 msgid "Testimonial Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1414
+#: includes/admin/Classes/class-sky-addons-admin.php:1373
 #: modules/tidy-list/module.info.php:8
 #: modules/tidy-list/widgets/tidy-list.php:50
 #: modules/tidy-list/widgets/tidy-list.php:86
 msgid "Tidy List"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1427
+#: includes/admin/Classes/class-sky-addons-admin.php:1386
 #: modules/ultra-grid/module.info.php:8
 #: modules/ultra-grid/widgets/ultra-grid.php:35
 #: modules/ultra-grid/widgets/ultra-grid.php:467
 msgid "Ultra Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1440
+#: includes/admin/Classes/class-sky-addons-admin.php:1399
 #: modules/ultra-carousel/module.info.php:8
 #: modules/ultra-carousel/widgets/ultra-carousel.php:38
 #: modules/ultra-carousel/widgets/ultra-carousel.php:473
 msgid "Ultra Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1453
+#: includes/admin/Classes/class-sky-addons-admin.php:1412
 msgid "Tags Cloud"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1466
+#: includes/admin/Classes/class-sky-addons-admin.php:1425
 msgid "Vertical Menu"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1479
+#: includes/admin/Classes/class-sky-addons-admin.php:1438
 msgid "Video Gallery"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1492
+#: includes/admin/Classes/class-sky-addons-admin.php:1451
 #: modules/video-player/module.info.php:8
 #: modules/video-player/widgets/video-player.php:28
 msgid "Video Player"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1505
+#: includes/admin/Classes/class-sky-addons-admin.php:1464
 #: modules/whatsapp-button/module.info.php:8
 #: modules/whatsapp-button/widgets/whatsapp-button.php:78
 msgid "WhatsApp Button"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1518
+#: includes/admin/Classes/class-sky-addons-admin.php:1477
 msgid "Bar Chart"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1531
+#: includes/admin/Classes/class-sky-addons-admin.php:1490
 msgid "Line Chart"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1544
+#: includes/admin/Classes/class-sky-addons-admin.php:1503
 msgid "Polar Area Chart"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1557
+#: includes/admin/Classes/class-sky-addons-admin.php:1516
 msgid "Pie & Doughnut Chart"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1570
+#: includes/admin/Classes/class-sky-addons-admin.php:1529
 msgid "Radar Chart"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1583
+#: includes/admin/Classes/class-sky-addons-admin.php:1542
+#: modules/loop-grid/module.info.php:8
+#: modules/loop-grid/widgets/loop-grid.php:53
 msgid "Loop Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1596
+#: includes/admin/Classes/class-sky-addons-admin.php:1555
+#: modules/loop-carousel/module.info.php:8
+#: modules/loop-carousel/widgets/loop-carousel.php:39
 msgid "Loop Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1611
+#: includes/admin/Classes/class-sky-addons-admin.php:1570
 msgid "WooCommerce Category Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1624
+#: includes/admin/Classes/class-sky-addons-admin.php:1583
 msgid "WooCommerce Category Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1637
+#: includes/admin/Classes/class-sky-addons-admin.php:1596
 msgid "WooCommerce Products"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1650
+#: includes/admin/Classes/class-sky-addons-admin.php:1609
 msgid "WooCommerce Products Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1663
+#: includes/admin/Classes/class-sky-addons-admin.php:1622
 msgid "WooCommerce Mini Cart"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1676
+#: includes/admin/Classes/class-sky-addons-admin.php:1635
 msgid "EDD Product Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1689
+#: includes/admin/Classes/class-sky-addons-admin.php:1648
 msgid "EDD Product Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1702
+#: includes/admin/Classes/class-sky-addons-admin.php:1661
 msgid "EDD Category Grid"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1715
+#: includes/admin/Classes/class-sky-addons-admin.php:1674
 msgid "EDD Category Carousel"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1728
+#: includes/admin/Classes/class-sky-addons-admin.php:1687
 #: modules/cf7/module.info.php:8
 #: modules/cf7/widgets/cf7.php:24
 #: modules/cf7/widgets/cf7.php:765
 msgid "Contact Form 7"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1741
+#: includes/admin/Classes/class-sky-addons-admin.php:1700
 #: modules/fluent-form/module.info.php:8
 #: modules/fluent-form/widgets/fluent-form.php:24
 #: modules/fluent-form/widgets/fluent-form.php:56
@@ -943,7 +876,7 @@ msgstr ""
 msgid "Fluent Form"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1754
+#: includes/admin/Classes/class-sky-addons-admin.php:1713
 #: modules/gravity-forms/module.info.php:8
 #: modules/gravity-forms/widgets/gravity-forms.php:24
 #: modules/gravity-forms/widgets/gravity-forms.php:56
@@ -951,7 +884,7 @@ msgstr ""
 msgid "Gravity Forms"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1767
+#: includes/admin/Classes/class-sky-addons-admin.php:1726
 #: modules/ninja-forms/module.info.php:8
 #: modules/ninja-forms/widgets/ninja-forms.php:24
 #: modules/ninja-forms/widgets/ninja-forms.php:56
@@ -959,247 +892,246 @@ msgstr ""
 msgid "Ninja Forms"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1780
+#: includes/admin/Classes/class-sky-addons-admin.php:1739
 #: modules/we-forms/module.info.php:8
 #: modules/we-forms/widgets/we-forms.php:25
 #: modules/we-forms/widgets/we-forms.php:736
 msgid "weForms"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1793
+#: includes/admin/Classes/class-sky-addons-admin.php:1752
 #: modules/wp-forms/module.info.php:8
 #: modules/wp-forms/widgets/wp-forms.php:24
 msgid "WP Forms"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1808
+#: includes/admin/Classes/class-sky-addons-admin.php:1767
 msgid "Advanced Tooltip"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1819
+#: includes/admin/Classes/class-sky-addons-admin.php:1778
 #: modules/animated-gradient-bg/module.info.php:7
 #: modules/animated-gradient-bg/module.php:38
 msgid "Animated Gradient Background"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1830
+#: includes/admin/Classes/class-sky-addons-admin.php:1789
 #: modules/backdrop-filter/module.info.php:7
 #: modules/backdrop-filter/module.php:35
 msgid "Backdrop Filter"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1841
+#: includes/admin/Classes/class-sky-addons-admin.php:1800
 msgid "Background Reveal"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1852
+#: includes/admin/Classes/class-sky-addons-admin.php:1811
 #: modules/button-effects/module.info.php:7
 #: modules/button-effects/module.php:38
 #: modules/button-effects/module.php:165
 msgid "Button Effects"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1863
+#: includes/admin/Classes/class-sky-addons-admin.php:1822
 msgid "Confetti Effects"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1874
+#: includes/admin/Classes/class-sky-addons-admin.php:1833
 #: modules/custom-clip-path/module.info.php:7
 #: modules/custom-clip-path/module.php:98
 msgid "Custom Clip Path"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1896
+#: includes/admin/Classes/class-sky-addons-admin.php:1855
 msgid "Display Conditions"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1907
+#: includes/admin/Classes/class-sky-addons-admin.php:1866
 #: modules/equal-height/module.info.php:7
 msgid "Equal Height"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1918
+#: includes/admin/Classes/class-sky-addons-admin.php:1877
 #: modules/floating-effects/module.info.php:7
 #: modules/floating-effects/module.php:30
 msgid "Floating Effects"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1929
+#: includes/admin/Classes/class-sky-addons-admin.php:1888
 #: modules/gradient-text/module.info.php:7
 #: modules/gradient-text/module.php:39
 msgid "Gradient Text"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1940
+#: includes/admin/Classes/class-sky-addons-admin.php:1899
 #: modules/grid-canvas/module.info.php:7
 #: modules/grid-canvas/module.php:58
 #: modules/grid-canvas/module.php:88
 msgid "Grid Canvas"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1951
+#: includes/admin/Classes/class-sky-addons-admin.php:1910
 msgid "Element Parallax"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1962
+#: includes/admin/Classes/class-sky-addons-admin.php:1921
 msgid "Cursor Effects"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1973
+#: includes/admin/Classes/class-sky-addons-admin.php:1932
 msgid "Image Curtain"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1984
+#: includes/admin/Classes/class-sky-addons-admin.php:1943
 msgid "Background Parallax"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:1995
+#: includes/admin/Classes/class-sky-addons-admin.php:1954
 msgid "Particles"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2006
+#: includes/admin/Classes/class-sky-addons-admin.php:1965
 #: modules/reveal-effects/module.info.php:7
 #: modules/reveal-effects/module.php:34
 msgid "Reveal Effects"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2017
+#: includes/admin/Classes/class-sky-addons-admin.php:1976
 #: modules/ripples-effect/module.info.php:7
 #: modules/ripples-effect/module.php:35
 msgid "Ripples Effect"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2028
+#: includes/admin/Classes/class-sky-addons-admin.php:1987
 msgid "Scroll Fill"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2039
+#: includes/admin/Classes/class-sky-addons-admin.php:1998
 msgid "Scroll Stack"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2050
+#: includes/admin/Classes/class-sky-addons-admin.php:2009
 msgid "Text Animation"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2061
+#: includes/admin/Classes/class-sky-addons-admin.php:2020
 #: modules/sticky/module.info.php:7
-#: modules/sticky/module.php:53
-#: modules/sticky/module.php:64
+#: modules/sticky/module.php:45
 #: modules/table-of-contents/widgets/table-of-contents.php:385
 msgid "Sticky"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2072
+#: includes/admin/Classes/class-sky-addons-admin.php:2031
 #: modules/tilt-effect/module.info.php:7
 #: modules/tilt-effect/module.php:37
 msgid "Tilt Effect"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2083
+#: includes/admin/Classes/class-sky-addons-admin.php:2042
 #: modules/simple-parallax/module.info.php:7
 #: modules/simple-parallax/module.php:28
 msgid "Simple Parallax"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2094
-#: includes/class-wpml-init.php:359
+#: includes/admin/Classes/class-sky-addons-admin.php:2053
 #: modules/wrapper-link/module.info.php:7
 msgid "Wrapper Link"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2107
+#: includes/admin/Classes/class-sky-addons-admin.php:2066
 msgid "Dynamic Tags"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2108
+#: includes/admin/Classes/class-sky-addons-admin.php:2067
 msgid "Pull dynamic content (post, author, site, ACF and more) into widgets via Elementor dynamic tags."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2117
+#: includes/admin/Classes/class-sky-addons-admin.php:2076
 msgid "SVG Support"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2118
+#: includes/admin/Classes/class-sky-addons-admin.php:2077
 msgid "Allow SVG files to be uploaded to the media library."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2127
+#: includes/admin/Classes/class-sky-addons-admin.php:2086
 msgid "Templates Library"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2128
+#: includes/admin/Classes/class-sky-addons-admin.php:2087
 msgid "Add the Sky Addons template library to the Elementor editor."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2137
+#: includes/admin/Classes/class-sky-addons-admin.php:2096
 msgid "Duplicator"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2138
+#: includes/admin/Classes/class-sky-addons-admin.php:2097
 msgid "Add a one-click duplicate action to posts, pages and templates."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2147
+#: includes/admin/Classes/class-sky-addons-admin.php:2106
 #: includes/features/class-video-link.php:105
 #: includes/features/class-video-link.php:127
 msgid "Video Link"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2148
+#: includes/admin/Classes/class-sky-addons-admin.php:2107
 msgid "Add a Video Link field to the post editor, so post widgets can show a play button without any custom field plugin."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2157
+#: includes/admin/Classes/class-sky-addons-admin.php:2116
 msgid "Menu Duplicator"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2158
+#: includes/admin/Classes/class-sky-addons-admin.php:2117
 msgid "Add a one-click Duplicate Menu button to Appearance → Menus that clones a menu with all its items."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2167
+#: includes/admin/Classes/class-sky-addons-admin.php:2126
 #: modules/table-of-contents/widgets/table-of-contents.php:236
 msgid "Smooth Scroll"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2168
+#: includes/admin/Classes/class-sky-addons-admin.php:2127
 msgid "Make your pages scroll smoothly instead of jumping — gives your site a polished, app-like feel."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2183
+#: includes/admin/Classes/class-sky-addons-admin.php:2142
 msgid "Receiver Email"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2184
+#: includes/admin/Classes/class-sky-addons-admin.php:2143
 msgid "Email Address"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2185
-msgid "By default, the form builder sends emails to the admin email. Configure a different address here."
+#: includes/admin/Classes/class-sky-addons-admin.php:2144
+msgid "Used for all forms. Leave empty to use the WordPress admin email. A form can set its own email in the widget."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2191
+#: includes/admin/Classes/class-sky-addons-admin.php:2150
 msgid "Webhook Endpoints"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2192
+#: includes/admin/Classes/class-sky-addons-admin.php:2151
 msgid "Where Form Builder submissions can be sent. Pick one by name on the widget — the URL and secret never leave the server."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2194
+#: includes/admin/Classes/class-sky-addons-admin.php:2153
 msgid "Add Endpoint"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2195
+#: includes/admin/Classes/class-sky-addons-admin.php:2154
 msgid "No endpoints yet."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2202
+#: includes/admin/Classes/class-sky-addons-admin.php:2161
 #: includes/dynamic-tags/tags/text/user-info.php:46
 #: includes/dynamic-tags/tags/woocommerce/text/product-attribute.php:70
 #: includes/dynamic-tags/tags/woocommerce/text/product-type.php:48
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:136
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:774
+#: modules/loop-grid/widgets/loop-grid.php:570
 #: modules/review-carousel/widgets/review-carousel.php:132
 #: modules/review-carousel/widgets/review-carousel.php:1066
 #: modules/review/widgets/review.php:171
@@ -1216,339 +1148,350 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2203
+#: includes/admin/Classes/class-sky-addons-admin.php:2162
 msgid "Orders CRM"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2208
+#: includes/admin/Classes/class-sky-addons-admin.php:2167
 #: includes/dynamic-tags/tags/acf/acf-url.php:24
 #: modules/glory-slider/widgets/glory-slider.php:209
 msgid "URL"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2215
+#: includes/admin/Classes/class-sky-addons-admin.php:2174
 msgid "Signing Secret"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2216
+#: includes/admin/Classes/class-sky-addons-admin.php:2175
 msgid "Optional"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2231
+#: includes/admin/Classes/class-sky-addons-admin.php:2190
 msgid "Google Maps API key — quick setup"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2233
+#: includes/admin/Classes/class-sky-addons-admin.php:2192
 msgid "In Google Cloud Console, create or pick a project, then enable billing (required — maps stay free within a generous monthly credit)."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2234
+#: includes/admin/Classes/class-sky-addons-admin.php:2193
 msgid "APIs & Services → Library: enable Maps JavaScript API, Geocoding API and Places API."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2235
+#: includes/admin/Classes/class-sky-addons-admin.php:2194
 msgid "APIs & Services → Credentials → Create credentials → API key, then copy it."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2236
+#: includes/admin/Classes/class-sky-addons-admin.php:2195
 msgid "Paste the key below, then restrict it to your domain (HTTP referrers) to keep it safe."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2238
+#: includes/admin/Classes/class-sky-addons-admin.php:2197
 msgid "Maps JavaScript draws the map, Geocoding resolves address markers, Places powers the search box."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2241
+#: includes/admin/Classes/class-sky-addons-admin.php:2200
 msgid "Google Cloud Console"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2245
+#: includes/admin/Classes/class-sky-addons-admin.php:2204
 msgid "Enable Maps APIs"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2253
-#: includes/admin/Classes/class-sky-addons-admin.php:2254
-#: includes/admin/Classes/class-sky-addons-admin.php:2268
-#: includes/admin/Classes/class-sky-addons-admin.php:2269
-#: includes/admin/Classes/class-sky-addons-admin.php:2373
-#: includes/admin/Classes/class-sky-addons-admin.php:2374
-#: includes/admin/Classes/class-sky-addons-admin.php:2506
-#: includes/admin/Classes/class-sky-addons-admin.php:2507
+#: includes/admin/Classes/class-sky-addons-admin.php:2212
+#: includes/admin/Classes/class-sky-addons-admin.php:2213
+#: includes/admin/Classes/class-sky-addons-admin.php:2227
+#: includes/admin/Classes/class-sky-addons-admin.php:2228
+#: includes/admin/Classes/class-sky-addons-admin.php:2481
+#: includes/admin/Classes/class-sky-addons-admin.php:2482
 msgid "API Key"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2255
+#: includes/admin/Classes/class-sky-addons-admin.php:2214
 msgid "Powers the Google Maps widget. Follow the steps above to get your key."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2263
+#: includes/admin/Classes/class-sky-addons-admin.php:2222
 msgid "Mailchimp"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2270
+#: includes/admin/Classes/class-sky-addons-admin.php:2229
 msgid "Mailchimp is a popular email marketing and automation platform."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2276
-#: includes/admin/Classes/class-sky-addons-admin.php:2277
+#: includes/admin/Classes/class-sky-addons-admin.php:2235
+#: includes/admin/Classes/class-sky-addons-admin.php:2236
 msgid "Audience ID"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2278
+#: includes/admin/Classes/class-sky-addons-admin.php:2237
 msgid "Each Mailchimp audience has a unique audience ID (sometimes called a list ID)."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2286
+#: includes/admin/Classes/class-sky-addons-admin.php:2245
 #: modules/team-member-carousel/widgets/team-member-carousel.php:120
 msgid "Instagram"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2289
+#: includes/admin/Classes/class-sky-addons-admin.php:2248
 msgid "Instagram access token — quick & no Facebook"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2291
+#: includes/admin/Classes/class-sky-addons-admin.php:2250
 msgid "Your Instagram must be a Business or Creator account (Instagram → Settings → switch to professional). Personal accounts have no API."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2292
+#: includes/admin/Classes/class-sky-addons-admin.php:2251
 msgid "In your Meta app, add the Instagram product → API setup with Instagram login, and add your account under App roles → Instagram Testers (accept the invite in Instagram)."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2293
+#: includes/admin/Classes/class-sky-addons-admin.php:2252
 msgid "Open the Generate access tokens panel, generate a token, and copy the token (and the Instagram user ID)."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2294
+#: includes/admin/Classes/class-sky-addons-admin.php:2253
 msgid "Paste the token into Access Token (the Account ID is optional). Save. The token auto-refreshes so it never expires."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2296
+#: includes/admin/Classes/class-sky-addons-admin.php:2255
 msgid "Tokens last ~60 days; Sky Addons refreshes yours automatically on a daily schedule."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2299
+#: includes/admin/Classes/class-sky-addons-admin.php:2258
 msgid "Meta App Dashboard"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2307
+#: includes/admin/Classes/class-sky-addons-admin.php:2266
 msgid "Instagram Account ID"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2308
+#: includes/admin/Classes/class-sky-addons-admin.php:2267
 msgid "Optional — blank uses the token account"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2309
+#: includes/admin/Classes/class-sky-addons-admin.php:2268
 msgid "The numeric Instagram user ID. Optional — leave blank to use the token own account. Used by the Instagram Feed widget."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2315
+#: includes/admin/Classes/class-sky-addons-admin.php:2274
 msgid "Access Token"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2316
+#: includes/admin/Classes/class-sky-addons-admin.php:2275
 msgid "Long-lived Instagram access token"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2317
+#: includes/admin/Classes/class-sky-addons-admin.php:2276
 msgid "A long-lived Instagram access token (scope instagram_business_basic) from your Meta app Generate access tokens panel. Keep this private."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2325
+#: includes/admin/Classes/class-sky-addons-admin.php:2284
 #: modules/team-member-carousel/widgets/team-member-carousel.php:99
 #: modules/team-member/widgets/team-member.php:491
 msgid "Facebook"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2328
+#: includes/admin/Classes/class-sky-addons-admin.php:2287
 msgid "Page Access Token — the easy free way (~4 clicks)"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2330
+#: includes/admin/Classes/class-sky-addons-admin.php:2289
 msgid "Open the Graph API Explorer (button below)."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2331
+#: includes/admin/Classes/class-sky-addons-admin.php:2290
 msgid "Top-right: pick your App, then the Get Page Access Token option."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2332
+#: includes/admin/Classes/class-sky-addons-admin.php:2291
 msgid "Select your Page and approve the permissions."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2333
+#: includes/admin/Classes/class-sky-addons-admin.php:2292
 msgid "Copy the token into the field below. Tip: extend it in the Token Debugger so it never expires."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2335
+#: includes/admin/Classes/class-sky-addons-admin.php:2294
 msgid "Page ID: open me?fields=id in the Explorer with that token, or paste your page username in the Page ID field."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2338
+#: includes/admin/Classes/class-sky-addons-admin.php:2297
 msgid "Graph API Explorer"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2342
+#: includes/admin/Classes/class-sky-addons-admin.php:2301
 msgid "Make it permanent (Token Debugger → Extend)"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2350
-#: includes/admin/Classes/class-sky-addons-admin.php:2351
+#: includes/admin/Classes/class-sky-addons-admin.php:2309
+#: includes/admin/Classes/class-sky-addons-admin.php:2310
 msgid "Page ID"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2352
+#: includes/admin/Classes/class-sky-addons-admin.php:2311
 msgid "The numeric ID (or username) of the Facebook page to pull posts from. Used by the Facebook Feed widget."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2358
-#: includes/admin/Classes/class-sky-addons-admin.php:2359
+#: includes/admin/Classes/class-sky-addons-admin.php:2317
+#: includes/admin/Classes/class-sky-addons-admin.php:2318
 msgid "Page Access Token"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2360
+#: includes/admin/Classes/class-sky-addons-admin.php:2319
 msgid "A Facebook Page access token with permission to read the page feed. Keep this private."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2368
-msgid "Twitter / X"
+#: includes/admin/Classes/class-sky-addons-admin.php:2327
+msgid "CAPTCHA (Stop Spam)"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2381
-#: includes/admin/Classes/class-sky-addons-admin.php:2382
-msgid "API Secret"
+#: includes/admin/Classes/class-sky-addons-admin.php:2332
+msgid "Choose a service"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2389
-#: includes/admin/Classes/class-sky-addons-admin.php:2390
-msgid "Bearer Token"
+#: includes/admin/Classes/class-sky-addons-admin.php:2333
+msgid "Blocks bots that send fake messages through your forms."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2399
-msgid "Login CAPTCHA"
+#: includes/admin/Classes/class-sky-addons-admin.php:2339
+#: modules/button-effects/module.php:201
+#: modules/changelog/widgets/changelog.php:85
+#: modules/loop-grid/widgets/loop-grid.php:224
+#: modules/video-player/widgets/video-player.php:403
+#: modules/whatsapp-button/widgets/whatsapp-button.php:328
+#: modules/whatsapp-button/widgets/whatsapp-button.php:527
+#: modules/whatsapp-button/widgets/whatsapp-button.php:809
+#: modules/whatsapp-button/widgets/whatsapp-button.php:836
+msgid "Off"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2404
-#: includes/admin/Classes/class-sky-addons-admin.php:2489
-msgid "Provider"
+#: includes/admin/Classes/class-sky-addons-admin.php:2343
+msgid "Cloudflare Turnstile (recommended)"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2405
-msgid "Spam/bot protection for the Login and Register forms. Configure the matching key pair below."
-msgstr ""
-
-#: includes/admin/Classes/class-sky-addons-admin.php:2411
-#: includes/dynamic-tags/tags/woocommerce/text/product-price.php:63
-#: includes/dynamic-tags/tags/woocommerce/text/product-price.php:80
-#: modules/advanced-slider/widgets/advanced-slider.php:189
-#: modules/advanced-slider/widgets/advanced-slider.php:452
-#: modules/advanced-slider/widgets/advanced-slider.php:515
-#: modules/advanced-slider/widgets/advanced-slider.php:1025
-#: modules/content-switcher/widgets/content-switcher.php:288
-#: modules/grid-canvas/module.php:497
-#: modules/logo-carousel/widgets/logo-carousel.php:251
-#: modules/logo-carousel/widgets/logo-carousel.php:289
-#: modules/logo-carousel/widgets/logo-carousel.php:552
-#: modules/logo-grid/widgets/logo-grid.php:288
-#: modules/logo-grid/widgets/logo-grid.php:511
-#: modules/stellar-slider/widgets/stellar-slider.php:101
-#: modules/stellar-slider/widgets/stellar-slider.php:222
-#: modules/stellar-slider/widgets/stellar-slider.php:262
-#: modules/stellar-slider/widgets/stellar-slider.php:855
-#: modules/sticky/module.php:173
-#: modules/table/widgets/table.php:324
-#: modules/table/widgets/table.php:644
-#: modules/table/widgets/table.php:940
-#: modules/team-member-carousel/widgets/team-member-carousel.php:1277
-#: modules/team-member/widgets/team-member.php:929
-#: modules/ultra-carousel/widgets/ultra-carousel.php:636
-#: modules/ultra-grid/widgets/ultra-grid.php:626
-#: modules/video-player/widgets/video-player.php:385
-#: traits/global-swiper-controls.php:63
-msgid "None"
-msgstr ""
-
-#: includes/admin/Classes/class-sky-addons-admin.php:2415
+#: includes/admin/Classes/class-sky-addons-admin.php:2347
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2419
-msgid "Cloudflare Turnstile"
-msgstr ""
-
-#: includes/admin/Classes/class-sky-addons-admin.php:2426
-msgid "reCAPTCHA v3 Site Key"
-msgstr ""
-
-#: includes/admin/Classes/class-sky-addons-admin.php:2427
-#: includes/admin/Classes/class-sky-addons-admin.php:2443
+#: includes/admin/Classes/class-sky-addons-admin.php:2354
+#: includes/admin/Classes/class-sky-addons-admin.php:2382
 msgid "Site Key"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2428
-msgid "From Google reCAPTCHA admin (v3). The site key is public."
+#: includes/admin/Classes/class-sky-addons-admin.php:2355
+#: includes/admin/Classes/class-sky-addons-admin.php:2371
+#: includes/admin/Classes/class-sky-addons-admin.php:2383
+#: includes/admin/Classes/class-sky-addons-admin.php:2399
+msgid "Paste it here"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2434
-msgid "reCAPTCHA v3 Secret Key"
+#: includes/admin/Classes/class-sky-addons-admin.php:2359
+#: includes/admin/Classes/class-sky-addons-admin.php:2387
+msgid "Get free keys"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2435
-#: includes/admin/Classes/class-sky-addons-admin.php:2451
+#: includes/admin/Classes/class-sky-addons-admin.php:2370
+#: includes/admin/Classes/class-sky-addons-admin.php:2398
 msgid "Secret Key"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2436
-#: includes/admin/Classes/class-sky-addons-admin.php:2452
-msgid "Keep this private — used only for server-side verification."
+#: includes/admin/Classes/class-sky-addons-admin.php:2410
+msgid "Use on all Form Builder forms?"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2442
-msgid "Turnstile Site Key"
+#: includes/admin/Classes/class-sky-addons-admin.php:2411
+msgid "After saving, clear your website cache. For Login forms, turn on CAPTCHA in the Login widget."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2444
-msgid "From the Cloudflare Turnstile dashboard. The site key is public."
+#: includes/admin/Classes/class-sky-addons-admin.php:2418
+#: includes/dynamic-tags/tags/text/post-content.php:76
+#: includes/dynamic-tags/tags/text/post-excerpt.php:69
+#: includes/dynamic-tags/tags/url/post-navigation-url.php:60
+#: includes/dynamic-tags/tags/woocommerce/text/product-description.php:70
+#: includes/dynamic-tags/tags/woocommerce/text/product-stock.php:131
+#: modules/button-effects/module.php:50
+#: modules/gradient-text/module.php:51
+#: modules/gravity-forms/widgets/gravity-forms.php:107
+#: modules/gravity-forms/widgets/gravity-forms.php:459
+#: modules/logo-carousel/widgets/logo-carousel.php:304
+#: modules/loop-grid/widgets/loop-grid.php:282
+#: modules/nav-menu/widgets/nav-menu.php:180
+#: modules/nav-menu/widgets/nav-menu.php:407
+#: modules/portion-effect/widgets/portion-effect.php:217
+#: modules/portion-effect/widgets/portion-effect.php:230
+#: modules/portion-effect/widgets/portion-effect.php:351
+#: modules/we-forms/widgets/we-forms.php:429
+#: modules/whatsapp-button/widgets/whatsapp-button.php:268
+#: modules/whatsapp-button/widgets/whatsapp-button.php:427
+#: modules/whatsapp-button/widgets/whatsapp-button.php:551
+#: modules/whatsapp-button/widgets/whatsapp-button.php:766
+#: modules/wp-forms/widgets/wp-forms.php:441
+msgid "Yes"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2450
-msgid "Turnstile Secret Key"
+#: includes/admin/Classes/class-sky-addons-admin.php:2422
+#: includes/dynamic-tags/tags/text/post-content.php:77
+#: includes/dynamic-tags/tags/text/post-excerpt.php:70
+#: includes/dynamic-tags/tags/url/post-navigation-url.php:61
+#: includes/dynamic-tags/tags/woocommerce/text/product-description.php:71
+#: includes/dynamic-tags/tags/woocommerce/text/product-stock.php:133
+#: modules/button-effects/module.php:51
+#: modules/gradient-text/module.php:52
+#: modules/gravity-forms/widgets/gravity-forms.php:108
+#: modules/gravity-forms/widgets/gravity-forms.php:460
+#: modules/logo-carousel/widgets/logo-carousel.php:305
+#: modules/loop-grid/widgets/loop-grid.php:281
+#: modules/nav-menu/widgets/nav-menu.php:181
+#: modules/nav-menu/widgets/nav-menu.php:408
+#: modules/portion-effect/widgets/portion-effect.php:218
+#: modules/portion-effect/widgets/portion-effect.php:231
+#: modules/portion-effect/widgets/portion-effect.php:352
+#: modules/we-forms/widgets/we-forms.php:430
+#: modules/whatsapp-button/widgets/whatsapp-button.php:269
+#: modules/whatsapp-button/widgets/whatsapp-button.php:428
+#: modules/whatsapp-button/widgets/whatsapp-button.php:552
+#: modules/whatsapp-button/widgets/whatsapp-button.php:767
+#: modules/wp-forms/widgets/wp-forms.php:442
+msgid "No"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2460
+#: includes/admin/Classes/class-sky-addons-admin.php:2435
 msgid "Google Login"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2465
+#: includes/admin/Classes/class-sky-addons-admin.php:2440
 msgid "OAuth Client ID"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2467
+#: includes/admin/Classes/class-sky-addons-admin.php:2442
 msgid "xxxx.apps.googleusercontent.com"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2468
+#: includes/admin/Classes/class-sky-addons-admin.php:2443
 msgid "From a Google Cloud OAuth 2.0 Client (Web). Add your site URL to the Authorized JavaScript origins. The client ID is public."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2474
+#: includes/admin/Classes/class-sky-addons-admin.php:2449
 msgid "OAuth Client Secret"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2475
+#: includes/admin/Classes/class-sky-addons-admin.php:2450
 msgid "Client Secret"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2476
+#: includes/admin/Classes/class-sky-addons-admin.php:2451
 msgid "Optional — sign-in verification uses the ID token, so the secret is not required for login."
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2484
+#: includes/admin/Classes/class-sky-addons-admin.php:2459
 msgid "AI Provider"
 msgstr ""
 
-#: includes/admin/Classes/class-sky-addons-admin.php:2508
+#: includes/admin/Classes/class-sky-addons-admin.php:2464
+msgid "Provider"
+msgstr ""
+
+#: includes/admin/Classes/class-sky-addons-admin.php:2483
 msgid "API key for your selected AI provider."
 msgstr ""
 
@@ -1563,314 +1506,575 @@ msgid "Oops, Settings is not found."
 msgstr ""
 
 #: includes/admin/Classes/class-widgets-settings.php:115
-#: includes/admin/Classes/class-widgets-settings.php:210
+#: includes/admin/Classes/class-widgets-settings.php:223
 msgid "Oops, Action is not found."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:186
+#: includes/admin/Classes/class-widgets-settings.php:187
 msgid "Unknown feature."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:199
-#: includes/admin/Classes/class-widgets-settings.php:487
-#: includes/admin/Classes/class-widgets-settings.php:683
+#: includes/admin/Classes/class-widgets-settings.php:200
+#: includes/admin/Classes/class-widgets-settings.php:210
+#: includes/admin/Classes/class-widgets-settings.php:500
+#: includes/admin/Classes/class-widgets-settings.php:696
 msgid "Successfully Updated."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:200
+#: includes/admin/Classes/class-widgets-settings.php:201
 msgid "The feature setting has been saved."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:269
+#: includes/admin/Classes/class-widgets-settings.php:212
+msgid "Usage data will be shared once a month."
+msgstr ""
+
+#: includes/admin/Classes/class-widgets-settings.php:213
+msgid "No usage data will be sent."
+msgstr ""
+
+#: includes/admin/Classes/class-widgets-settings.php:282
 msgid "Auto Optimize enabled. Custom bundle is being generated in the background."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:272
+#: includes/admin/Classes/class-widgets-settings.php:285
 msgid "Plugin Bundle mode enabled. The plugin-shipped combined file is now active."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:275
+#: includes/admin/Classes/class-widgets-settings.php:288
 msgid "Per Widget mode enabled. Each widget loads its own files on demand."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:280
+#: includes/admin/Classes/class-widgets-settings.php:293
 msgid "Saved."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:298
+#: includes/admin/Classes/class-widgets-settings.php:311
 msgid "Regeneration Failed."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:299
+#: includes/admin/Classes/class-widgets-settings.php:312
 msgid "The optimizer is not available."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:306
+#: includes/admin/Classes/class-widgets-settings.php:319
 msgid "Permission Error."
 msgstr ""
 
 #. translators: %s: upload directory path
-#: includes/admin/Classes/class-widgets-settings.php:309
+#: includes/admin/Classes/class-widgets-settings.php:322
 msgid "The upload directory is not writable. Per-widget loading is active. Fix write permissions on: %s"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:322
+#: includes/admin/Classes/class-widgets-settings.php:335
 msgid "Wrong Mode."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:323
+#: includes/admin/Classes/class-widgets-settings.php:336
 msgid "Switch to Auto Optimize mode to generate a custom bundle."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:334
+#: includes/admin/Classes/class-widgets-settings.php:347
 msgid "Already Running."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:335
+#: includes/admin/Classes/class-widgets-settings.php:348
 msgid "A bundle regeneration is already in progress."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:346
+#: includes/admin/Classes/class-widgets-settings.php:359
 msgid "Regenerating…"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:347
+#: includes/admin/Classes/class-widgets-settings.php:360
 msgid "Bundle regeneration is running in the background."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:388
+#: includes/admin/Classes/class-widgets-settings.php:401
 msgid "Dismissed."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:389
+#: includes/admin/Classes/class-widgets-settings.php:402
 msgid "The optimizer warning has been dismissed."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:417
+#: includes/admin/Classes/class-widgets-settings.php:430
 msgid "The uploads directory is not writable. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:419
+#: includes/admin/Classes/class-widgets-settings.php:432
 msgid "Bundle minification failed. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:421
+#: includes/admin/Classes/class-widgets-settings.php:434
 msgid "Bundle files are missing on disk after the build. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:423
+#: includes/admin/Classes/class-widgets-settings.php:436
 msgid "The optimized bundle could not be generated. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:453
+#: includes/admin/Classes/class-widgets-settings.php:466
 msgid "Already Updated."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:454
+#: includes/admin/Classes/class-widgets-settings.php:467
 msgid "There is no change in your settings. So there is no need to save the settings again."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:488
+#: includes/admin/Classes/class-widgets-settings.php:501
 msgid "Great, your settings saved successfully in your system."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:496
+#: includes/admin/Classes/class-widgets-settings.php:509
 msgid "Update Failed."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:497
+#: includes/admin/Classes/class-widgets-settings.php:510
 msgid "There was an error updating your settings. Please try again."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:684
+#: includes/admin/Classes/class-widgets-settings.php:697
 msgid "API settings saved successfully."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1083
+#: includes/admin/Classes/class-widgets-settings.php:1096
 msgid "(no title)"
 msgstr ""
 
 #. translators: %s: human readable time difference, e.g. "2 hours".
-#: includes/admin/Classes/class-widgets-settings.php:1087
+#: includes/admin/Classes/class-widgets-settings.php:1100
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1118
+#: includes/admin/Classes/class-widgets-settings.php:1131
 msgid "Elementor is not active"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1119
+#: includes/admin/Classes/class-widgets-settings.php:1132
 msgid "Sky Addons widgets need Elementor. Install and activate Elementor to start building."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1121
+#: includes/admin/Classes/class-widgets-settings.php:1134
 msgid "Install Elementor"
 msgstr ""
 
 #. translators: %s: minimum supported Elementor version.
-#: includes/admin/Classes/class-widgets-settings.php:1128
+#: includes/admin/Classes/class-widgets-settings.php:1141
 msgid "Elementor %s or newer is required"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1129
+#: includes/admin/Classes/class-widgets-settings.php:1142
 msgid "Some widgets may not register correctly on this Elementor version."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1131
+#: includes/admin/Classes/class-widgets-settings.php:1144
 msgid "Update Elementor"
 msgstr ""
 
 #. translators: 1: running Elementor version. 2: version this plugin was tested against.
-#: includes/admin/Classes/class-widgets-settings.php:1142
+#: includes/admin/Classes/class-widgets-settings.php:1155
 msgid "Elementor %1$s is newer than the tested version (%2$s)"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1143
+#: includes/admin/Classes/class-widgets-settings.php:1156
 msgid "Widgets should still work, but if you see anything broken after the Elementor update, tell support which widget and we will patch it."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1145
+#: includes/admin/Classes/class-widgets-settings.php:1158
 msgid "Report an issue"
 msgstr ""
 
 #. translators: %s: available version number.
-#: includes/admin/Classes/class-widgets-settings.php:1154
+#: includes/admin/Classes/class-widgets-settings.php:1167
 msgid "Core %s"
 msgstr ""
 
 #. translators: %s: available version number.
-#: includes/admin/Classes/class-widgets-settings.php:1158
+#: includes/admin/Classes/class-widgets-settings.php:1171
 msgid "Pro %s"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1164
+#: includes/admin/Classes/class-widgets-settings.php:1177
 msgid "An update is available"
 msgstr ""
 
 #. translators: %s: comma separated list of available versions, e.g. "Core 4.0.0, Pro 5.0.0".
-#: includes/admin/Classes/class-widgets-settings.php:1166
+#: includes/admin/Classes/class-widgets-settings.php:1179
 msgid "%s is ready to install. Updates carry the widget fixes and new controls."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1168
+#: includes/admin/Classes/class-widgets-settings.php:1181
 msgid "Update now"
 msgstr ""
 
 #. translators: %s: current PHP version.
-#: includes/admin/Classes/class-widgets-settings.php:1177
+#: includes/admin/Classes/class-widgets-settings.php:1190
 msgid "PHP %s is below the supported version"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1178
+#: includes/admin/Classes/class-widgets-settings.php:1191
 msgid "Sky Addons needs PHP 7.4 or newer. Ask your host to upgrade."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1186
+#: includes/admin/Classes/class-widgets-settings.php:1199
 msgid "The uploads folder is not writable"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1187
+#: includes/admin/Classes/class-widgets-settings.php:1200
 msgid "Optimized asset bundles cannot be written, so the plugin-shipped bundle is being served instead."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1189
-#: includes/admin/Classes/class-widgets-settings.php:1201
+#: includes/admin/Classes/class-widgets-settings.php:1202
+#: includes/admin/Classes/class-widgets-settings.php:1214
 msgid "Open Advanced"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1198
+#: includes/admin/Classes/class-widgets-settings.php:1211
 msgid "The last bundle build failed"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1239
+#: includes/admin/Classes/class-widgets-settings.php:1252
 msgid "Choose the widgets you need"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1240
+#: includes/admin/Classes/class-widgets-settings.php:1253
 msgid "Turn off what you will not use — fewer widgets means smaller CSS and JS."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1246
+#: includes/admin/Classes/class-widgets-settings.php:1259
 msgid "Pick an asset delivery mode"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1247
+#: includes/admin/Classes/class-widgets-settings.php:1260
 msgid "Auto Optimize builds a bundle from only the widgets you actually use."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1253
+#: includes/admin/Classes/class-widgets-settings.php:1266
 msgid "Build a header or footer"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1254
+#: includes/admin/Classes/class-widgets-settings.php:1267
 msgid "Theme Builder replaces your theme template parts with Elementor designs."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1260
+#: includes/admin/Classes/class-widgets-settings.php:1273
 msgid "Place your first Sky widget"
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1261
+#: includes/admin/Classes/class-widgets-settings.php:1274
 msgid "Open any page in Elementor and search for a Sky widget in the panel."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1467
+#: includes/admin/Classes/class-widgets-settings.php:1480
 msgid "Nothing to disable."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1468
+#: includes/admin/Classes/class-widgets-settings.php:1481
 msgid "Every enabled widget is already in use on your site."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1484
+#: includes/admin/Classes/class-widgets-settings.php:1497
 msgid "Idle widgets disabled."
 msgstr ""
 
 #. translators: %d: number of widgets that were turned off.
-#: includes/admin/Classes/class-widgets-settings.php:1486
+#: includes/admin/Classes/class-widgets-settings.php:1499
 msgid "%d widgets that are not used on any page have been turned off."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1503
+#: includes/admin/Classes/class-widgets-settings.php:1516
 msgid "Hidden."
 msgstr ""
 
-#: includes/admin/Classes/class-widgets-settings.php:1504
+#: includes/admin/Classes/class-widgets-settings.php:1517
 msgid "The getting started checklist has been hidden."
 msgstr ""
 
-#: includes/class-admin-feeds.php:54
-msgid "View Demo"
-msgstr ""
-
-#: includes/class-admin-feeds.php:113
-#: includes/class-admin-feeds.php:138
-msgid "Items Not Found"
-msgstr ""
-
-#: includes/class-admin-feeds.php:147
-#: includes/functions.php:334
-msgid "ago"
-msgstr ""
-
-#: includes/class-wpml-init.php:195
+#: includes/class-wpml-init.php:189
 msgid "Table: Caption"
 msgstr ""
 
-#: includes/class-wpml-init.php:196
+#: includes/class-wpml-init.php:194
 msgid "Table: Search Placeholder"
 msgstr ""
 
 #: includes/class-wpml-init.php:329
-msgid "Reading Progress: Text"
+msgid "Audio Player: Track Title"
 msgstr ""
 
-#: includes/class-wpml-init.php:341
-msgid "Audio Player: Title"
+#: includes/class-wpml-init.php:334
+msgid "Audio Player: Track Artist"
 msgstr ""
 
-#: includes/class-wpml-init.php:346
-msgid "Audio Player: Description"
+#: includes/class-wpml-init.php:398
+msgid "Changelog: Load More Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:399
+msgid "Changelog: Support Label"
+msgstr ""
+
+#: includes/class-wpml-init.php:400
+msgid "Changelog: Support URL"
+msgstr ""
+
+#: includes/class-wpml-init.php:405
+#: includes/class-wpml-init.php:412
+msgid "Team Member Carousel: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:409
+msgid "Team Member Carousel: Name"
+msgstr ""
+
+#: includes/class-wpml-init.php:410
+msgid "Team Member Carousel: Job Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:411
+msgid "Team Member Carousel: Short Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:413
+msgid "Team Member Carousel: Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:419
+msgid "Tidy List: Read More Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:423
+msgid "Tidy List: Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:424
+msgid "Tidy List: List Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:425
+msgid "Tidy List: List Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:431
+msgid "Video Player: Timestamps"
+msgstr ""
+
+#: includes/class-wpml-init.php:432
+msgid "Video Player: Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:433
+msgid "Video Player: Description"
+msgstr ""
+
+#: includes/class-wpml-init.php:437
+msgid "Video Player: Chapter Label"
+msgstr ""
+
+#: includes/class-wpml-init.php:443
+msgid "WhatsApp Button: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:444
+msgid "WhatsApp Button: Popup Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:445
+msgid "WhatsApp Button: Greeting Message"
+msgstr ""
+
+#: includes/class-wpml-init.php:446
+msgid "WhatsApp Button: Chat Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:447
+msgid "WhatsApp Button: Tooltip Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:448
+msgid "WhatsApp Button: Online Status Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:449
+msgid "WhatsApp Button: Offline Status Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:450
+msgid "WhatsApp Button: Offline Chat Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:451
+msgid "WhatsApp Button: Offline Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:452
+msgid "WhatsApp Button: Offline Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:456
+msgid "WhatsApp Button: Agent Name"
+msgstr ""
+
+#: includes/class-wpml-init.php:457
+msgid "WhatsApp Button: Role"
+msgstr ""
+
+#: includes/class-wpml-init.php:458
+msgid "WhatsApp Button: Pre-filled Message"
+msgstr ""
+
+#: includes/class-wpml-init.php:464
+msgid "Advanced Skill Bars: Value Prefix"
+msgstr ""
+
+#: includes/class-wpml-init.php:465
+msgid "Advanced Skill Bars: Value Suffix"
+msgstr ""
+
+#: includes/class-wpml-init.php:470
+msgid "Advanced Slider: Read More Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:471
+msgid "Advanced Slider: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:476
+msgid "Fancy Testimonial: Read More Label"
+msgstr ""
+
+#: includes/class-wpml-init.php:477
+msgid "Fancy Testimonial: Read Less Label"
+msgstr ""
+
+#: includes/class-wpml-init.php:483
+msgid "Glory Slider (Image / Video): Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:484
+msgid "Glory Slider (Image / Video): Credit / Subtitle"
+msgstr ""
+
+#: includes/class-wpml-init.php:485
+msgid "Glory Slider (Image / Video): Credit URL"
+msgstr ""
+
+#: includes/class-wpml-init.php:491
+msgid "List Group: Read More Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:496
+msgid "Momentum Slider: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:500
+msgid "Momentum Slider: Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:501
+msgid "Momentum Slider: Subtitle"
+msgstr ""
+
+#: includes/class-wpml-init.php:502
+msgid "Momentum Slider: Slider Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:509
+msgid "Nav Menu: Menu Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:510
+msgid "Nav Menu: Badge"
+msgstr ""
+
+#: includes/class-wpml-init.php:511
+msgid "Nav Menu: Menu Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:517
+msgid "Naive Carousel: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:522
+msgid "Naive List: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:527
+msgid "Ultra Carousel: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:532
+msgid "Ultra Grid: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:537
+msgid "Stellar Blog Slider: Read More Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:542
+msgid "Panel Slider: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:546
+msgid "Panel Slider: Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:547
+msgid "Panel Slider: Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:548
+msgid "Panel Slider: Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:554
+#: includes/wpml/class-wpml-social-icons.php:48
+msgid "Social Icons: Custom Separator"
+msgstr ""
+
+#: includes/class-wpml-init.php:559
+#: includes/wpml/class-wpml-team-member.php:41
+msgid "Team Member: Name"
+msgstr ""
+
+#: includes/class-wpml-init.php:560
+#: includes/wpml/class-wpml-team-member.php:43
+msgid "Team Member: Job Title"
+msgstr ""
+
+#: includes/class-wpml-init.php:561
+#: includes/wpml/class-wpml-team-member.php:45
+msgid "Team Member: Short Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:562
+#: includes/wpml/class-wpml-team-member.php:47
+msgid "Team Member: Button Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:563
+msgid "Team Member: Link"
+msgstr ""
+
+#: includes/class-wpml-init.php:568
+msgid "Table: Table Rows"
+msgstr ""
+
+#: includes/class-wpml-init.php:573
+msgid "Loop Grid: All Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:574
+msgid "Loop Grid: Show More Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:575
+msgid "Loop Grid: Show Less Text"
+msgstr ""
+
+#: includes/class-wpml-init.php:576
+msgid "Loop Grid: No Results Text"
 msgstr ""
 
 #: includes/controls/group-query/group-control.php:20
@@ -1923,6 +2127,7 @@ msgstr ""
 
 #: includes/controls/group-query/group-control.php:114
 #: includes/controls/group-query/group-control.php:204
+#: modules/loop-grid/widgets/loop-grid.php:495
 msgid "Type and select terms"
 msgstr ""
 
@@ -1942,7 +2147,7 @@ msgid "Current Post"
 msgstr ""
 
 #: includes/controls/group-query/group-control.php:150
-#: includes/controls/group-query/group-control.php:766
+#: includes/controls/group-query/group-control.php:793
 msgid "Manual Selection"
 msgstr ""
 
@@ -1974,13 +2179,15 @@ msgstr ""
 #: modules/info-box/widgets/info-box.php:567
 #: modules/logo-carousel/widgets/logo-carousel.php:418
 #: modules/logo-grid/widgets/logo-grid.php:334
+#: modules/nav-menu/widgets/nav-menu.php:712
+#: modules/nav-menu/widgets/nav-menu.php:827
 #: modules/reading-progress/widgets/reading-progress.php:251
 #: modules/review-carousel/widgets/review-carousel.php:814
 #: modules/review/widgets/review.php:405
 #: modules/step-flow/widgets/step-flow.php:329
 #: modules/step-flow/widgets/step-flow.php:761
 #: modules/step-flow/widgets/step-flow.php:1198
-#: modules/sticky/module.php:114
+#: modules/sticky/module.php:125
 #: modules/team-member-carousel/widgets/team-member-carousel.php:1315
 #: modules/team-member/widgets/team-member.php:967
 #: modules/video-player/widgets/video-player.php:2288
@@ -2001,6 +2208,8 @@ msgid "Date"
 msgstr ""
 
 #: includes/controls/group-query/group-control.php:264
+#: modules/loop-grid/widgets/loop-grid.php:459
+#: modules/loop-grid/widgets/loop-grid.php:1386
 msgid "All"
 msgstr ""
 
@@ -2096,6 +2305,7 @@ msgid "Setting an ‘After’ date will show all posts published on or after the
 msgstr ""
 
 #: includes/controls/group-query/group-control.php:307
+#: modules/loop-grid/widgets/loop-grid.php:566
 msgid "Order By"
 msgstr ""
 
@@ -2197,6 +2407,7 @@ msgid "Random"
 msgstr ""
 
 #: includes/controls/group-query/group-control.php:327
+#: modules/loop-grid/widgets/loop-grid.php:585
 msgid "Order"
 msgstr ""
 
@@ -2236,19 +2447,19 @@ msgstr ""
 msgid "Give your Query a custom unique id to allow server side filtering"
 msgstr ""
 
-#: includes/controls/group-query/group-control.php:767
+#: includes/controls/group-query/group-control.php:794
 msgid "Current Query"
 msgstr ""
 
-#: includes/controls/group-query/group-control.php:768
+#: includes/controls/group-query/group-control.php:795
 msgid "Related"
 msgstr ""
 
-#: includes/controls/select-input/dynamic-input-module.php:459
+#: includes/controls/select-input/dynamic-input-module.php:480
 msgid "Sorry, Templates Not Found!"
 msgstr ""
 
-#: includes/controls/select-input/dynamic-input-module.php:494
+#: includes/controls/select-input/dynamic-input-module.php:515
 msgid "Sorry, AE Plugin is Not Installed!"
 msgstr ""
 
@@ -2384,6 +2595,7 @@ msgstr ""
 #: includes/dynamic-tags/tags/woocommerce/image/product-term-image.php:63
 #: includes/dynamic-tags/tags/woocommerce/text/product-terms.php:43
 #: includes/dynamic-tags/tags/woocommerce/url/product-term-url.php:44
+#: modules/loop-grid/widgets/loop-grid.php:431
 msgid "Taxonomy"
 msgstr ""
 
@@ -2392,7 +2604,6 @@ msgstr ""
 #: includes/dynamic-tags/tags/acf/acf-image.php:55
 #: includes/dynamic-tags/tags/acf/acf-text.php:75
 #: includes/dynamic-tags/tags/acf/acf-url.php:63
-#: includes/dynamic-tags/tags/image/user-avatar.php:70
 msgid "User"
 msgstr ""
 
@@ -2452,6 +2663,7 @@ msgstr ""
 #: includes/dynamic-tags/tags/acf/acf-image.php:101
 #: includes/dynamic-tags/tags/acf/acf-text.php:121
 #: includes/dynamic-tags/tags/acf/acf-url.php:109
+#: includes/dynamic-tags/tags/image/user-avatar.php:70
 #: includes/dynamic-tags/utils.php:216
 msgid "Search & Select User"
 msgstr ""
@@ -2599,7 +2811,7 @@ msgstr ""
 #: includes/dynamic-tags/tags/image/post-featured-image.php:44
 #: includes/dynamic-tags/tags/image/site-icon.php:42
 #: includes/dynamic-tags/tags/image/site-logo.php:42
-#: includes/dynamic-tags/tags/image/user-avatar.php:94
+#: includes/dynamic-tags/tags/image/user-avatar.php:98
 #: includes/dynamic-tags/tags/text/post-title.php:158
 #: includes/dynamic-tags/tags/woocommerce/image/product-featured-image.php:45
 #: includes/dynamic-tags/tags/woocommerce/image/product-gallery-image.php:56
@@ -2668,11 +2880,11 @@ msgstr ""
 msgid "User Meta"
 msgstr ""
 
-#: includes/dynamic-tags/tags/image/user-avatar.php:73
+#: includes/dynamic-tags/tags/image/user-avatar.php:77
 msgid "Leave empty to use current user"
 msgstr ""
 
-#: includes/dynamic-tags/tags/image/user-avatar.php:80
+#: includes/dynamic-tags/tags/image/user-avatar.php:84
 msgid "Gravatar Size"
 msgstr ""
 
@@ -2705,7 +2917,7 @@ msgstr ""
 msgid "Search Results for: %s"
 msgstr ""
 
-#: includes/dynamic-tags/tags/text/archive-title.php:68
+#: includes/dynamic-tags/tags/text/archive-title.php:69
 msgid "Blog"
 msgstr ""
 
@@ -2728,6 +2940,7 @@ msgstr ""
 #: modules/animated-heading/widgets/animated-heading.php:580
 #: modules/backdrop-filter/module.php:581
 #: modules/floating-effects/module.php:621
+#: modules/floating-effects/module.php:723
 #: modules/info-box/widgets/info-box.php:569
 #: modules/logo-carousel/widgets/logo-carousel.php:303
 #: modules/mate-list/widgets/mate-list.php:83
@@ -2855,50 +3068,6 @@ msgstr ""
 msgid "Apply Content Filters"
 msgstr ""
 
-#: includes/dynamic-tags/tags/text/post-content.php:76
-#: includes/dynamic-tags/tags/text/post-excerpt.php:69
-#: includes/dynamic-tags/tags/url/post-navigation-url.php:60
-#: includes/dynamic-tags/tags/woocommerce/text/product-description.php:70
-#: includes/dynamic-tags/tags/woocommerce/text/product-stock.php:131
-#: modules/button-effects/module.php:50
-#: modules/gradient-text/module.php:51
-#: modules/gravity-forms/widgets/gravity-forms.php:107
-#: modules/gravity-forms/widgets/gravity-forms.php:459
-#: modules/logo-carousel/widgets/logo-carousel.php:304
-#: modules/portion-effect/widgets/portion-effect.php:217
-#: modules/portion-effect/widgets/portion-effect.php:230
-#: modules/portion-effect/widgets/portion-effect.php:351
-#: modules/we-forms/widgets/we-forms.php:429
-#: modules/whatsapp-button/widgets/whatsapp-button.php:268
-#: modules/whatsapp-button/widgets/whatsapp-button.php:427
-#: modules/whatsapp-button/widgets/whatsapp-button.php:551
-#: modules/whatsapp-button/widgets/whatsapp-button.php:766
-#: modules/wp-forms/widgets/wp-forms.php:441
-msgid "Yes"
-msgstr ""
-
-#: includes/dynamic-tags/tags/text/post-content.php:77
-#: includes/dynamic-tags/tags/text/post-excerpt.php:70
-#: includes/dynamic-tags/tags/url/post-navigation-url.php:61
-#: includes/dynamic-tags/tags/woocommerce/text/product-description.php:71
-#: includes/dynamic-tags/tags/woocommerce/text/product-stock.php:133
-#: modules/button-effects/module.php:51
-#: modules/gradient-text/module.php:52
-#: modules/gravity-forms/widgets/gravity-forms.php:108
-#: modules/gravity-forms/widgets/gravity-forms.php:460
-#: modules/logo-carousel/widgets/logo-carousel.php:305
-#: modules/portion-effect/widgets/portion-effect.php:218
-#: modules/portion-effect/widgets/portion-effect.php:231
-#: modules/portion-effect/widgets/portion-effect.php:352
-#: modules/we-forms/widgets/we-forms.php:430
-#: modules/whatsapp-button/widgets/whatsapp-button.php:269
-#: modules/whatsapp-button/widgets/whatsapp-button.php:428
-#: modules/whatsapp-button/widgets/whatsapp-button.php:552
-#: modules/whatsapp-button/widgets/whatsapp-button.php:767
-#: modules/wp-forms/widgets/wp-forms.php:442
-msgid "No"
-msgstr ""
-
 #: includes/dynamic-tags/tags/text/post-content.php:78
 msgid "Runs the content through the_content — required for blocks, shortcodes, embeds and Elementor-built posts. Turn off only to output the raw stored content."
 msgstr ""
@@ -3013,6 +3182,7 @@ msgstr ""
 #: modules/logo-carousel/widgets/logo-carousel.php:285
 #: modules/logo-grid/widgets/logo-grid.php:118
 #: modules/momentum-slider/widgets/momentum-slider.php:191
+#: modules/nav-menu/widgets/nav-menu.php:127
 #: modules/panel-slider/widgets/panel-slider.php:177
 #: modules/social-icons/widgets/social-icons.php:150
 #: modules/stellar-slider/widgets/stellar-slider.php:465
@@ -3422,6 +3592,7 @@ msgstr ""
 
 #: includes/dynamic-tags/tags/woocommerce/text/product-attribute.php:71
 #: includes/dynamic-tags/tags/woocommerce/text/product-type.php:49
+#: modules/loop-grid/widgets/loop-grid.php:571
 msgid "Slug"
 msgstr ""
 
@@ -3494,6 +3665,36 @@ msgstr ""
 
 #: includes/dynamic-tags/tags/woocommerce/text/product-price.php:59
 msgid "Regular Price HTML Format"
+msgstr ""
+
+#: includes/dynamic-tags/tags/woocommerce/text/product-price.php:63
+#: includes/dynamic-tags/tags/woocommerce/text/product-price.php:80
+#: modules/advanced-slider/widgets/advanced-slider.php:189
+#: modules/advanced-slider/widgets/advanced-slider.php:452
+#: modules/advanced-slider/widgets/advanced-slider.php:515
+#: modules/advanced-slider/widgets/advanced-slider.php:1025
+#: modules/content-switcher/widgets/content-switcher.php:288
+#: modules/grid-canvas/module.php:497
+#: modules/logo-carousel/widgets/logo-carousel.php:251
+#: modules/logo-carousel/widgets/logo-carousel.php:289
+#: modules/logo-carousel/widgets/logo-carousel.php:552
+#: modules/logo-grid/widgets/logo-grid.php:288
+#: modules/logo-grid/widgets/logo-grid.php:511
+#: modules/stellar-slider/widgets/stellar-slider.php:101
+#: modules/stellar-slider/widgets/stellar-slider.php:222
+#: modules/stellar-slider/widgets/stellar-slider.php:262
+#: modules/stellar-slider/widgets/stellar-slider.php:855
+#: modules/sticky/module.php:228
+#: modules/table/widgets/table.php:324
+#: modules/table/widgets/table.php:644
+#: modules/table/widgets/table.php:940
+#: modules/team-member-carousel/widgets/team-member-carousel.php:1277
+#: modules/team-member/widgets/team-member.php:929
+#: modules/ultra-carousel/widgets/ultra-carousel.php:636
+#: modules/ultra-grid/widgets/ultra-grid.php:626
+#: modules/video-player/widgets/video-player.php:385
+#: traits/global-swiper-controls.php:63
+msgid "None"
 msgstr ""
 
 #: includes/dynamic-tags/tags/woocommerce/text/product-price.php:64
@@ -3753,6 +3954,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1146
 #: modules/momentum-slider/widgets/momentum-slider.php:1328
 #: modules/momentum-slider/widgets/momentum-slider.php:1554
+#: modules/nav-menu/widgets/nav-menu.php:694
+#: modules/nav-menu/widgets/nav-menu.php:1238
 #: modules/pdf-viewer/widgets/pdf-viewer.php:154
 #: modules/portion-effect/widgets/portion-effect.php:135
 #: modules/portion-effect/widgets/portion-effect.php:480
@@ -4040,26 +4243,26 @@ msgstr ""
 msgid "Leave blank to use current product"
 msgstr ""
 
-#: includes/dynamic-tags/utils.php:341
+#: includes/dynamic-tags/utils.php:455
 msgid "Options"
 msgstr ""
 
 #. translators: %1$s: Original post title.
-#: includes/features/class-duplicator.php:68
+#: includes/features/class-duplicator.php:72
 msgid "%1$s - [Duplicated]"
 msgstr ""
 
-#: includes/features/class-duplicator.php:127
+#: includes/features/class-duplicator.php:131
 msgctxt "Admin String"
 msgid "Duplicate Post"
 msgstr ""
 
-#: includes/features/class-duplicator.php:129
+#: includes/features/class-duplicator.php:133
 msgctxt "Admin String"
 msgid "Duplicate Page"
 msgstr ""
 
-#: includes/features/class-duplicator.php:131
+#: includes/features/class-duplicator.php:135
 msgctxt "Admin String"
 msgid "Duplicate Template"
 msgstr ""
@@ -4126,6 +4329,9 @@ msgstr ""
 #: modules/advanced-slider/widgets/advanced-slider.php:270
 #: modules/content-switcher/widgets/content-switcher.php:147
 #: modules/content-switcher/widgets/content-switcher.php:159
+#: modules/loop-carousel/widgets/loop-carousel.php:89
+#: modules/loop-grid/widgets/loop-grid.php:137
+#: modules/nav-menu/widgets/nav-menu.php:189
 msgid "Select Template"
 msgstr ""
 
@@ -4133,7 +4339,13 @@ msgstr ""
 msgid "AE Plugin Not Installed"
 msgstr ""
 
+#: includes/functions.php:334
+msgid "ago"
+msgstr ""
+
 #: includes/functions.php:553
+#: modules/nav-menu/widgets/nav-menu.php:87
+#: modules/nav-menu/widgets/nav-menu.php:1427
 #: modules/slinky-menu/widgets/slinky-menu.php:78
 msgid "Select Menu"
 msgstr ""
@@ -4142,36 +4354,184 @@ msgstr ""
 msgid "The post is not published or does not exist."
 msgstr ""
 
-#: includes/functions.php:880
+#: includes/functions.php:986
 msgid " is missing! Please install and activate "
 msgstr ""
 
-#: includes/optimizer/class-optimizer.php:318
+#: includes/optimizer/class-optimizer.php:335
 msgid "The uploads directory is not writable, so the optimized bundle could not be generated. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/optimizer/class-optimizer.php:319
+#: includes/optimizer/class-optimizer.php:336
 msgid "The optimized bundle files are missing on disk. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/optimizer/class-optimizer.php:320
+#: includes/optimizer/class-optimizer.php:337
 msgid "Sky Addons could not minify the optimized bundle. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/optimizer/class-optimizer.php:321
+#: includes/optimizer/class-optimizer.php:338
 msgid "Sky Addons could not generate the optimized assets bundle. The plugin-shipped combined assets are being served as a safe fallback."
 msgstr ""
 
-#: includes/optimizer/class-optimizer.php:332
+#: includes/optimizer/class-optimizer.php:349
 msgid "Sky Addons:"
 msgstr ""
 
-#: includes/optimizer/class-optimizer.php:336
+#: includes/optimizer/class-optimizer.php:353
 msgid "Dismiss this notice"
 msgstr ""
 
 #: includes/pro-widget-map.php:31
 msgid "See it in Action"
+msgstr ""
+
+#: includes/starter-sites/class-extras.php:55
+msgid "The ready website has a damaged settings file. Please try again later."
+msgstr ""
+
+#: includes/starter-sites/class-extras.php:100
+msgid "A plugin this ready website needs is not active."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:88
+#: includes/starter-sites/class-requirements.php:43
+msgid "This Elementor version cannot run the import. Please update Elementor."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:96
+msgid "A ready website is already imported. Remove or keep it before importing another one."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:161
+msgid "The import could not be prepared."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:198
+msgid "There is no import in progress."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:203
+msgid "This import stopped before it could start. Please remove it and import again."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:319
+msgid "Another import request is still running. Please wait a moment and try again."
+msgstr ""
+
+#: includes/starter-sites/class-importer.php:333
+msgid "There is no imported ready website to remove."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:59
+msgid "The ready websites list could not be loaded. Please try again in a moment."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:65
+msgid "The ready websites list is not valid. Please try again later."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:126
+msgid "This ready website was not found."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:168
+msgid "This ready website cannot be downloaded."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:178
+msgid "A temporary file could not be created. Please check the folder permissions of your site."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:222
+msgid "This ready website needs an active Sky Addons Pro license."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:225
+msgid "The ready website could not be downloaded. Please try again."
+msgstr ""
+
+#: includes/starter-sites/class-kits-api.php:231
+msgid "The downloaded file is damaged. Please try again."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:41
+msgid "Import engine"
+msgstr ""
+
+#. translators: %s: PHP class name.
+#: includes/starter-sites/class-requirements.php:54
+msgid "The PHP extension that provides %s is missing. Please ask your host to enable it."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:65
+#: includes/starter-sites/class-requirements.php:194
+#: modules/advanced-accordion/widgets/advanced-accordion.php:644
+#: modules/advanced-accordion/widgets/advanced-accordion.php:833
+#: modules/advanced-accordion/widgets/advanced-accordion.php:1076
+#: modules/advanced-accordion/widgets/advanced-accordion.php:1303
+#: modules/advanced-slider/widgets/advanced-slider.php:2533
+#: modules/content-switcher/widgets/content-switcher.php:204
+#: modules/content-switcher/widgets/content-switcher.php:487
+#: modules/content-switcher/widgets/content-switcher.php:723
+#: modules/fancy-testimonial/widgets/fancy-testimonial.php:949
+#: modules/fellow-slider/widgets/fellow-slider.php:740
+#: modules/loop-grid/widgets/loop-grid.php:911
+#: modules/nav-menu/widgets/nav-menu.php:638
+#: modules/panel-slider/widgets/panel-slider.php:692
+#: modules/review-carousel/widgets/review-carousel.php:675
+#: modules/review-carousel/widgets/review-carousel.php:1137
+#: modules/review-carousel/widgets/review-carousel.php:1244
+#: modules/review-carousel/widgets/review-carousel.php:1339
+#: modules/stellar-slider/widgets/stellar-slider.php:2421
+#: modules/table-of-contents/widgets/table-of-contents.php:734
+#: modules/table-of-contents/widgets/table-of-contents.php:868
+#: modules/team-member-carousel/widgets/team-member-carousel.php:969
+#: modules/testimonial-carousel/widgets/testimonial-carousel.php:519
+#: modules/video-player/widgets/video-player.php:2563
+#: traits/global-widget-controls.php:537
+msgid "Active"
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:66
+msgid "Will be installed and activated. Your current theme stays installed."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:99
+msgid "This plugin is not part of the ready website."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:103
+msgid "You are not allowed to install plugins on this site."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:124
+msgid "The plugin was not found on WordPress.org."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:149
+msgid "The plugin could not be installed. Please install it from the Plugins screen."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:203
+msgid "Installed, not active"
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:203
+msgid "Not installed"
+msgstr ""
+
+#. translators: 1: needed version, 2: installed version.
+#: includes/starter-sites/class-requirements.php:217
+msgid "Version %1$s or newer is needed. You have %2$s. Please update first."
+msgstr ""
+
+#: includes/starter-sites/class-requirements.php:229
+msgid "This ready website needs Sky Addons Pro with an active license."
+msgstr ""
+
+#: includes/starter-sites/class-rest-controller.php:131
+msgid "This site does not meet the requirements of the ready website yet."
 msgstr ""
 
 #: includes/templates/Import_Template.php:35
@@ -4180,10 +4540,6 @@ msgstr ""
 
 #: includes/templates/Import_Template.php:41
 msgid "Sorry, the Template id missing."
-msgstr ""
-
-#: includes/templates/Import_Template.php:44
-msgid "Sorry, the JSON data missing."
 msgstr ""
 
 #: includes/templates/Init_Templates.php:46
@@ -4202,11 +4558,11 @@ msgstr ""
 msgid "Please make sure that the keywords you entered are spelled correctly. If your search does not return any results, try checking for different keywords."
 msgstr ""
 
-#: includes/templates/Library_Api.php:54
+#: includes/templates/Library_Api.php:59
 msgid "Sky Templates Library"
 msgstr ""
 
-#: includes/templates/Library_Api.php:243
+#: includes/templates/Library_Api.php:351
 msgid "Sorry, this Template does not have any content."
 msgstr ""
 
@@ -4224,6 +4580,8 @@ msgid "Search"
 msgstr ""
 
 #: includes/templates/views/template-library-badge.php:16
+#: modules/loop-grid/widgets/loop-grid.php:412
+#: modules/loop-grid/widgets/loop-grid.php:709
 msgid "Filter"
 msgstr ""
 
@@ -4518,10 +4876,6 @@ msgstr ""
 msgid "Logo Carousel: Brand Text"
 msgstr ""
 
-#: includes/wpml/class-wpml-number.php:19
-msgid "Number: Text"
-msgstr ""
-
 #: includes/wpml/class-wpml-pdf-viewer.php:27
 msgid "PDF Viewer: Title"
 msgstr ""
@@ -4568,10 +4922,6 @@ msgstr ""
 msgid "Social Icons: Link"
 msgstr ""
 
-#: includes/wpml/class-wpml-social-icons.php:48
-msgid "Social Icons: Custom Separator"
-msgstr ""
-
 #: includes/wpml/class-wpml-step-flow.php:19
 msgid "Step Flow: Title"
 msgstr ""
@@ -4603,22 +4953,6 @@ msgstr ""
 #: includes/wpml/class-wpml-team-member.php:28
 #: includes/wpml/class-wpml-team-member.php:53
 msgid "Team Member: Social Link"
-msgstr ""
-
-#: includes/wpml/class-wpml-team-member.php:41
-msgid "Team Member: Name"
-msgstr ""
-
-#: includes/wpml/class-wpml-team-member.php:43
-msgid "Team Member: Job Title"
-msgstr ""
-
-#: includes/wpml/class-wpml-team-member.php:45
-msgid "Team Member: Short Text"
-msgstr ""
-
-#: includes/wpml/class-wpml-team-member.php:47
-msgid "Team Member: Button Text"
 msgstr ""
 
 #: includes/wpml/class-wpml-team-member.php:49
@@ -4671,6 +5005,9 @@ msgstr ""
 #: modules/info-box/widgets/info-box.php:65
 #: modules/logo-carousel/widgets/logo-carousel.php:78
 #: modules/logo-grid/widgets/logo-grid.php:72
+#: modules/loop-carousel/widgets/loop-carousel.php:81
+#: modules/loop-grid/widgets/loop-grid.php:129
+#: modules/loop-grid/widgets/loop-grid.php:721
 #: modules/luster-carousel/widgets/luster-carousel.php:81
 #: modules/luster-grid/widgets/luster-grid.php:69
 #: modules/mate-carousel/widgets/mate-carousel.php:84
@@ -4679,6 +5016,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:344
 #: modules/naive-carousel/widgets/naive-carousel.php:83
 #: modules/naive-list/widgets/naive-list.php:72
+#: modules/nav-menu/widgets/nav-menu.php:67
 #: modules/portion-effect/widgets/portion-effect.php:67
 #: modules/post-list/widgets/post-list.php:72
 #: modules/review-carousel/widgets/review-carousel.php:78
@@ -4840,11 +5178,13 @@ msgid "Icon Alignment"
 msgstr ""
 
 #: modules/advanced-accordion/widgets/advanced-accordion.php:281
+#: modules/loop-grid/widgets/loop-grid.php:745
 #: modules/table-of-contents/widgets/table-of-contents.php:932
 msgid "Start"
 msgstr ""
 
 #: modules/advanced-accordion/widgets/advanced-accordion.php:285
+#: modules/loop-grid/widgets/loop-grid.php:753
 #: modules/table-of-contents/widgets/table-of-contents.php:940
 msgid "End"
 msgstr ""
@@ -4865,6 +5205,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:767
 #: modules/naive-carousel/widgets/naive-carousel.php:361
 #: modules/naive-list/widgets/naive-list.php:407
+#: modules/nav-menu/widgets/nav-menu.php:141
 #: modules/panel-slider/widgets/panel-slider.php:458
 #: modules/pdf-viewer/widgets/pdf-viewer.php:342
 #: modules/pdf-viewer/widgets/pdf-viewer.php:679
@@ -4899,6 +5240,8 @@ msgstr ""
 #: modules/generic-carousel/widgets/generic-carousel.php:158
 #: modules/generic-grid/widgets/generic-grid.php:184
 #: modules/list-group/widgets/list-group.php:405
+#: modules/loop-carousel/widgets/loop-carousel.php:168
+#: modules/loop-grid/widgets/loop-grid.php:349
 #: modules/luster-carousel/widgets/luster-carousel.php:153
 #: modules/luster-grid/widgets/luster-grid.php:183
 #: modules/mate-carousel/widgets/mate-carousel.php:186
@@ -5042,6 +5385,8 @@ msgstr ""
 #: modules/advanced-accordion/widgets/advanced-accordion.php:542
 #: modules/fellow-slider/widgets/fellow-slider.php:92
 #: modules/generic-grid/widgets/generic-grid.php:120
+#: modules/loop-carousel/widgets/loop-carousel.php:144
+#: modules/loop-grid/widgets/loop-grid.php:200
 #: modules/luster-grid/widgets/luster-grid.php:95
 #: modules/mate-list/widgets/mate-list.php:143
 #: modules/mate-slider/widgets/mate-slider.php:111
@@ -5126,6 +5471,8 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:646
 #: modules/naive-list/widgets/naive-list.php:497
 #: modules/naive-list/widgets/naive-list.php:670
+#: modules/nav-menu/widgets/nav-menu.php:571
+#: modules/nav-menu/widgets/nav-menu.php:1055
 #: modules/panel-slider/widgets/panel-slider.php:889
 #: modules/pdf-viewer/widgets/pdf-viewer.php:432
 #: modules/pdf-viewer/widgets/pdf-viewer.php:509
@@ -5259,6 +5606,7 @@ msgstr ""
 #: modules/logo-carousel/widgets/logo-carousel.php:923
 #: modules/logo-grid/widgets/logo-grid.php:557
 #: modules/logo-grid/widgets/logo-grid.php:803
+#: modules/loop-grid/widgets/loop-grid.php:836
 #: modules/luster-carousel/widgets/luster-carousel.php:436
 #: modules/luster-carousel/widgets/luster-carousel.php:552
 #: modules/luster-grid/widgets/luster-grid.php:409
@@ -5280,6 +5628,12 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:654
 #: modules/naive-list/widgets/naive-list.php:523
 #: modules/naive-list/widgets/naive-list.php:678
+#: modules/nav-menu/widgets/nav-menu.php:579
+#: modules/nav-menu/widgets/nav-menu.php:765
+#: modules/nav-menu/widgets/nav-menu.php:877
+#: modules/nav-menu/widgets/nav-menu.php:943
+#: modules/nav-menu/widgets/nav-menu.php:1063
+#: modules/nav-menu/widgets/nav-menu.php:1167
 #: modules/ninja-forms/widgets/ninja-forms.php:179
 #: modules/ninja-forms/widgets/ninja-forms.php:550
 #: modules/ninja-forms/widgets/ninja-forms.php:700
@@ -5325,7 +5679,7 @@ msgstr ""
 #: modules/stellar-slider/widgets/stellar-slider.php:2751
 #: modules/step-flow/widgets/step-flow.php:459
 #: modules/step-flow/widgets/step-flow.php:912
-#: modules/sticky/module.php:260
+#: modules/sticky/module.php:412
 #: modules/table-of-contents/widgets/table-of-contents.php:523
 #: modules/table-of-contents/widgets/table-of-contents.php:628
 #: modules/table-of-contents/widgets/table-of-contents.php:1006
@@ -5511,6 +5865,17 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:559
 #: modules/naive-list/widgets/naive-list.php:555
 #: modules/naive-list/widgets/naive-list.php:583
+#: modules/nav-menu/widgets/nav-menu.php:490
+#: modules/nav-menu/widgets/nav-menu.php:560
+#: modules/nav-menu/widgets/nav-menu.php:612
+#: modules/nav-menu/widgets/nav-menu.php:657
+#: modules/nav-menu/widgets/nav-menu.php:746
+#: modules/nav-menu/widgets/nav-menu.php:859
+#: modules/nav-menu/widgets/nav-menu.php:921
+#: modules/nav-menu/widgets/nav-menu.php:1096
+#: modules/nav-menu/widgets/nav-menu.php:1144
+#: modules/nav-menu/widgets/nav-menu.php:1268
+#: modules/nav-menu/widgets/nav-menu.php:1310
 #: modules/panel-slider/widgets/panel-slider.php:595
 #: modules/panel-slider/widgets/panel-slider.php:637
 #: modules/panel-slider/widgets/panel-slider.php:662
@@ -5721,6 +6086,10 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:569
 #: modules/naive-list/widgets/naive-list.php:565
 #: modules/naive-list/widgets/naive-list.php:593
+#: modules/nav-menu/widgets/nav-menu.php:757
+#: modules/nav-menu/widgets/nav-menu.php:869
+#: modules/nav-menu/widgets/nav-menu.php:1115
+#: modules/nav-menu/widgets/nav-menu.php:1189
 #: modules/panel-slider/widgets/panel-slider.php:949
 #: modules/panel-slider/widgets/panel-slider.php:1023
 #: modules/pdf-viewer/widgets/pdf-viewer.php:453
@@ -5830,6 +6199,7 @@ msgstr ""
 #: modules/list-group/widgets/list-group.php:1145
 #: modules/logo-carousel/widgets/logo-carousel.php:620
 #: modules/logo-grid/widgets/logo-grid.php:632
+#: modules/loop-grid/widgets/loop-grid.php:875
 #: modules/luster-carousel/widgets/luster-carousel.php:492
 #: modules/luster-grid/widgets/luster-grid.php:465
 #: modules/mate-carousel/widgets/mate-carousel.php:476
@@ -5839,6 +6209,9 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1726
 #: modules/naive-carousel/widgets/naive-carousel.php:551
 #: modules/naive-list/widgets/naive-list.php:575
+#: modules/nav-menu/widgets/nav-menu.php:593
+#: modules/nav-menu/widgets/nav-menu.php:1125
+#: modules/nav-menu/widgets/nav-menu.php:1400
 #: modules/ninja-forms/widgets/ninja-forms.php:602
 #: modules/panel-slider/widgets/panel-slider.php:654
 #: modules/panel-slider/widgets/panel-slider.php:959
@@ -5937,6 +6310,8 @@ msgstr ""
 #: modules/list-group/widgets/list-group.php:1030
 #: modules/list-group/widgets/list-group.php:1173
 #: modules/logo-grid/widgets/logo-grid.php:546
+#: modules/loop-grid/widgets/loop-grid.php:900
+#: modules/loop-grid/widgets/loop-grid.php:936
 #: modules/mate-carousel/widgets/mate-carousel.php:502
 #: modules/mate-list/widgets/mate-list.php:509
 #: modules/mate-slider/widgets/mate-slider.php:1116
@@ -5944,6 +6319,9 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1754
 #: modules/naive-carousel/widgets/naive-carousel.php:577
 #: modules/naive-list/widgets/naive-list.php:601
+#: modules/nav-menu/widgets/nav-menu.php:622
+#: modules/nav-menu/widgets/nav-menu.php:667
+#: modules/nav-menu/widgets/nav-menu.php:1153
 #: modules/ninja-forms/widgets/ninja-forms.php:631
 #: modules/panel-slider/widgets/panel-slider.php:987
 #: modules/pdf-viewer/widgets/pdf-viewer.php:883
@@ -5981,31 +6359,6 @@ msgstr ""
 #: traits/global-widget-controls.php:726
 #: traits/global-widget-controls.php:992
 msgid "Border Color"
-msgstr ""
-
-#: modules/advanced-accordion/widgets/advanced-accordion.php:644
-#: modules/advanced-accordion/widgets/advanced-accordion.php:833
-#: modules/advanced-accordion/widgets/advanced-accordion.php:1076
-#: modules/advanced-accordion/widgets/advanced-accordion.php:1303
-#: modules/advanced-slider/widgets/advanced-slider.php:2533
-#: modules/content-switcher/widgets/content-switcher.php:204
-#: modules/content-switcher/widgets/content-switcher.php:487
-#: modules/content-switcher/widgets/content-switcher.php:723
-#: modules/fancy-testimonial/widgets/fancy-testimonial.php:949
-#: modules/fellow-slider/widgets/fellow-slider.php:740
-#: modules/panel-slider/widgets/panel-slider.php:692
-#: modules/review-carousel/widgets/review-carousel.php:675
-#: modules/review-carousel/widgets/review-carousel.php:1137
-#: modules/review-carousel/widgets/review-carousel.php:1244
-#: modules/review-carousel/widgets/review-carousel.php:1339
-#: modules/stellar-slider/widgets/stellar-slider.php:2421
-#: modules/table-of-contents/widgets/table-of-contents.php:734
-#: modules/table-of-contents/widgets/table-of-contents.php:868
-#: modules/team-member-carousel/widgets/team-member-carousel.php:969
-#: modules/testimonial-carousel/widgets/testimonial-carousel.php:519
-#: modules/video-player/widgets/video-player.php:2563
-#: traits/global-widget-controls.php:537
-msgid "Active"
 msgstr ""
 
 #: modules/advanced-accordion/widgets/advanced-accordion.php:689
@@ -6071,6 +6424,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:996
 #: modules/momentum-slider/widgets/momentum-slider.php:1072
 #: modules/momentum-slider/widgets/momentum-slider.php:1129
+#: modules/nav-menu/widgets/nav-menu.php:501
+#: modules/nav-menu/widgets/nav-menu.php:901
 #: modules/panel-slider/widgets/panel-slider.php:771
 #: modules/panel-slider/widgets/panel-slider.php:837
 #: modules/panel-slider/widgets/panel-slider.php:880
@@ -6178,6 +6533,8 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:1131
 #: modules/momentum-slider/widgets/momentum-slider.php:1207
 #: modules/momentum-slider/widgets/momentum-slider.php:1284
+#: modules/nav-menu/widgets/nav-menu.php:1106
+#: modules/nav-menu/widgets/nav-menu.php:1180
 #: modules/panel-slider/widgets/panel-slider.php:780
 #: modules/panel-slider/widgets/panel-slider.php:846
 #: modules/panel-slider/widgets/panel-slider.php:940
@@ -6297,6 +6654,7 @@ msgstr ""
 #: modules/logo-carousel/widgets/logo-carousel.php:902
 #: modules/logo-grid/widgets/logo-grid.php:491
 #: modules/logo-grid/widgets/logo-grid.php:782
+#: modules/loop-grid/widgets/loop-grid.php:816
 #: modules/luster-carousel/widgets/luster-carousel.php:383
 #: modules/luster-grid/widgets/luster-grid.php:356
 #: modules/mate-carousel/widgets/mate-carousel.php:399
@@ -6311,6 +6669,13 @@ msgstr ""
 #: modules/naive-carousel/widgets/naive-carousel.php:633
 #: modules/naive-list/widgets/naive-list.php:472
 #: modules/naive-list/widgets/naive-list.php:657
+#: modules/nav-menu/widgets/nav-menu.php:509
+#: modules/nav-menu/widgets/nav-menu.php:733
+#: modules/nav-menu/widgets/nav-menu.php:846
+#: modules/nav-menu/widgets/nav-menu.php:931
+#: modules/nav-menu/widgets/nav-menu.php:1024
+#: modules/nav-menu/widgets/nav-menu.php:1255
+#: modules/nav-menu/widgets/nav-menu.php:1321
 #: modules/ninja-forms/widgets/ninja-forms.php:135
 #: modules/ninja-forms/widgets/ninja-forms.php:386
 #: modules/ninja-forms/widgets/ninja-forms.php:519
@@ -6346,7 +6711,7 @@ msgstr ""
 #: modules/stellar-slider/widgets/stellar-slider.php:2590
 #: modules/step-flow/widgets/step-flow.php:438
 #: modules/step-flow/widgets/step-flow.php:870
-#: modules/sticky/module.php:239
+#: modules/sticky/module.php:387
 #: modules/table-of-contents/widgets/table-of-contents.php:503
 #: modules/table-of-contents/widgets/table-of-contents.php:571
 #: modules/table/widgets/table.php:1374
@@ -6399,7 +6764,7 @@ msgstr ""
 #: modules/advanced-slider/widgets/advanced-slider.php:1769
 #: modules/advanced-slider/widgets/advanced-slider.php:2189
 #: modules/advanced-slider/widgets/advanced-slider.php:2427
-#: modules/animated-gradient-bg/module.php:239
+#: modules/animated-gradient-bg/module.php:237
 #: modules/animated-heading/widgets/animated-heading.php:438
 #: modules/audio-player/widgets/audio-player.php:706
 #: modules/backdrop-filter/module.php:87
@@ -6439,6 +6804,7 @@ msgstr ""
 #: modules/list-group/widgets/list-group.php:1115
 #: modules/logo-carousel/widgets/logo-carousel.php:566
 #: modules/logo-grid/widgets/logo-grid.php:578
+#: modules/loop-grid/widgets/loop-grid.php:849
 #: modules/luster-carousel/widgets/luster-carousel.php:461
 #: modules/luster-grid/widgets/luster-grid.php:434
 #: modules/mate-carousel/widgets/mate-carousel.php:448
@@ -6448,6 +6814,9 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1675
 #: modules/naive-carousel/widgets/naive-carousel.php:523
 #: modules/naive-list/widgets/naive-list.php:547
+#: modules/nav-menu/widgets/nav-menu.php:541
+#: modules/nav-menu/widgets/nav-menu.php:1077
+#: modules/nav-menu/widgets/nav-menu.php:1381
 #: modules/ninja-forms/widgets/ninja-forms.php:250
 #: modules/ninja-forms/widgets/ninja-forms.php:573
 #: modules/panel-slider/widgets/panel-slider.php:629
@@ -6536,7 +6905,7 @@ msgstr ""
 #: modules/advanced-skill-bars/widgets/advanced-skill-bars.php:854
 #: modules/advanced-slider/widgets/advanced-slider.php:2196
 #: modules/advanced-slider/widgets/advanced-slider.php:2257
-#: modules/animated-gradient-bg/module.php:247
+#: modules/animated-gradient-bg/module.php:245
 #: modules/audio-player/widgets/audio-player.php:839
 #: modules/audio-player/widgets/audio-player.php:898
 #: modules/backdrop-filter/module.php:315
@@ -6582,6 +6951,9 @@ msgstr ""
 #: modules/logo-grid/widgets/logo-grid.php:833
 #: modules/logo-grid/widgets/logo-grid.php:862
 #: modules/logo-grid/widgets/logo-grid.php:927
+#: modules/loop-grid/widgets/loop-grid.php:855
+#: modules/loop-grid/widgets/loop-grid.php:881
+#: modules/loop-grid/widgets/loop-grid.php:917
 #: modules/mate-carousel/widgets/mate-carousel.php:800
 #: modules/mate-carousel/widgets/mate-carousel.php:918
 #: modules/mate-list/widgets/mate-list.php:813
@@ -6592,6 +6964,8 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:1094
 #: modules/momentum-slider/widgets/momentum-slider.php:893
 #: modules/momentum-slider/widgets/momentum-slider.php:1593
+#: modules/nav-menu/widgets/nav-menu.php:1388
+#: modules/nav-menu/widgets/nav-menu.php:1406
 #: modules/pdf-viewer/widgets/pdf-viewer.php:713
 #: modules/post-comments/widgets/post-comments.php:175
 #: modules/post-comments/widgets/post-comments.php:451
@@ -6659,6 +7033,7 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:856
 #: modules/mate-slider/widgets/mate-slider.php:967
 #: modules/momentum-slider/widgets/momentum-slider.php:1636
+#: modules/nav-menu/widgets/nav-menu.php:1036
 #: modules/pdf-viewer/widgets/pdf-viewer.php:691
 #: modules/reading-progress/widgets/reading-progress.php:81
 #: modules/review-carousel/widgets/review-carousel.php:1394
@@ -6703,6 +7078,7 @@ msgstr ""
 #: modules/list-group/widgets/list-group.php:636
 #: modules/list-group/widgets/list-group.php:929
 #: modules/logo-carousel/widgets/logo-carousel.php:805
+#: modules/loop-grid/widgets/loop-grid.php:789
 #: modules/luster-carousel/widgets/luster-carousel.php:598
 #: modules/luster-carousel/widgets/luster-carousel.php:686
 #: modules/luster-carousel/widgets/luster-carousel.php:751
@@ -6729,6 +7105,8 @@ msgstr ""
 #: modules/naive-list/widgets/naive-list.php:745
 #: modules/naive-list/widgets/naive-list.php:781
 #: modules/naive-list/widgets/naive-list.php:847
+#: modules/nav-menu/widgets/nav-menu.php:471
+#: modules/nav-menu/widgets/nav-menu.php:955
 #: modules/pdf-viewer/widgets/pdf-viewer.php:728
 #: modules/post-list/widgets/post-list.php:682
 #: modules/post-list/widgets/post-list.php:734
@@ -6805,6 +7183,7 @@ msgstr ""
 #: modules/info-box/widgets/info-box.php:408
 #: modules/logo-carousel/widgets/logo-carousel.php:862
 #: modules/logo-grid/widgets/logo-grid.php:742
+#: modules/loop-grid/widgets/loop-grid.php:741
 #: modules/luster-carousel/widgets/luster-carousel.php:118
 #: modules/luster-grid/widgets/luster-grid.php:148
 #: modules/mate-carousel/widgets/mate-carousel.php:145
@@ -6812,6 +7191,8 @@ msgstr ""
 #: modules/mate-slider/widgets/mate-slider.php:173
 #: modules/naive-carousel/widgets/naive-carousel.php:137
 #: modules/naive-list/widgets/naive-list.php:174
+#: modules/nav-menu/widgets/nav-menu.php:440
+#: modules/nav-menu/widgets/nav-menu.php:991
 #: modules/post-list/widgets/post-list.php:153
 #: modules/review-carousel/widgets/review-carousel.php:482
 #: modules/review/widgets/review.php:142
@@ -6878,6 +7259,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:505
 #: modules/naive-carousel/widgets/naive-carousel.php:141
 #: modules/naive-list/widgets/naive-list.php:178
+#: modules/nav-menu/widgets/nav-menu.php:444
+#: modules/nav-menu/widgets/nav-menu.php:996
 #: modules/ninja-forms/widgets/ninja-forms.php:479
 #: modules/panel-slider/widgets/panel-slider.php:331
 #: modules/portion-effect/widgets/portion-effect.php:171
@@ -6949,6 +7332,7 @@ msgstr ""
 #: modules/list-group/widgets/list-group.php:365
 #: modules/logo-carousel/widgets/logo-carousel.php:871
 #: modules/logo-grid/widgets/logo-grid.php:751
+#: modules/loop-grid/widgets/loop-grid.php:749
 #: modules/luster-carousel/widgets/luster-carousel.php:126
 #: modules/luster-grid/widgets/luster-grid.php:156
 #: modules/mate-carousel/widgets/mate-carousel.php:153
@@ -6957,6 +7341,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:509
 #: modules/naive-carousel/widgets/naive-carousel.php:145
 #: modules/naive-list/widgets/naive-list.php:182
+#: modules/nav-menu/widgets/nav-menu.php:448
+#: modules/nav-menu/widgets/nav-menu.php:1000
 #: modules/ninja-forms/widgets/ninja-forms.php:483
 #: modules/panel-slider/widgets/panel-slider.php:335
 #: modules/post-list/widgets/post-list.php:161
@@ -7029,6 +7415,8 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:513
 #: modules/naive-carousel/widgets/naive-carousel.php:149
 #: modules/naive-list/widgets/naive-list.php:186
+#: modules/nav-menu/widgets/nav-menu.php:452
+#: modules/nav-menu/widgets/nav-menu.php:1004
 #: modules/ninja-forms/widgets/ninja-forms.php:487
 #: modules/panel-slider/widgets/panel-slider.php:339
 #: modules/post-list/widgets/post-list.php:165
@@ -7111,6 +7499,8 @@ msgid "Justified"
 msgstr ""
 
 #: modules/advanced-accordion/widgets/advanced-accordion.php:1517
+#: modules/loop-grid/widgets/loop-grid.php:653
+#: modules/loop-grid/widgets/loop-grid.php:1077
 #: modules/momentum-slider/widgets/momentum-slider.php:1887
 msgid "No posts found."
 msgstr ""
@@ -7217,7 +7607,7 @@ msgstr ""
 #: modules/reading-progress/widgets/reading-progress.php:104
 #: modules/review/widgets/review.php:114
 #: modules/stellar-slider/widgets/stellar-slider.php:1041
-#: modules/sticky/module.php:102
+#: modules/sticky/module.php:108
 #: modules/table/widgets/table.php:486
 #: modules/table/widgets/table.php:893
 #: modules/team-member-carousel/widgets/team-member-carousel.php:238
@@ -7246,7 +7636,7 @@ msgstr ""
 #: modules/panel-slider/widgets/panel-slider.php:305
 #: modules/reading-progress/widgets/reading-progress.php:105
 #: modules/stellar-slider/widgets/stellar-slider.php:1049
-#: modules/sticky/module.php:103
+#: modules/sticky/module.php:112
 #: modules/table/widgets/table.php:490
 #: modules/table/widgets/table.php:897
 #: modules/team-member-carousel/widgets/team-member-carousel.php:729
@@ -7296,6 +7686,7 @@ msgstr ""
 #: modules/generic-carousel/widgets/generic-carousel.php:177
 #: modules/generic-grid/widgets/generic-grid.php:203
 #: modules/logo-grid/widgets/logo-grid.php:222
+#: modules/loop-grid/widgets/loop-grid.php:367
 #: modules/luster-carousel/widgets/luster-carousel.php:172
 #: modules/luster-grid/widgets/luster-grid.php:202
 #: modules/mate-carousel/widgets/mate-carousel.php:205
@@ -7434,6 +7825,7 @@ msgstr ""
 #: modules/card/widgets/card.php:588
 #: modules/card/widgets/card.php:861
 #: modules/floating-effects/module.php:180
+#: modules/floating-effects/module.php:695
 #: modules/glory-slider/widgets/glory-slider.php:463
 #: modules/info-box/widgets/info-box.php:642
 #: modules/review-carousel/widgets/review-carousel.php:889
@@ -7872,6 +8264,7 @@ msgstr ""
 
 #: modules/advanced-slider/widgets/advanced-slider.php:674
 #: modules/generic-grid/widgets/generic-grid.php:312
+#: modules/loop-grid/widgets/loop-grid.php:375
 #: modules/luster-grid/widgets/luster-grid.php:319
 #: modules/mate-list/widgets/mate-list.php:361
 #: modules/momentum-slider/widgets/momentum-slider.php:843
@@ -7884,7 +8277,7 @@ msgid "Show Pagination"
 msgstr ""
 
 #: modules/advanced-slider/widgets/advanced-slider.php:693
-#: modules/animated-gradient-bg/module.php:62
+#: modules/animated-gradient-bg/module.php:60
 #: modules/button-effects/module.php:113
 #: modules/fellow-slider/widgets/fellow-slider.php:372
 #: modules/grid-canvas/module.php:414
@@ -8136,6 +8529,7 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:785
 #: modules/naive-carousel/widgets/naive-carousel.php:394
 #: modules/naive-list/widgets/naive-list.php:440
+#: modules/nav-menu/widgets/nav-menu.php:521
 #: modules/panel-slider/widgets/panel-slider.php:491
 #: modules/pdf-viewer/widgets/pdf-viewer.php:375
 #: modules/stellar-slider/widgets/stellar-slider.php:1606
@@ -8154,6 +8548,7 @@ msgstr ""
 #: modules/glory-slider/widgets/glory-slider.php:677
 #: modules/glory-slider/widgets/glory-slider.php:1190
 #: modules/logo-carousel/widgets/logo-carousel.php:367
+#: modules/loop-carousel/widgets/loop-carousel.php:206
 #: modules/luster-carousel/widgets/luster-carousel.php:347
 #: modules/mate-carousel/widgets/mate-carousel.php:363
 #: modules/mate-slider/widgets/mate-slider.php:460
@@ -8193,6 +8588,7 @@ msgstr ""
 #: modules/advanced-slider/widgets/advanced-slider.php:2329
 #: modules/generic-carousel/widgets/generic-carousel.php:342
 #: modules/logo-carousel/widgets/logo-carousel.php:383
+#: modules/loop-carousel/widgets/loop-carousel.php:222
 #: modules/luster-carousel/widgets/luster-carousel.php:363
 #: modules/mate-carousel/widgets/mate-carousel.php:379
 #: modules/momentum-slider/widgets/momentum-slider.php:1499
@@ -8423,6 +8819,12 @@ msgstr ""
 #: modules/momentum-slider/widgets/momentum-slider.php:1060
 #: modules/momentum-slider/widgets/momentum-slider.php:1164
 #: modules/momentum-slider/widgets/momentum-slider.php:1233
+#: modules/nav-menu/widgets/nav-menu.php:548
+#: modules/nav-menu/widgets/nav-menu.php:600
+#: modules/nav-menu/widgets/nav-menu.php:645
+#: modules/nav-menu/widgets/nav-menu.php:909
+#: modules/nav-menu/widgets/nav-menu.php:1084
+#: modules/nav-menu/widgets/nav-menu.php:1132
 #: modules/ninja-forms/widgets/ninja-forms.php:216
 #: modules/ninja-forms/widgets/ninja-forms.php:580
 #: modules/ninja-forms/widgets/ninja-forms.php:609
@@ -8531,6 +8933,7 @@ msgstr ""
 #: modules/info-box/widgets/info-box.php:1321
 #: modules/logo-carousel/widgets/logo-carousel.php:403
 #: modules/logo-grid/widgets/logo-grid.php:319
+#: modules/nav-menu/widgets/nav-menu.php:1197
 #: modules/panel-slider/widgets/panel-slider.php:1031
 #: modules/pdf-viewer/widgets/pdf-viewer.php:927
 #: modules/team-member-carousel/widgets/team-member-carousel.php:2263
@@ -8574,7 +8977,7 @@ msgstr ""
 msgid "Pagination Active Color"
 msgstr ""
 
-#: modules/advanced-slider/widgets/advanced-slider.php:2986
+#: modules/advanced-slider/widgets/advanced-slider.php:2987
 #: modules/content-switcher/widgets/content-switcher.php:1067
 msgid "Sorry, You are doing something wrong!"
 msgstr ""
@@ -8589,71 +8992,71 @@ msgstr ""
 #: modules/reveal-effects/module.php:48
 #: modules/ripples-effect/module.php:47
 #: modules/simple-parallax/module.php:48
-#: modules/sticky/module.php:78
+#: modules/sticky/module.php:61
 #: modules/tilt-effect/module.php:48
 msgid "Enable"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:66
+#: modules/animated-gradient-bg/module.php:64
 msgid "Left to Right"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:67
+#: modules/animated-gradient-bg/module.php:65
 msgid "Diagonal"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:68
+#: modules/animated-gradient-bg/module.php:66
 #: modules/team-member-carousel/widgets/team-member-carousel.php:194
 #: modules/team-member/widgets/team-member.php:95
 msgid "Top to Bottom"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:69
+#: modules/animated-gradient-bg/module.php:67
 msgid "Radial"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:84
+#: modules/animated-gradient-bg/module.php:82
 msgid "Start Color"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:92
+#: modules/animated-gradient-bg/module.php:90
 msgid "Mid Color"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:100
+#: modules/animated-gradient-bg/module.php:98
 msgid "End Color"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:108
+#: modules/animated-gradient-bg/module.php:106
 #: modules/wp-forms/widgets/wp-forms.php:355
 msgid "Colors"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:141
+#: modules/animated-gradient-bg/module.php:139
 #: modules/content-switcher/widgets/content-switcher.php:300
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:597
 msgid "Transition Speed (ms)"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:165
+#: modules/animated-gradient-bg/module.php:163
 msgid "Pause When Not Visible"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:179
+#: modules/animated-gradient-bg/module.php:177
 #: modules/animated-heading/widgets/animated-heading.php:232
 msgid "Loop Count"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:180
+#: modules/animated-gradient-bg/module.php:178
 msgid "0 = infinite"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:197
+#: modules/animated-gradient-bg/module.php:195
 #: modules/ripples-effect/module.php:113
 msgid "Z-index"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:214
+#: modules/animated-gradient-bg/module.php:212
 #: modules/backdrop-filter/module.php:199
 #: modules/backdrop-filter/module.php:434
 #: modules/card/widgets/card.php:686
@@ -8693,26 +9096,26 @@ msgstr ""
 msgid "Opacity"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:235
+#: modules/animated-gradient-bg/module.php:233
 #: modules/animated-heading/widgets/animated-heading.php:435
 #: modules/grid-canvas/module.php:359
 #: modules/reading-progress/widgets/reading-progress.php:524
 msgid "Blend Mode"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:240
+#: modules/animated-gradient-bg/module.php:238
 #: modules/grid-canvas/module.php:364
 #: modules/reading-progress/widgets/reading-progress.php:531
 msgid "Multiply"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:241
+#: modules/animated-gradient-bg/module.php:239
 #: modules/grid-canvas/module.php:365
 #: modules/reading-progress/widgets/reading-progress.php:532
 msgid "Screen"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:242
+#: modules/animated-gradient-bg/module.php:240
 #: modules/grid-canvas/module.php:366
 #: modules/image-compare/widgets/image-compare.php:653
 #: modules/image-compare/widgets/image-compare.php:661
@@ -8724,25 +9127,25 @@ msgstr ""
 msgid "Overlay"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:243
+#: modules/animated-gradient-bg/module.php:241
 msgid "Darken"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:244
+#: modules/animated-gradient-bg/module.php:242
 #: modules/grid-canvas/module.php:367
 msgid "Lighten"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:245
+#: modules/animated-gradient-bg/module.php:243
 #: modules/grid-canvas/module.php:368
 msgid "Color Dodge"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:246
+#: modules/animated-gradient-bg/module.php:244
 msgid "Saturation"
 msgstr ""
 
-#: modules/animated-gradient-bg/module.php:248
+#: modules/animated-gradient-bg/module.php:246
 msgid "Luminosity"
 msgstr ""
 
@@ -9073,7 +9476,7 @@ msgid "Time Display"
 msgstr ""
 
 #: modules/audio-player/widgets/audio-player.php:862
-#: modules/audio-player/widgets/audio-player.php:1114
+#: modules/audio-player/widgets/audio-player.php:1123
 #: modules/video-player/widgets/video-player.php:459
 msgid "Volume"
 msgstr ""
@@ -9093,7 +9496,7 @@ msgstr ""
 msgid "Bar Width"
 msgstr ""
 
-#: modules/audio-player/widgets/audio-player.php:1080
+#: modules/audio-player/widgets/audio-player.php:1089
 #: modules/video-player/widgets/video-player.php:451
 msgid "Play / Pause"
 msgstr ""
@@ -9263,21 +9666,12 @@ msgstr ""
 
 #: modules/button-effects/module.php:200
 #: modules/changelog/widgets/changelog.php:84
+#: modules/loop-grid/widgets/loop-grid.php:225
 #: modules/whatsapp-button/widgets/whatsapp-button.php:327
 #: modules/whatsapp-button/widgets/whatsapp-button.php:526
 #: modules/whatsapp-button/widgets/whatsapp-button.php:808
 #: modules/whatsapp-button/widgets/whatsapp-button.php:835
 msgid "On"
-msgstr ""
-
-#: modules/button-effects/module.php:201
-#: modules/changelog/widgets/changelog.php:85
-#: modules/video-player/widgets/video-player.php:403
-#: modules/whatsapp-button/widgets/whatsapp-button.php:328
-#: modules/whatsapp-button/widgets/whatsapp-button.php:527
-#: modules/whatsapp-button/widgets/whatsapp-button.php:809
-#: modules/whatsapp-button/widgets/whatsapp-button.php:836
-msgid "Off"
 msgstr ""
 
 #: modules/button-effects/module.php:211
@@ -9395,6 +9789,7 @@ msgstr ""
 
 #: modules/card/widgets/card.php:216
 #: modules/card/widgets/card.php:778
+#: modules/nav-menu/widgets/nav-menu.php:150
 #: modules/step-flow/widgets/step-flow.php:750
 #: modules/table/widgets/table.php:552
 #: modules/table/widgets/table.php:2054
@@ -9652,7 +10047,7 @@ msgid "Load More Text"
 msgstr ""
 
 #: modules/changelog/widgets/changelog.php:130
-#: modules/changelog/widgets/changelog.php:610
+#: modules/changelog/widgets/changelog.php:611
 msgid "Load More Versions"
 msgstr ""
 
@@ -9665,7 +10060,7 @@ msgid "Support Label"
 msgstr ""
 
 #: modules/changelog/widgets/changelog.php:150
-#: modules/changelog/widgets/changelog.php:626
+#: modules/changelog/widgets/changelog.php:627
 msgid "Get Support"
 msgstr ""
 
@@ -9745,6 +10140,10 @@ msgstr ""
 
 #: modules/changelog/widgets/changelog.php:532
 msgid "Added:"
+msgstr ""
+
+#: modules/changelog/widgets/changelog.php:570
+msgid "Data not found."
 msgstr ""
 
 #: modules/content-switcher/widgets/content-switcher.php:80
@@ -9982,6 +10381,7 @@ msgstr ""
 
 #: modules/custom-clip-path/module.php:280
 #: modules/floating-effects/module.php:617
+#: modules/floating-effects/module.php:730
 #: modules/reveal-effects/module.php:107
 #: modules/stellar-slider/widgets/stellar-slider.php:321
 #: modules/tilt-effect/module.php:128
@@ -10125,6 +10525,8 @@ msgstr ""
 
 #: modules/equal-height/module.php:89
 #: modules/gradient-text/module.php:61
+#: modules/nav-menu/widgets/nav-menu.php:320
+#: modules/nav-menu/widgets/nav-menu.php:329
 #: modules/reveal-effects/module.php:307
 msgid "Custom Selector"
 msgstr ""
@@ -10146,12 +10548,12 @@ msgid "Min-Height"
 msgstr ""
 
 #: modules/equal-height/module.php:122
-#: modules/sticky/module.php:201
+#: modules/sticky/module.php:291
 msgid "Disable on Tablet"
 msgstr ""
 
 #: modules/equal-height/module.php:136
-#: modules/sticky/module.php:213
+#: modules/sticky/module.php:303
 msgid "Disable on Mobile"
 msgstr ""
 
@@ -10308,6 +10710,7 @@ msgstr ""
 #: modules/generic-grid/widgets/generic-grid.php:87
 #: modules/logo-carousel/widgets/logo-carousel.php:92
 #: modules/logo-grid/widgets/logo-grid.php:85
+#: modules/loop-carousel/widgets/loop-carousel.php:108
 #: modules/luster-carousel/widgets/luster-carousel.php:95
 #: modules/mate-carousel/widgets/mate-carousel.php:98
 #: modules/mate-list/widgets/mate-list.php:110
@@ -10328,6 +10731,7 @@ msgstr ""
 #: modules/generic-carousel/widgets/generic-carousel.php:100
 #: modules/logo-carousel/widgets/logo-carousel.php:94
 #: modules/logo-grid/widgets/logo-grid.php:87
+#: modules/loop-carousel/widgets/loop-carousel.php:110
 #: modules/luster-carousel/widgets/luster-carousel.php:97
 #: modules/mate-carousel/widgets/mate-carousel.php:100
 #: modules/naive-carousel/widgets/naive-carousel.php:99
@@ -10473,6 +10877,7 @@ msgstr ""
 
 #: modules/fancy-testimonial/widgets/fancy-testimonial.php:958
 #: modules/floating-effects/module.php:349
+#: modules/floating-effects/module.php:696
 #: modules/logo-carousel/widgets/logo-carousel.php:409
 #: modules/logo-grid/widgets/logo-grid.php:325
 #: modules/simple-parallax/module.php:75
@@ -10809,6 +11214,7 @@ msgid "Play Button Items"
 msgstr ""
 
 #: modules/floating-effects/module.php:51
+#: modules/floating-effects/module.php:694
 msgid "Translate"
 msgstr ""
 
@@ -10878,6 +11284,7 @@ msgid "Scale Y"
 msgstr ""
 
 #: modules/floating-effects/module.php:482
+#: modules/floating-effects/module.php:697
 msgid "Skew"
 msgstr ""
 
@@ -11029,6 +11436,34 @@ msgstr ""
 msgid "easeOutInBounce"
 msgstr ""
 
+#: modules/floating-effects/module.php:686
+msgid "Enable Floating Effects"
+msgstr ""
+
+#. translators: 1: effect (Translate, Rotate…), 2: axis letter
+#: modules/floating-effects/module.php:711
+msgid "%1$s %2$s From"
+msgstr ""
+
+#. translators: 1: effect (Translate, Rotate…), 2: axis letter
+#: modules/floating-effects/module.php:713
+msgid "%1$s %2$s To"
+msgstr ""
+
+#: modules/floating-effects/module.php:717
+#: modules/reveal-effects/module.php:82
+#: modules/table-of-contents/widgets/table-of-contents.php:245
+msgid "Duration (ms)"
+msgstr ""
+
+#: modules/floating-effects/module.php:718
+msgid "Delay (ms)"
+msgstr ""
+
+#: modules/floating-effects/module.php:735
+msgid "Sky Floating Effects"
+msgstr ""
+
 #. translators: %1$s: plugin name linked to its install page, %2$s: current user's display name.
 #: modules/fluent-form/widgets/fluent-form.php:69
 msgid "Hello %2$s, the %1$s plugin is required for this widget to work properly. Please install and activate %1$s to access the full functionality of this widget. After installation, refresh this page to start using the form builder."
@@ -11146,6 +11581,8 @@ msgstr ""
 #: modules/grid-canvas/module.php:215
 #: modules/logo-carousel/widgets/logo-carousel.php:86
 #: modules/logo-grid/widgets/logo-grid.php:80
+#: modules/loop-carousel/widgets/loop-carousel.php:102
+#: modules/loop-grid/widgets/loop-grid.php:150
 #: modules/luster-carousel/widgets/luster-carousel.php:89
 #: modules/mate-carousel/widgets/mate-carousel.php:92
 #: modules/mate-list/widgets/mate-list.php:104
@@ -11166,6 +11603,7 @@ msgstr ""
 #: modules/generic-carousel/widgets/generic-carousel.php:95
 #: modules/generic-grid/widgets/generic-grid.php:84
 #: modules/logo-carousel/widgets/logo-carousel.php:89
+#: modules/loop-carousel/widgets/loop-carousel.php:105
 #: modules/luster-carousel/widgets/luster-carousel.php:92
 #: modules/mate-carousel/widgets/mate-carousel.php:95
 #: modules/mate-list/widgets/mate-list.php:107
@@ -11187,6 +11625,7 @@ msgstr ""
 #: modules/generic-grid/widgets/generic-grid.php:85
 #: modules/logo-carousel/widgets/logo-carousel.php:90
 #: modules/logo-grid/widgets/logo-grid.php:83
+#: modules/loop-carousel/widgets/loop-carousel.php:106
 #: modules/luster-carousel/widgets/luster-carousel.php:93
 #: modules/mate-carousel/widgets/mate-carousel.php:96
 #: modules/mate-list/widgets/mate-list.php:108
@@ -11208,6 +11647,7 @@ msgstr ""
 #: modules/generic-grid/widgets/generic-grid.php:86
 #: modules/logo-carousel/widgets/logo-carousel.php:91
 #: modules/logo-grid/widgets/logo-grid.php:84
+#: modules/loop-carousel/widgets/loop-carousel.php:107
 #: modules/luster-carousel/widgets/luster-carousel.php:94
 #: modules/mate-carousel/widgets/mate-carousel.php:97
 #: modules/mate-list/widgets/mate-list.php:109
@@ -11228,6 +11668,7 @@ msgstr ""
 #: modules/generic-carousel/widgets/generic-carousel.php:99
 #: modules/logo-carousel/widgets/logo-carousel.php:93
 #: modules/logo-grid/widgets/logo-grid.php:86
+#: modules/loop-carousel/widgets/loop-carousel.php:109
 #: modules/luster-carousel/widgets/luster-carousel.php:96
 #: modules/mate-carousel/widgets/mate-carousel.php:99
 #: modules/naive-carousel/widgets/naive-carousel.php:98
@@ -11243,6 +11684,7 @@ msgstr ""
 
 #: modules/generic-carousel/widgets/generic-carousel.php:310
 #: modules/logo-carousel/widgets/logo-carousel.php:324
+#: modules/loop-carousel/widgets/loop-carousel.php:190
 #: modules/luster-carousel/widgets/luster-carousel.php:313
 #: modules/mate-carousel/widgets/mate-carousel.php:347
 #: modules/naive-carousel/widgets/naive-carousel.php:422
@@ -11260,6 +11702,7 @@ msgstr ""
 #: modules/generic-grid/widgets/generic-grid.php:707
 #: modules/generic-grid/widgets/generic-grid.php:754
 #: modules/reading-progress/widgets/reading-progress.php:184
+#: modules/sticky/module.php:92
 #: modules/video-player/widgets/video-player.php:951
 #: modules/video-player/widgets/video-player.php:2262
 #: modules/whatsapp-button/widgets/whatsapp-button.php:677
@@ -11273,6 +11716,8 @@ msgid "Month"
 msgstr ""
 
 #: modules/generic-grid/widgets/generic-grid.php:102
+#: modules/loop-carousel/widgets/loop-carousel.php:122
+#: modules/loop-grid/widgets/loop-grid.php:178
 #: modules/luster-grid/widgets/luster-grid.php:77
 #: modules/mate-list/widgets/mate-list.php:125
 #: modules/naive-list/widgets/naive-list.php:117
@@ -11485,6 +11930,7 @@ msgstr ""
 #: modules/glory-slider/widgets/glory-slider.php:955
 #: modules/info-box/widgets/info-box.php:465
 #: modules/momentum-slider/widgets/momentum-slider.php:1654
+#: modules/nav-menu/widgets/nav-menu.php:1367
 #: modules/reading-progress/widgets/reading-progress.php:472
 #: modules/social-icons/widgets/social-icons.php:795
 #: modules/stellar-slider/widgets/stellar-slider.php:1961
@@ -11932,7 +12378,7 @@ msgid "Max Width"
 msgstr ""
 
 #: modules/grid-canvas/module.php:378
-#: modules/sticky/module.php:187
+#: modules/sticky/module.php:164
 #: modules/table-of-contents/widgets/table-of-contents.php:455
 #: modules/whatsapp-button/widgets/whatsapp-button.php:779
 msgid "Z-Index"
@@ -12180,6 +12626,7 @@ msgid "How long the entry animation takes to complete in milliseconds."
 msgstr ""
 
 #: modules/image-compare/widgets/image-compare.php:670
+#: modules/nav-menu/widgets/nav-menu.php:1287
 #: modules/team-member-carousel/widgets/team-member-carousel.php:1160
 #: modules/team-member/widgets/team-member.php:816
 msgid "Overlay Color"
@@ -12442,6 +12889,7 @@ msgid "Media File"
 msgstr ""
 
 #: modules/logo-carousel/widgets/logo-carousel.php:291
+#: modules/nav-menu/widgets/nav-menu.php:358
 msgid "Custom URL"
 msgstr ""
 
@@ -12586,6 +13034,276 @@ msgstr ""
 
 #: modules/logo-grid/widgets/logo-grid.php:949
 msgid "Top Spacing"
+msgstr ""
+
+#: modules/loop-carousel/widgets/loop-carousel.php:90
+#: modules/loop-grid/widgets/loop-grid.php:138
+#: modules/loop-grid/widgets/loop-grid.php:242
+#: modules/nav-menu/widgets/nav-menu.php:190
+msgid "Type and select template"
+msgstr ""
+
+#: modules/loop-carousel/widgets/loop-carousel.php:271
+#: modules/loop-grid/widgets/loop-grid.php:1079
+msgctxt "Frontend"
+msgid "posts not found"
+msgstr ""
+
+#: modules/loop-carousel/widgets/loop-carousel.php:328
+#: modules/loop-grid/widgets/loop-grid.php:1546
+msgctxt "Frontend"
+msgid "Please select a template to display the loop grid."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:222
+msgid "Apply an alternate template"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:241
+msgid "Choose a template"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:255
+msgid "Position in grid"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:267
+msgid "Note: Repeat the alternate template once every chosen number of items."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:278
+msgid "Apply Once"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:293
+msgid "Column Span"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:297
+#: modules/tidy-list/widgets/tidy-list.php:197
+#: traits/global-swiper-controls.php:856
+msgid "1"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:298
+#: traits/global-swiper-controls.php:857
+msgid "2"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:299
+#: traits/global-swiper-controls.php:858
+msgid "3"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:300
+#: traits/global-swiper-controls.php:859
+msgid "4"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:301
+#: traits/global-swiper-controls.php:860
+msgid "5"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:302
+#: traits/global-swiper-controls.php:861
+msgid "6"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:303
+msgid "7"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:304
+msgid "8"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:305
+msgid "9"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:306
+msgid "10"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:307
+msgid "11"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:308
+msgid "12"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:323
+msgid "Note: Item will span across a number of columns."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:334
+msgid "Alternate Templates"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:340
+msgid "Alternate Template"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:423
+msgid "Show Filter"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:436
+msgid "Pick a taxonomy of the selected Source post type."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:446
+msgid "Hide \"All\" Tab"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:457
+msgid "All Text"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:471
+msgid "Include Terms"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:475
+msgid "All terms"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:491
+msgid "Exclude Terms"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:511
+msgid "Default Tab"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:514
+msgid "All (or the first term)"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:515
+msgid "Tab active when the page loads. Must be one of the shown tabs."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:531
+msgid "Hide Empty"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:543
+msgid "Top-Level Terms Only"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:545
+msgid "Hide child terms. A parent tab still shows its children's posts."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:555
+msgid "Show Post Count"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:572
+msgid "Post Count"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:573
+msgid "Date Created"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:574
+msgid "Manual (Include order)"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:589
+#: modules/table/widgets/table.php:953
+msgid "Ascending"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:590
+#: modules/table/widgets/table.php:954
+msgid "Descending"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:602
+msgid "Visible Tabs"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:610
+msgid "Tabs shown before the \"+ more\" toggle. Empty = same as the larger device, 0 = show all."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:624
+msgid "Show More Text"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:626
+#: modules/loop-grid/widgets/loop-grid.php:1461
+msgid "+{count} more"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:627
+msgid "Use {count} to display the number of hidden tabs."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:638
+msgid "Show Less Text"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:640
+#: modules/loop-grid/widgets/loop-grid.php:1462
+msgid "Show less"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:651
+msgid "No Results Text"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:666
+msgid "Tab in URL"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:668
+msgid "Adds the active tab to the address (e.g. ?sa-filter=puzzle) so it can be shared and the Back button restores it."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:678
+msgid "URL Key"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:682
+msgid "Lowercase letters, numbers, - and _. Use a different key for each grid on the same page."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:694
+msgid "Filtering runs on the live page. In the editor the tabs are a preview."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:725
+msgid "Wrap"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:771
+#: modules/table-of-contents/widgets/table-of-contents.php:957
+#: modules/video-player/widgets/video-player.php:2115
+msgid "Gap"
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:1011
+#: modules/nav-menu/widgets/nav-menu.php:1538
+msgid "Template not found or empty."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:1343
+msgid "Filter: the selected taxonomy does not belong to the selected Source post type."
+msgstr ""
+
+#: modules/loop-grid/widgets/loop-grid.php:1350
+msgid "Filter: this URL Key is invalid or already used by WordPress, so \"sa-filter\" is used."
+msgstr ""
+
+#. translators: %s: taxonomy singular name, e.g. Category
+#: modules/loop-grid/widgets/loop-grid.php:1371
+msgid "Filter by %s"
 msgstr ""
 
 #: modules/luster-carousel/widgets/luster-carousel.php:527
@@ -12858,6 +13576,302 @@ msgstr ""
 msgid "Show Read More"
 msgstr ""
 
+#: modules/nav-menu/widgets/nav-menu.php:74
+msgid "Menu Type"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:78
+msgid "Dynamic Menu (WordPress)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:79
+msgid "Custom Menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:98
+msgid "Sub Menu Open Speed"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:99
+msgid "Speed of the sub menu animation."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:102
+msgid "Slow"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:103
+msgid "Medium"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:104
+msgid "Fast"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:116
+msgid "Menu Title"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:120
+msgid "Enter menu item title"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:134
+msgid "Enter menu link URL"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:154
+msgid "New, Sale, -20%"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:155
+msgid "Optional label shown next to the menu title."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:162
+msgid "Menu Level"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:164
+msgid "Level 1 = Main menu, Level 2 = Dropdown, Level 3 = Sub-dropdown"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:166
+msgid "Level 1 (Main Menu)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:167
+msgid "Level 2 (Dropdown)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:168
+msgid "Level 3 (Sub-dropdown)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:177
+msgid "Dynamic Content?"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:193
+msgid "Select an Elementor template to display as the dropdown panel for this item. Replaces child items."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:206
+msgid "Panel Layout"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:210
+msgid "Dropdown (under item)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:211
+msgid "Centered under item"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:212
+msgid "Full Width (nav bar)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:213
+msgid "Header Container"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:215
+msgid "How the template panel is positioned. Full Width spans the nav itself; Header Container lines the panel up with the header's own container, like the logo and the menu row."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:225
+#: modules/nav-menu/widgets/nav-menu.php:797
+msgid "Panel Width"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:242
+msgid "Overrides the shared Panel Width in the Style tab. Leave empty to use it."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:260
+msgid "Menu Items"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:265
+msgid "Set Level 1 for main items, Level 2 for dropdowns, Level 3 for sub-dropdowns."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:268
+msgid "Home"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:273
+msgid "About"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:278
+msgid "Services"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:283
+msgid "Web Design"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:288
+msgid "Web Development"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:293
+msgid "Contact"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:307
+msgid "Hamburger Menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:315
+msgid "Trigger Source"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:319
+msgid "Built-in Hamburger"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:322
+msgid "Choose what opens the menu panel. Custom Selector hides the built-in hamburger button."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:333
+msgid "Any element matching this CSS selector opens the menu panel on click."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:341
+#: modules/nav-menu/widgets/nav-menu.php:1774
+msgid "Menu Logo"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:353
+msgid "Logo link"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:357
+msgid "Default (Home Page)"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:366
+msgid " Custom Link"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:380
+msgid "Open Icon"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:405
+msgid "Remove Parent Link"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:415
+msgid "Responsive Breakpoint"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:419
+msgid "Desktop"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:420
+msgid "Tablet"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:421
+msgid "Mobile"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:423
+msgid "Below this breakpoint the horizontal menu collapses to the panel. Uses your Elementor breakpoint values."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:686
+msgid "Dropdown"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:721
+msgid "Gap between the menu bar and the dropdown. The gap stays hoverable, so the dropdown does not close on the way to it."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:779
+msgid "Mega Menu Panel"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:789
+msgid "Styles applied to items with \"Dynamic Content?\" enabled."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:836
+msgid "Gap between the menu bar and the panel. The gap stays hoverable, so the panel does not close on the way to it."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:891
+msgid "Menu Badge"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:974
+msgid "Hamburger Button"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:983
+msgid "Notice: Please select tablet/mobile responsive mode to see the hamburger button preview."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1221
+msgid "Off-Canvas Panel"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1230
+msgid "The panel sits off-screen until it is opened. Switch to tablet/mobile mode and open it with the hamburger button to preview these styles."
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1299
+#: modules/whatsapp-button/widgets/whatsapp-button.php:1172
+msgid "Header"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1333
+#: modules/post-comments/widgets/post-comments.php:212
+#: modules/stellar-slider/widgets/stellar-slider.php:1259
+#: modules/table/widgets/table.php:1240
+msgid "Divider Color"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1344
+msgid "Logo Width"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1358
+#: modules/video-player/widgets/video-player.php:1017
+#: modules/video-player/widgets/video-player.php:2653
+msgid "Close Button"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1634
+msgid "Please add at least one menu item!"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1653
+msgid "Please select a Menu!"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1692
+msgid "Open menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1763
+msgid "Menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1789
+msgid "Close menu"
+msgstr ""
+
+#: modules/nav-menu/widgets/nav-menu.php:1799
+msgid "Mobile menu"
+msgstr ""
+
 #. translators: 1: plugin link, 2: user display name
 #: modules/ninja-forms/widgets/ninja-forms.php:69
 msgid "Hello %2$s! It looks like %1$s is not installed or activated on your site. Please install and activate it to use this widget."
@@ -13065,7 +14079,7 @@ msgid "Animation & Hover"
 msgstr ""
 
 #: modules/portion-effect/widgets/portion-effect.php:214
-#: modules/sticky/module.php:169
+#: modules/sticky/module.php:224
 #: traits/global-widget-controls.php:814
 msgid "Entrance Animation"
 msgstr ""
@@ -13231,12 +14245,6 @@ msgstr ""
 msgid "Comments Title"
 msgstr ""
 
-#: modules/post-comments/widgets/post-comments.php:212
-#: modules/stellar-slider/widgets/stellar-slider.php:1259
-#: modules/table/widgets/table.php:1240
-msgid "Divider Color"
-msgstr ""
-
 #: modules/post-comments/widgets/post-comments.php:223
 msgid "Accent Line Color"
 msgstr ""
@@ -13299,7 +14307,7 @@ msgstr ""
 msgid "Focus Border Color"
 msgstr ""
 
-#: modules/post-comments/widgets/post-comments.php:890
+#: modules/post-comments/widgets/post-comments.php:898
 msgid "Comments are closed."
 msgstr ""
 
@@ -13404,11 +14412,6 @@ msgstr ""
 msgid "Percentage Color"
 msgstr ""
 
-#: modules/reveal-effects/module.php:82
-#: modules/table-of-contents/widgets/table-of-contents.php:245
-msgid "Duration (ms)"
-msgstr ""
-
 #: modules/reveal-effects/module.php:83
 msgid "Total time in milliseconds for one reveal phase. Higher values produce a slower animation."
 msgstr ""
@@ -13489,19 +14492,19 @@ msgstr ""
 msgid "Default (Entire Element)"
 msgstr ""
 
-#: modules/reveal-effects/module.php:323
+#: modules/reveal-effects/module.php:321
 msgid "CSS Selector"
 msgstr ""
 
-#: modules/reveal-effects/module.php:324
+#: modules/reveal-effects/module.php:322
 msgid "CSS selector for the inner elements to animate individually (e.g. .post-item, .sa-card). Each matched element gets its own reveal animation."
 msgstr ""
 
-#: modules/reveal-effects/module.php:342
+#: modules/reveal-effects/module.php:340
 msgid "Overlay Z-Index"
 msgstr ""
 
-#: modules/reveal-effects/module.php:343
+#: modules/reveal-effects/module.php:341
 msgid "Stacking order of the reveal overlay. Increase this value if the overlay appears hidden behind other elements."
 msgstr ""
 
@@ -13867,6 +14870,7 @@ msgid "Dim Opacity"
 msgstr ""
 
 #: modules/stellar-slider/widgets/stellar-slider.php:119
+#: modules/sticky/module.php:366
 #: modules/ultra-grid/widgets/ultra-grid.php:96
 msgid "Min Height"
 msgstr ""
@@ -14067,6 +15071,7 @@ msgid "Stroke Color"
 msgstr ""
 
 #: modules/step-flow/widgets/step-flow.php:1139
+#: modules/sticky/module.php:317
 #: modules/table-of-contents/widgets/table-of-contents.php:80
 #: modules/table/widgets/table.php:386
 #: modules/table/widgets/table.php:706
@@ -14085,48 +15090,92 @@ msgstr ""
 msgid "Offset Left"
 msgstr ""
 
-#: modules/sticky/module.php:89
+#: modules/sticky/module.php:83
 msgid "Note: Runs on the frontend only (disabled in the editor so you can keep editing). If you use this, avoid Elementor Pro's own sticky on the same element to prevent conflicts."
 msgstr ""
 
-#: modules/sticky/module.php:98
+#: modules/sticky/module.php:102
 msgid "Stick To"
 msgstr ""
 
-#: modules/sticky/module.php:128
+#: modules/sticky/module.php:139
 msgid "Gap from the edge of the viewport while stuck."
 msgstr ""
 
-#: modules/sticky/module.php:138
+#: modules/sticky/module.php:149
 msgid "Stick Until"
 msgstr ""
 
-#: modules/sticky/module.php:143
+#: modules/sticky/module.php:154
 msgid "ID of the element where it unsticks — just the ID, no # (e.g. footer). Leave empty to stick to the bottom of the page."
 msgstr ""
 
-#: modules/sticky/module.php:156
-msgid "Show on Scroll Up"
-msgstr ""
-
-#: modules/sticky/module.php:159
-msgid "Hide the sticky element while scrolling down, slide it back in when scrolling up."
-msgstr ""
-
-#: modules/sticky/module.php:174
-msgid "Slide In"
-msgstr ""
-
-#: modules/sticky/module.php:175
-msgid "Fade In"
+#: modules/sticky/module.php:167
+msgid "Stacking order while stuck — raise it if the sticky element slips behind other elements."
 msgstr ""
 
 #: modules/sticky/module.php:177
+msgid "Scroll Effects"
+msgstr ""
+
+#: modules/sticky/module.php:187
+msgid "Apply Styles After"
+msgstr ""
+
+#: modules/sticky/module.php:201
+msgid "How far to scroll past the stick point before the Style tab › Sticky styles apply. 0 = on the first scroll."
+msgstr ""
+
+#: modules/sticky/module.php:211
+msgid "Hide on Scroll Down"
+msgstr ""
+
+#: modules/sticky/module.php:214
+msgid "Slides away while scrolling down and comes back as soon as the visitor scrolls up."
+msgstr ""
+
+#: modules/sticky/module.php:229
+msgid "Slide In"
+msgstr ""
+
+#: modules/sticky/module.php:230
+msgid "Fade In"
+msgstr ""
+
+#: modules/sticky/module.php:232
 msgid "Plays each time the element becomes stuck."
 msgstr ""
 
-#: modules/sticky/module.php:191
-msgid "Stacking order while stuck — raise it if the sticky element slips behind other elements."
+#: modules/sticky/module.php:241
+msgid "Animation Duration"
+msgstr ""
+
+#: modules/sticky/module.php:255
+msgid "Speed of the slide/fade and of the Sticky style changes."
+msgstr ""
+
+#: modules/sticky/module.php:268
+msgid "Offset Anchor Links"
+msgstr ""
+
+#: modules/sticky/module.php:271
+msgid "Stops in-page #links from landing behind this element. Turn on for headers, not sidebars."
+msgstr ""
+
+#: modules/sticky/module.php:281
+msgid "Devices"
+msgstr ""
+
+#: modules/sticky/module.php:346
+msgid "Backdrop Blur"
+msgstr ""
+
+#: modules/sticky/module.php:355
+msgid "Frosted-glass look. Pair it with a semi-transparent background."
+msgstr ""
+
+#: modules/sticky/module.php:376
+msgid "Shrink the header while stuck. It cannot get smaller than its content — lower Padding too."
 msgstr ""
 
 #: modules/table-of-contents/module.info.php:8
@@ -14364,11 +15413,6 @@ msgstr ""
 msgid "Left Bar"
 msgstr ""
 
-#: modules/table-of-contents/widgets/table-of-contents.php:957
-#: modules/video-player/widgets/video-player.php:2115
-msgid "Gap"
-msgstr ""
-
 #: modules/table-of-contents/widgets/table-of-contents.php:981
 msgid "Nav Container"
 msgstr ""
@@ -14397,24 +15441,24 @@ msgstr ""
 msgid "Marker"
 msgstr ""
 
-#: modules/table/data-source.php:94
+#: modules/table/data-source.php:98
 msgid "Manual (Repeater)"
 msgstr ""
 
-#: modules/table/data-source.php:95
+#: modules/table/data-source.php:99
 msgid "HTML Rows"
 msgstr ""
 
-#: modules/table/data-source.php:96
+#: modules/table/data-source.php:100
 #: modules/table/widgets/table.php:153
 msgid "CSV File"
 msgstr ""
 
-#: modules/table/data-source.php:97
+#: modules/table/data-source.php:101
 msgid "CSV URL (Remote)"
 msgstr ""
 
-#: modules/table/data-source.php:98
+#: modules/table/data-source.php:102
 msgid "Google Sheet"
 msgstr ""
 
@@ -14652,14 +15696,6 @@ msgstr ""
 
 #: modules/table/widgets/table.php:949
 msgid "Default Sort Order"
-msgstr ""
-
-#: modules/table/widgets/table.php:953
-msgid "Ascending"
-msgstr ""
-
-#: modules/table/widgets/table.php:954
-msgid "Descending"
 msgstr ""
 
 #: modules/table/widgets/table.php:974
@@ -15354,11 +16390,6 @@ msgstr ""
 msgid "Testimonial List"
 msgstr ""
 
-#: modules/tidy-list/widgets/tidy-list.php:197
-#: traits/global-swiper-controls.php:856
-msgid "1"
-msgstr ""
-
 #: modules/tidy-list/widgets/tidy-list.php:251
 msgid "List Title #1"
 msgstr ""
@@ -15819,11 +16850,6 @@ msgstr ""
 
 #: modules/video-player/widgets/video-player.php:994
 msgid "Edge Offset"
-msgstr ""
-
-#: modules/video-player/widgets/video-player.php:1017
-#: modules/video-player/widgets/video-player.php:2653
-msgid "Close Button"
 msgstr ""
 
 #: modules/video-player/widgets/video-player.php:1036
@@ -16401,10 +17427,6 @@ msgstr ""
 msgid "Pulse Ring Color"
 msgstr ""
 
-#: modules/whatsapp-button/widgets/whatsapp-button.php:1172
-msgid "Header"
-msgstr ""
-
 #: modules/whatsapp-button/widgets/whatsapp-button.php:1212
 msgid "Online Dot"
 msgstr ""
@@ -16529,27 +17551,27 @@ msgstr ""
 msgid "Wrapper Links"
 msgstr ""
 
-#: sky-elementor-addons.php:134
+#: sky-elementor-addons.php:146
 msgid "Sky Addons for Elementor is not working because you need to activate the Elementor plugin."
 msgstr ""
 
-#: sky-elementor-addons.php:135
+#: sky-elementor-addons.php:147
 msgid "Activate Elementor Now"
 msgstr ""
 
-#: sky-elementor-addons.php:143
-msgid "Sky Addons for Elementor is not working because you need to install the Elemenor plugin"
+#: sky-elementor-addons.php:155
+msgid "Sky Addons for Elementor is not working because you need to install the Elementor plugin"
 msgstr ""
 
-#: sky-elementor-addons.php:144
+#: sky-elementor-addons.php:156
 msgid "Install Elementor Now"
 msgstr ""
 
-#: sky-elementor-addons.php:158
+#: sky-elementor-addons.php:170
 msgid "Sky Addons for Elementor is not working because you are using an old version of Elementor."
 msgstr ""
 
-#: sky-elementor-addons.php:159
+#: sky-elementor-addons.php:171
 msgid "Update Elementor Now"
 msgstr ""
 
@@ -16567,26 +17589,6 @@ msgstr ""
 
 #: traits/global-swiper-controls.php:853
 msgid "Slides Per Group"
-msgstr ""
-
-#: traits/global-swiper-controls.php:857
-msgid "2"
-msgstr ""
-
-#: traits/global-swiper-controls.php:858
-msgid "3"
-msgstr ""
-
-#: traits/global-swiper-controls.php:859
-msgid "4"
-msgstr ""
-
-#: traits/global-swiper-controls.php:860
-msgid "5"
-msgstr ""
-
-#: traits/global-swiper-controls.php:861
-msgid "6"
 msgstr ""
 
 #: traits/global-swiper-controls.php:884

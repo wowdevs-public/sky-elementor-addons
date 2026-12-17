@@ -659,8 +659,8 @@ class Module extends Module_Base {
 
 	public function widget_floating_ef_before_render( $widget ) {
 			$settings = $widget->get_settings_for_display();
-		if ( 'yes' === $settings['sa_floating_ef_enable'] ) {
-				wp_enqueue_script( 'anime' );
+		if ( 'yes' === ( $settings['sa_floating_ef_enable'] ?? '' ) ) {
+				wp_enqueue_script( 'sky-addons-anime' );
 				wp_enqueue_script( 'sa-floating-effects' );
 		}
 	}
@@ -670,5 +670,74 @@ class Module extends Module_Base {
 			add_action( 'elementor/element/common/_section_style/after_section_end', [ $this,'register_section' ] );
 			add_action( 'elementor/element/common/section_sky_addons_floating_ef_controls/before_section_end', [ $this, 'register_controls' ], 10, 2 );
 			add_action( 'elementor/frontend/widget/before_render', [ $this, 'widget_floating_ef_before_render' ], 10, 1 );
+
+		if ( class_exists( '\Sky_Addons\Includes\Atomic\Atomic_Extensions' ) ) {
+			\Sky_Addons\Includes\Atomic\Atomic_Extensions::register( [ $this, 'atomic_port' ] );
+		}
+	}
+
+	/**
+	 * Floating Effects on Elementor V4 (atomic) widgets. New `sa_at_float_*` props only;
+	 * the map feeds the existing handler its legacy `sa_floating_ef_*` settings shape.
+	 * Spec: .ai/features/atomic-support/02-extensions-spec.md
+	 */
+	public function atomic_port() {
+		$props = [
+			'sa_at_float_enable' => [ 'type' => 'bool', 'default' => false, 'label' => esc_html__( 'Enable Floating Effects', 'sky-elementor-addons' ) ],
+		];
+		$map   = [
+			'sa_floating_ef_enable' => [ 'yes', 'sa_at_float_enable' ],
+		];
+
+		// group => [ label, duration default, axes [ axis => [ from, to ] ] ]
+		$groups = [
+			'translate' => [ esc_html__( 'Translate', 'sky-elementor-addons' ), 1000, [ 'x' => [ 0, 10 ], 'y' => [ 0, 10 ] ] ],
+			'rotate'    => [ esc_html__( 'Rotate', 'sky-elementor-addons' ), 1500, [ 'x' => [ 0, 0 ], 'y' => [ 0, 0 ], 'z' => [ 0, 45 ] ] ],
+			'scale'     => [ esc_html__( 'Scale', 'sky-elementor-addons' ), 1000, [ 'x' => [ 1, 1.5 ], 'y' => [ 1, 1.5 ] ] ],
+			'skew'      => [ esc_html__( 'Skew', 'sky-elementor-addons' ), 1000, [ 'x' => [ 0, 10 ], 'y' => [ 0, 0 ] ] ],
+		];
+
+		foreach ( $groups as $group => $def ) {
+			list( $label, $duration, $axes ) = $def;
+
+			$toggle           = 'sa_at_float_' . $group;
+			$props[ $toggle ] = [ 'type' => 'bool', 'default' => false, 'label' => $label ];
+			$map[ 'sa_floating_ef_' . $group . '_toggle' ] = [ 'yes', $toggle ];
+
+			foreach ( $axes as $axis => $range ) {
+				$from = $toggle . '_' . $axis . '_from';
+				$to   = $toggle . '_' . $axis . '_to';
+				/* translators: 1: effect (Translate, Rotate…), 2: axis letter */
+				$props[ $from ] = [ 'type' => 'number', 'default' => $range[0], 'group' => $toggle, 'label' => sprintf( esc_html__( '%1$s %2$s From', 'sky-elementor-addons' ), $label, strtoupper( $axis ) ) ];
+				/* translators: 1: effect (Translate, Rotate…), 2: axis letter */
+				$props[ $to ] = [ 'type' => 'number', 'default' => $range[1], 'group' => $toggle, 'label' => sprintf( esc_html__( '%1$s %2$s To', 'sky-elementor-addons' ), $label, strtoupper( $axis ) ) ];
+				$map[ 'sa_floating_ef_' . $group . '_' . $axis ] = [ 'range', [ $from, $to ] ];
+			}
+
+			$props[ $toggle . '_duration' ] = [ 'type' => 'number', 'default' => $duration, 'group' => $toggle, 'min' => 0, 'label' => esc_html__( 'Duration (ms)', 'sky-elementor-addons' ) ];
+			$props[ $toggle . '_delay' ]    = [ 'type' => 'number', 'default' => null, 'group' => $toggle, 'min' => 0, 'label' => esc_html__( 'Delay (ms)', 'sky-elementor-addons' ) ];
+			$map[ 'sa_floating_ef_' . $group . '_duration' ] = [ 'size', $toggle . '_duration' ];
+			$map[ 'sa_floating_ef_' . $group . '_delay' ]    = [ 'size', $toggle . '_delay' ];
+		}
+
+		$easing = [ '' => esc_html__( 'Default', 'sky-elementor-addons' ) ];
+		foreach ( [ 'In', 'Out', 'InOut', 'OutIn' ] as $dir ) {
+			foreach ( [ 'Quart', 'Quint', 'Sine', 'Expo', 'Circ', 'Back', 'Bounce' ] as $curve ) {
+				$easing[ 'ease' . $dir . $curve ] = 'ease' . $dir . $curve;
+			}
+		}
+
+		$props['sa_at_float_easing'] = [ 'type' => 'select', 'default' => '', 'options' => $easing, 'label' => esc_html__( 'Easing', 'sky-elementor-addons' ) ];
+		$map['sa_floating_ef_easing'] = [ 'raw', 'sa_at_float_easing' ];
+
+		return [
+			'id'      => 'floating-effects',
+			'label'   => esc_html__( 'Sky Floating Effects', 'sky-elementor-addons' ),
+			'targets' => [ 'widget' ],
+			'enable'  => 'sa_at_float_enable',
+			'props'   => $props,
+			'map'     => $map,
+			'scripts' => [ 'sky-addons-anime', 'sa-floating-effects' ],
+		];
 	}
 }

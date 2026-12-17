@@ -47,7 +47,12 @@
                 var duration = $settings.entryAnimationDuration || 800;
                 var ease = $settings.smoothingEase || 'ease-out';
                 var keyframeStyle = '@keyframes sa-ic-fade-in { from { opacity: 0; } to { opacity: 1; } }';
-                $('<style id="sa-ic-anim-' + $settings.id + '">' + keyframeStyle + '</style>').appendTo('head');
+                // Build the <style> as a node: $settings.id holds the editor-saved element id,
+                // so it must never be concatenated into an HTML string.
+                var styleEl = document.createElement('style');
+                styleEl.id = 'sa-ic-anim-' + $settings.id;
+                styleEl.textContent = keyframeStyle;
+                document.head.appendChild(styleEl);
                 $(element).find('.icv__control').css('animation', 'sa-ic-fade-in ' + duration + 'ms ' + ease + ' forwards');
             }
         });

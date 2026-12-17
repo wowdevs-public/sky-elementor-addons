@@ -1,0 +1,88 @@
+@import url(../utils/variables.less);
+
+.sa-dual-button {
+    width: 100%;
+    margin: auto;
+
+    .sa-dual-button-container {
+        position: relative;
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    .sa-btn {
+        flex: 1;
+        padding: 12px 25px;
+        color: #ffffff;
+        font-size: 16px;
+        white-space: nowrap;
+        transition: all .3s ease-in;
+        &:hover {
+            cursor: pointer;
+        }
+    }
+
+    .sa-btn-a {
+        order: 1;
+        background: @color-primary;
+    }
+
+    .sa-btn-b {
+        order: 3;
+        background: @color-secondary;
+    }
+
+    .sa-separator {
+        order: 2;
+        flex-shrink: 0;
+        align-self: center;
+        margin-left: -17px;
+        margin-right: -17px;
+        position: relative;
+        z-index: 1;
+        height: 34px;
+        width: 34px;
+        background: #fff;
+        color: #000;
+        font-weight: 700;
+        font-size: 12px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 0 var(--sa-sep-ring-w, 5px) var(--sa-sep-ring-color, rgba(255,255,255,.3));
+
+        svg {
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+        }
+
+    }
+
+    .sa-separator-inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .sa-btn-a, .sa-btn-b {
+        .sa-icon-wrap {
+            order: -1;
+        }
+        .sa-icon-wrap + .sa-button-text {
+            margin-left: 8px;
+        }
+    }
+
+    .sa-btn-a.sa-flex-icon-after, .sa-btn-b.sa-flex-icon-after {
+        .sa-icon-wrap {
+            order: 99;
+        }
+        .sa-icon-wrap + .sa-button-text {
+            margin-left: 0 !important;
+            margin-right: 8px;
+        }
+    }
+}

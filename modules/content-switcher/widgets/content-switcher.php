@@ -268,9 +268,9 @@ class Content_Switcher extends Widget_Base {
 					],
 				],
 				'selectors_dictionary' => [
-					'left'   => 'justify-content: left;',
-					'center' => 'justify-content: center;',
-					'right'  => 'justify-content: right;',
+					'left'   => 'justify-content: left; --sa-bar-align: flex-start;',
+					'center' => 'justify-content: center; --sa-bar-align: center;',
+					'right'  => 'justify-content: right; --sa-bar-align: flex-end;',
 				],
 				'selectors' => [
 					'{{WRAPPER}} .sa-switcher-container' => '{{VALUE}}',

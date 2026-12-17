@@ -63,7 +63,8 @@ class Dynamic_Tag_Term_Meta extends \Elementor\Core\DynamicTags\Tag {
 			return;
 		}
 
-		$term_meta = get_term_meta( $term_id, $term_meta_key, true );
+		// Free-text key from tag settings: protected keys only for someone who may edit the term.
+		$term_meta = $this->can_read_meta_key( 'term', $term_meta_key, $term_id ) ? get_term_meta( $term_id, $term_meta_key, true ) : '';
 		if ( empty( $term_meta ) ) {
 			return;
 		}

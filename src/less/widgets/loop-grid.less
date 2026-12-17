@@ -1,0 +1,121 @@
+@import url(../utils/variables.less);
+
+.sa-loop-grid-filter-wrap {
+	margin-bottom: 24px;
+
+	.sa-loop-grid-filter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+	}
+
+	.sa-loop-grid-filter-item {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		white-space: nowrap;
+		user-select: none;
+		margin: 0;
+		padding: 8px 18px;
+		border: 1px solid #e2e8f0;
+		border-radius: 999px;
+		background-color: #ffffff;
+		color: #334155;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.4;
+		cursor: pointer;
+		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+
+		&:hover {
+			background-color: #f8fafc;
+			border-color: @color-primary;
+			color: @color-primary;
+		}
+
+		&.is-active {
+			background-color: @color-primary;
+			border-color: @color-primary;
+			color: #ffffff;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+		}
+
+		&:focus-visible {
+			outline: 2px solid @color-primary;
+			outline-offset: 2px;
+		}
+	}
+
+	.sa-loop-grid-filter:not(.is-expanded) .sa-loop-grid-filter-item.sa-is-collapsed {
+		display: none;
+	}
+
+	.sa-loop-grid-filter-count {
+		margin-inline-start: 0.4em;
+		font-size: 0.85em;
+		opacity: 0.7;
+
+		&::before {
+			content: "(";
+		}
+
+		&::after {
+			content: ")";
+		}
+	}
+
+	.sa-loop-grid-filter-toggle.sa-is-hidden {
+		display: none;
+	}
+
+	.sa-loop-grid-filter-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: 0 0 auto;
+		white-space: nowrap;
+		user-select: none;
+		margin: 0;
+		padding: 8px 18px;
+		border: 1px dashed #cbd5e1;
+		border-radius: 999px;
+		background-color: transparent;
+		color: #64748b;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.4;
+		cursor: pointer;
+		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+		&:hover {
+			background-color: #f8fafc;
+			border-color: @color-primary;
+			color: @color-primary;
+		}
+
+		&:focus-visible {
+			outline: 2px solid @color-primary;
+			outline-offset: 2px;
+		}
+	}
+}
+
+.sa-loop-grid {
+	transition: opacity 0.2s ease;
+
+	&.is-loading {
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
+	// Filter "No Results Text": spans the whole grid row.
+	.sa-loop-grid-empty {
+		grid-column: 1 / -1;
+		padding: 40px 20px;
+		text-align: center;
+	}
+}

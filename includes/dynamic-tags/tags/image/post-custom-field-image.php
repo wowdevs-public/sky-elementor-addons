@@ -109,7 +109,8 @@ class Dynamic_Tag_Post_Custom_Field_Image extends Data_Tag {
 			return $this->get_settings( 'fallback' );
 		}
 
-		$value = get_post_meta( $post_id, $key, true );
+		// Free-text key from tag settings: protected keys only for someone who may edit the post.
+		$value = $this->can_read_meta_key( 'post', $key, $post_id ) ? get_post_meta( $post_id, $key, true ) : '';
 
 		if ( ! $value ) {
 			return $this->get_settings( 'fallback' );

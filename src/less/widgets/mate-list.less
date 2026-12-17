@@ -1,0 +1,152 @@
+.sa-mate-list {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-row-gap: 36px;
+    grid-column-gap: 36px;
+
+    .sa-post-item {
+        grid-gap: 36px;
+
+        >div {
+            width: 50%;
+        }
+    }
+
+    .sa-post-category {
+        font-size: 12px;
+        font-weight: 700;
+
+        a {
+            padding: 9px 16px;
+        }
+    }
+
+    .sa-post-title {
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .sa-post-text {
+        // max-width: 80%;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.5em;
+        letter-spacing: 0.01em;
+
+        p {
+            margin-bottom: 1.5em;
+        }
+    }
+
+    .sa-post-img-wrapper {
+        .sa-post-img {
+            border-radius: 0.25rem;
+        }
+    }
+
+    /**
+   * TODO Dynamic global
+   */
+    .sa-post-author-thumb {
+        width: 48px;
+        height: 48px;
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .sa-post-author-text {
+        font-size: 14px;
+        line-height: 1.5;
+
+        a {
+            color: #8c8c8c;
+        }
+
+        &:hover a {
+            color: #E0528D;
+        }
+    }
+
+    .sa-post-date,
+    .sa-post-meta .sa-icon-wrap {
+        font-size: 12px;
+        // Two controls write here: the widget's own Author → Date → Color
+        // (`--sa-post-author-date-color`) and the shared Meta → Color from
+        // `register_post_meta_controls_style()` (`--sa-post-meta-color`). Only the first was
+        // read, so Meta → Color was a dead control here while working in its siblings.
+        color: var(--sa-post-author-date-color, var(--sa-post-meta-color, #8c8c8c));
+    }
+
+    //end
+
+}
+
+
+@media (max-width: 1023px) {
+    .sa-mate-list {
+        grid-gap: 18px;
+
+        .sa-post-category {
+            font-size: 10px;
+        }
+
+        .sa-post-title {
+            font-size: 28px;
+        }
+
+        .sa-post-text {
+            // width: 100%;
+            font-size: 16px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .sa-mate-list {
+        display: grid;
+
+        .sa-post-item {
+            grid-gap: 24px;
+            flex-direction: column;
+            padding: 10px;
+
+            >div {
+                width: 100%;
+            }
+        }
+    }
+}
+
+.sa-mate-list-layout_1 {
+    .sa-post-item {
+        flex-direction: column;
+
+        .sa-post-img-wrapper,
+        .sa-post-content-wrapper {
+            width: 100%;
+        }
+    }
+
+    .sa-post-title {
+        font-size: 22px;
+    }
+}
+
+.sa-mate-list-layout_2 {
+    .sa-post-item {
+        flex-direction: column-reverse;
+
+        .sa-post-img-wrapper,
+        .sa-post-content-wrapper {
+            width: 100%;
+        }
+    }
+
+    .sa-post-title {
+        font-size: 22px;
+    }
+}

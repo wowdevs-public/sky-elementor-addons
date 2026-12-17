@@ -1,0 +1,257 @@
+// The height is a padding-top aspect box, which contributes nothing to a flex item's
+// intrinsic main size. Elementor forces flex-wrap:wrap on containers at <=767px, and a
+// wrapping column flex line sizes items from that contribution, so the widget box
+// collapses to 0 while the wrapper still paints. A definite width makes it resolve.
+// Same rule Elementor core applies to its own aspect-box widgets (video, google_maps).
+.e-con .elementor-widget-sky-portion-effect {
+    width: 100%;
+}
+
+.sa-portion-effect {
+    .sa-portion-wrapper {
+        position: relative;
+        width: 100%;
+        padding-top: 50%;
+
+        .sa-block {
+            position: absolute;
+            height: 100%;
+            width: 30%;
+            perspective: 1000px;
+            transition: transform var(--sky-pe-transition-duration, 600ms) var(--sky-pe-transition-easing, ease),
+                        filter var(--sky-pe-transition-duration, 600ms) var(--sky-pe-transition-easing, ease);
+
+            &:nth-of-type(1) {
+                height: 80%;
+                top: 10%;
+                left: 17%;
+                width: 15%;
+                .sa-side.-main {
+                    background-position: 4% 50%;
+                    background-size: auto 130%;
+                }
+                .sa-side.-left {
+                    background-position: 0 50%;
+                    background-size: auto 130%;
+                }
+            }
+            &:nth-of-type(2) {
+                top: 0;
+                left: 35%;
+                .sa-side.-main {
+                    background-position: 50% 0;
+                }
+                .sa-side.-left {
+                    background-position: 28.5% 0;
+                }
+            }
+            &:nth-of-type(3) {
+                height: 80%;
+                top: 10%;
+                left: 64%;
+                width: 15%;
+                .sa-side.-main {
+                    background-position: 96% 50%;
+                    background-size: auto 130%;
+                }
+                .sa-side.-left {
+                    background-position: 78% 50%;
+                    background-size: auto 130%;
+                }
+            }
+        }
+
+        // Preset position classes — specificity kept low so per-item sliders always win
+        .sa-block {
+            &.sa-preset-left-sm {
+                height: 80%; top: 10%; left: 17%; width: 15%;
+                .sa-side.-main { background-position: 4% 50%; background-size: auto 130%; }
+                .sa-side.-left { background-position: 0 50%; background-size: auto 130%; }
+            }
+            &.sa-preset-center-lg {
+                top: 0; left: 35%; height: 100%; width: 30%;
+                .sa-side.-main { background-position: 50% 0; }
+                .sa-side.-left { background-position: 28.5% 0; }
+            }
+            &.sa-preset-right-sm {
+                height: 80%; top: 10%; left: 64%; width: 15%;
+                .sa-side.-main { background-position: 96% 50%; background-size: auto 130%; }
+                .sa-side.-left { background-position: 78% 50%; background-size: auto 130%; }
+            }
+            &.sa-preset-far-left {
+                height: 70%; top: 15%; left: 2%; width: 10%;
+                .sa-side.-main { background-position: 0 50%; background-size: auto 120%; }
+                .sa-side.-left { background-position: 0 50%; background-size: auto 120%; }
+            }
+            &.sa-preset-far-right {
+                height: 70%; top: 15%; left: 84%; width: 10%;
+                .sa-side.-main { background-position: 100% 50%; background-size: auto 120%; }
+                .sa-side.-left { background-position: 95% 50%; background-size: auto 120%; }
+            }
+        }
+
+        .sa-side {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-size: auto 100%;
+            box-shadow: -1vw 0.5vw 1vw rgba(0, 0, 0, 0.3);
+            // transition-delay always reads from the per-block CSS var set by JS
+            transition-delay: var(--sky-pe-anim-delay, 0ms);
+            transition: transform var(--sky-pe-transition-duration, 600ms) var(--sky-pe-transition-easing, ease),
+                        opacity var(--sky-pe-transition-duration, 600ms) var(--sky-pe-transition-easing, ease),
+                        filter var(--sky-pe-transition-duration, 600ms) var(--sky-pe-transition-easing, ease);
+
+            &.-main {
+                height: 100%;
+                width: 100%;
+                transform: rotateY(var(--sky-pe-main-v-offset, 30deg));
+                transform-origin: 0 50%;
+            }
+            &.-left {
+                height: 100%;
+                width: var(--sky-pe-left-width, 20%);
+                transform-origin: 0 50%;
+                transform: rotateY(var(--sky-pe-media-v-offset, -60deg)) translateX(-100%);
+                filter: brightness(var(--sky-pe-media-filter, 40%));
+            }
+        }
+    }
+
+    // Disables transitions so panels snap to state instantly (init + repeat reset)
+    &.sa-pe-no-trans .sa-side {
+        transition: none !important;
+    }
+
+    // JS sets .sa-pe-ready before observing — hides panels for fold-in entrance
+    &.sa-pe-ready {
+        .sa-side {
+            opacity: 0;
+        }
+        .sa-side.-main {
+            transform: rotateY(90deg);
+        }
+    }
+
+    // IntersectionObserver fires → panels fold into final 3D position with stagger
+    &.sa-animated {
+        .sa-side {
+            opacity: 1;
+        }
+        .sa-side.-main {
+            transform: rotateY(var(--sky-pe-main-v-offset, 30deg));
+        }
+
+        // Reset stagger delay on hover so all hover effects are immediately responsive
+        .sa-block:hover {
+            --sky-pe-anim-delay: 0ms;
+        }
+    }
+
+    // =========================================================
+    // Hover Effects — each style class added by PHP on wrapper
+    // All effects only active after .sa-animated (panels visible)
+    // =========================================================
+
+    // 1. Unfold — main panel opens flat, left shadow fades out
+    &.sa-hover-unfold.sa-animated .sa-block:hover {
+        transform: translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            transform: rotateY(0deg);
+        }
+        .sa-side.-left {
+            opacity: 0.08;
+        }
+    }
+
+    // 2. Zoom — block pops forward with brightness lift, keeps 3D angle
+    &.sa-hover-zoom.sa-animated .sa-block:hover {
+        transform: scale(1.08) translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            filter: brightness(1.2) contrast(1.05);
+        }
+        .sa-side.-left {
+            opacity: 0.65;
+            filter: brightness(60%);
+        }
+    }
+
+    // 3. Spread — both panels open to a wider angle, like a book opening further
+    &.sa-hover-spread.sa-animated .sa-block:hover {
+        transform: translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            transform: rotateY(calc(var(--sky-pe-main-v-offset, 30deg) * 0.35));
+        }
+        .sa-side.-left {
+            transform: rotateY(calc(var(--sky-pe-media-v-offset, -60deg) * 0.45)) translateX(-100%);
+            opacity: 0.75;
+            filter: brightness(55%);
+        }
+    }
+
+    // 4. Swing — panel swings past flat to negative angle, like a door swinging wide open
+    &.sa-hover-swing.sa-animated .sa-block:hover {
+        transform: translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            transform: rotateY(-14deg);
+        }
+        .sa-side.-left {
+            transform: rotateY(calc(var(--sky-pe-media-v-offset, -60deg) + 28deg)) translateX(-100%);
+            opacity: 0.06;
+        }
+    }
+
+    // 5. Tilt — entire block physically leans on both 3D axes, panels keep their angles
+    &.sa-hover-tilt.sa-animated .sa-block:hover {
+        transform: perspective(800px) rotateX(-7deg) rotateY(5deg) translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            filter: brightness(1.08);
+        }
+        .sa-side.-left {
+            opacity: 0.8;
+        }
+    }
+
+    // 6. Float — block rises high, drop-shadow follows real 3D panel shape
+    &.sa-hover-float.sa-animated .sa-block:hover {
+        transform: translateY(calc(var(--sky-pe-hover-lift, -8px) * 3));
+        filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.5));
+        z-index: 10;
+        .sa-side.-main {
+            filter: brightness(1.07);
+        }
+    }
+
+    // 7. Shutter — both panels open flat simultaneously like a shutter
+    &.sa-hover-shutter.sa-animated .sa-block:hover {
+        transform: translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            transform: rotateY(0deg);
+        }
+        .sa-side.-left {
+            transform: rotateY(0deg) translateX(-100%);
+            opacity: 0.85;
+            filter: brightness(80%);
+        }
+    }
+
+    // 8. Lean — block tilts on Z axis like a card leaning sideways, panels keep 3D angle
+    &.sa-hover-lean.sa-animated .sa-block:hover {
+        transform: rotateZ(-6deg) scale(1.04) translateY(var(--sky-pe-hover-lift, -8px));
+        z-index: 10;
+        .sa-side.-main {
+            transform: rotateY(calc(var(--sky-pe-main-v-offset, 30deg) * 0.5));
+            filter: brightness(1.1);
+        }
+        .sa-side.-left {
+            opacity: 0.6;
+            filter: brightness(50%);
+        }
+    }
+}

@@ -103,7 +103,8 @@
                     return;
                 }
 
-                var elementContainer = $('.elementor-element-' + this.getID()),
+                // Use the handler's own element, never a selector built from the saved ID.
+                var elementContainer = this.$element,
                     applyElements    = this.settings('apply_elements') || 'select_widgets',
                     groups           = this.getTargetGroups(elementContainer),
                     self             = this,

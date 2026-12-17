@@ -37,12 +37,13 @@ class Import_Template {
 				Plugin::$instance->db->switch_to_post( $editor_post_id );
 			}
 
-			if ( empty( $data['template_id'] ) ) {
+			if ( empty( $data['template_id'] ) || ! is_scalar( $data['template_id'] ) ) {
 				throw new \Exception( esc_html__( 'Sorry, the Template id missing.', 'sky-elementor-addons' ) );
 			}
-			if ( empty( $data['json_url'] ) ) {
-				throw new \Exception( esc_html__( 'Sorry, the JSON data missing.', 'sky-elementor-addons' ) );
-			}
+
+			// The download URL is resolved on the server from the template id; a client URL is never used.
+			unset( $data['json_url'] );
+
 			return self::get_template_data( $data );
 		});
 	}

@@ -781,6 +781,13 @@ class Module extends Module_Base {
 		return '<div class="sa-gc-layer" aria-hidden="true" style="' . esc_attr( self::LAYER_STYLE . $extra_style ) . '"></div>';
 	}
 
+	/**
+	 * Open buffers: [ element object id, buffer level ].
+	 *
+	 * @var array
+	 */
+	private $buffers = [];
+
 	private function is_grid_enabled( $element ) {
 		return 'yes' === $element->get_settings( 'sa_gc_enable' );
 	}
@@ -822,6 +829,7 @@ class Module extends Module_Base {
 		wp_enqueue_style( 'sa-grid-canvas' );
 
 		ob_start();
+		$this->buffers[] = [ spl_object_id( $element ), ob_get_level() ];
 	}
 
 	/**
@@ -835,7 +843,30 @@ class Module extends Module_Base {
 	 * Elementor escapes every attribute value with esc_attr(), which encodes `>`.
 	 */
 	public function close_layer_buffer( $element ) {
-		if ( ! $this->is_grid_enabled( $element ) ) {
+		$level = 0;
+
+		// Entries above this element are stale: a child render that threw.
+		for ( $i = count( $this->buffers ) - 1; $i >= 0; $i-- ) {
+			if ( spl_object_id( $element ) === $this->buffers[ $i ][0] ) {
+				$level         = $this->buffers[ $i ][1];
+				$this->buffers = array_slice( $this->buffers, 0, $i );
+				break;
+			}
+		}
+
+		if ( ! $level ) {
+			return;
+		}
+
+		// Flush what a child left open into our buffer, so ours is always closed here.
+		while ( ob_get_level() > $level ) {
+			if ( ! ob_end_flush() ) {
+				return;
+			}
+		}
+
+		// Someone else already closed our buffer.
+		if ( ob_get_level() !== $level ) {
 			return;
 		}
 
@@ -1014,10 +1045,11 @@ class Module extends Module_Base {
 		add_action( 'wp_footer', [ $this, 'render_page_layer' ], 0 );
 
 		// server-side .sa-gc-layer injection (frontend + first editor paint)
-		add_action( 'elementor/frontend/section/before_render', [ $this, 'open_layer_buffer' ] );
-		add_action( 'elementor/frontend/section/after_render', [ $this, 'close_layer_buffer' ] );
-		add_action( 'elementor/frontend/container/before_render', [ $this, 'open_layer_buffer' ] );
-		add_action( 'elementor/frontend/container/after_render', [ $this, 'close_layer_buffer' ] );
+		// Last to open, first to close: a buffer of another plugin always encloses ours.
+		add_action( 'elementor/frontend/section/before_render', [ $this, 'open_layer_buffer' ], PHP_INT_MAX );
+		add_action( 'elementor/frontend/section/after_render', [ $this, 'close_layer_buffer' ], PHP_INT_MIN );
+		add_action( 'elementor/frontend/container/before_render', [ $this, 'open_layer_buffer' ], PHP_INT_MAX );
+		add_action( 'elementor/frontend/container/after_render', [ $this, 'close_layer_buffer' ], PHP_INT_MIN );
 
 		// enqueue keyframes + animation classes
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_styles' ] );

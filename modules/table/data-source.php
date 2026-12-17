@@ -10,8 +10,7 @@
  *
  * The last two make outbound HTTP requests — see readme.txt for the external
  * services disclosure that wordpress.org requires. Both go through
- * {@see Data_Source::fetch()}, which is the only place in this plugin that talks
- * to the network.
+ * {@see Data_Source::fetch()}. Every cell is sanitized before it is cached.
  *
  * `sky-addons/table/sources`, `sky-addons/table/source-controls` and
  * `sky-addons/table/data` remain as extension points so further sources (ACF,
@@ -32,7 +31,12 @@ class Data_Source {
 	 * Transient prefix. The rest of the key hashes the fully built URL, so two
 	 * widgets reading different ranges of the same sheet never collide.
 	 */
-	const CACHE_PREFIX = 'sky_table_';
+	const CACHE_PREFIX = 'sky_table_v2_';
+
+	/**
+	 * Largest remote file that is read, in bytes.
+	 */
+	const MAX_SIZE = 5 * MB_IN_BYTES;
 
 	/**
 	 * Google Sheets "visualization" CSV export. Works on any sheet shared with
@@ -245,11 +249,50 @@ class Data_Source {
 		// not, so only that one honours the delimiter control.
 		$delimiter = 'google_sheet' === $source ? ',' : self::delimiter( $settings );
 
-		return self::parse(
-			self::fetch( $url, self::ttl( $settings ) ),
-			$delimiter,
-			self::is_on( $settings, 'csv_has_header' )
-		);
+		$has_header = self::is_on( $settings, 'csv_has_header' );
+		$ttl        = self::ttl( $settings );
+		$key        = self::CACHE_PREFIX . md5( wp_json_encode( [ $url, $delimiter, $has_header ] ) );
+		$cached     = $ttl > 0 ? get_transient( $key ) : false;
+
+		if ( is_array( $cached ) && isset( $cached['head'], $cached['body'] ) ) {
+			return $cached;
+		}
+
+		$body = self::fetch( $url );
+
+		if ( '' === $body ) {
+			return self::empty_matrix();
+		}
+
+		$matrix = self::sanitize_matrix( self::parse( $body, $delimiter, $has_header ) );
+
+		if ( $ttl > 0 ) {
+			set_transient( $key, $matrix, $ttl );
+		}
+
+		return $matrix;
+	}
+
+	/**
+	 * Keep only safe post HTML in every cell of a remote table.
+	 *
+	 * @param array $matrix Parsed matrix.
+	 * @return array{head: array, body: array}
+	 */
+	private static function sanitize_matrix( $matrix ) {
+		$clean = static function ( $cell ) {
+			return wp_kses_post( wp_check_invalid_utf8( (string) $cell, true ) );
+		};
+
+		return [
+			'head' => array_map( $clean, $matrix['head'] ),
+			'body' => array_map(
+				static function ( $row ) use ( $clean ) {
+					return array_map( $clean, $row );
+				},
+				$matrix['body']
+			),
+		];
 	}
 
 	/**
@@ -281,25 +324,14 @@ class Data_Source {
 	}
 
 	/**
-	 * Pull a remote body, cached.
-	 *
-	 * The only outbound request this plugin makes. Never bypasses or deletes the
-	 * cache on read — a miss writes, a hit returns, nothing else.
+	 * Download a remote CSV body. The caller sanitizes and caches it.
 	 *
 	 * @param string $url Remote URL.
-	 * @param int    $ttl Cache lifetime in seconds. 0 disables caching.
 	 * @return string
 	 */
-	private static function fetch( $url, $ttl ) {
+	private static function fetch( $url ) {
 		if ( ! wp_http_validate_url( $url ) ) {
 			return '';
-		}
-
-		$key    = self::CACHE_PREFIX . md5( $url );
-		$cached = $ttl > 0 ? get_transient( $key ) : false;
-
-		if ( is_string( $cached ) ) {
-			return $cached;
 		}
 
 		// wp_safe_remote_get() — blocks internal hosts, so a URL field can't be
@@ -307,8 +339,9 @@ class Data_Source {
 		$response = wp_safe_remote_get(
 			$url,
 			[
-				'timeout'     => 15,
-				'redirection' => 3,
+				'timeout'             => 15,
+				'redirection'         => 3,
+				'limit_response_size' => self::MAX_SIZE,
 			]
 		);
 
@@ -316,13 +349,7 @@ class Data_Source {
 			return '';
 		}
 
-		$body = wp_remote_retrieve_body( $response );
-
-		if ( $ttl > 0 ) {
-			set_transient( $key, $body, $ttl );
-		}
-
-		return $body;
+		return wp_remote_retrieve_body( $response );
 	}
 
 	/**

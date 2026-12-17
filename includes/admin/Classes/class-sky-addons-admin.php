@@ -3,7 +3,6 @@
 namespace Sky_Addons\Admin;
 
 use Elementor\Modules\Usage\Module;
-use Elementor\Tracker;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +22,6 @@ class Sky_Addons_Admin {
 
 	private function __construct() {
 		$this->dispatch_actions();
-		// add_action( 'wp_ajax_sky_black_friday_notice_dismiss', [ $this, 'sky_black_friday_notice_dismiss' ] );
 	}
 
 	public function dispatch_actions() {
@@ -34,67 +32,28 @@ class Sky_Addons_Admin {
 
 		// Keep the saved Instagram token fresh (refreshes any long-lived token, however it was entered).
 		add_action( 'sky_addons_ig_refresh_event', [ $this, 'ig_refresh_token' ] );
-		if ( is_admin() && ! wp_next_scheduled( 'sky_addons_ig_refresh_event' ) ) {
-			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'sky_addons_ig_refresh_event' );
-		}
+		if ( is_admin() ) {
+			$api       = self::get_saved_api();
+			$has_token = is_array( $api ) && ! empty( $api['instagram_access_token'] );
+			$scheduled = wp_next_scheduled( 'sky_addons_ig_refresh_event' );
 
-		if ( class_exists( 'Tracker' ) && ! Tracker::is_allow_track() ) {
-			// add_action( 'sky_allow_tracker_notice', [ $this, 'allow_tracker_notice' ], 10, 3 );
+			if ( $has_token && ! $scheduled ) {
+				wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'sky_addons_ig_refresh_event' );
+			} elseif ( ! $has_token && $scheduled ) {
+				wp_clear_scheduled_hook( 'sky_addons_ig_refresh_event' );
+			}
 		}
-
-		// add_action( 'admin_notices', [ $this, 'black_friday_notice' ] );
 	}
 
 	/**
-	 * Notice for 70% Black Friday & Cyber Monday Deal
-	 * Link: https://skyaddons.com/pricing/
-	 * Notice will be not show after 10 Dec 2024
+	 * Icon font of the widget and extension cards, on the Sky Addons screen only.
 	 *
-	 * Success notice
-	 * Transient for 3 days
+	 * @param string $hook Hook suffix of the current admin screen.
 	 */
-	public function black_friday_notice() {
-		$black_friday_date = strtotime( '2024-12-10' );
-		$today             = strtotime( gmdate( 'Y-m-d' ) );
-
-		// Check if the transient is set, and display the notice
-		$transitent = get_transient( 'sky_black_friday_notice' );
-		if ( $transitent ) {
+	public function load_admin_scripts( $hook ) {
+		if ( 'toplevel_page_sky-addons' !== $hook ) {
 			return;
 		}
-
-		if ( $today < $black_friday_date ) {
-			?>
-			<div class="notice notice-success sky_black_friday_notice is-dismissible">
-				<p><?php echo esc_html__( 'Get 70% OFF on Sky Addons Pro. Limited Time Offer! ', 'sky-elementor-addons' ); ?><a href="https://skyaddons.com/pricing/?coupon=BFCY2024" target="_blank"><?php echo esc_html__( 'Get Pro', 'sky-elementor-addons' ); ?></a></p>
-			</div>
-			<?php
-		}
-	}
-
-	/**
-	 * Dismiss Black Friday Notice
-	 */
-	public function sky_black_friday_notice_dismiss() {
-		set_transient( 'sky_black_friday_notice', true, 3 * DAY_IN_SECONDS );
-	}
-
-	public function allow_tracker_notice() {
-		?>
-		<div class="sa-allow-tracker sa-d-flex sa-align-items-center sa-p-3 sa-mb-2 sa-border sa-rounded">
-			<?php
-			echo wp_kses_post( __( '<strong>Widgets Analytics not working. </strong> Please activate Data Sharing features to make it workable from here - <strong> Elementor > Settings > General > Usage Data Sharing</strong>', 'sky-elementor-addons' ) );
-			?>
-		</div>
-		<?php
-	}
-
-	public function load_admin_scripts() {
-		wp_register_script( 'sky-admin-js', SKY_ADDONS_ASSETS_URL . 'admin/sky-admin.js', [
-			'jquery',
-		], SKY_ADDONS_VERSION, true );
-
-		wp_enqueue_script( 'sky-admin-js' );
 
 		$direction_suffix = is_rtl() ? '.rtl' : '';
 
@@ -457,7 +416,7 @@ class Sky_Addons_Admin {
 					'content_type' => 'custom new',
 					'category'     => 'content',
 					'tags'         => 'table data grid rows columns spreadsheet csv',
-					'feature_type' => 'pro',
+					'feature_type' => 'free',
 					'demo_url'     => 'https://skyaddons.com/elementor/table-widget/',
 				],
 				[
@@ -740,10 +699,10 @@ class Sky_Addons_Admin {
 					'value'        => ! in_array( 'nav-menu', $inactive_widgets ) ? 'on' : 'off',
 					'default'      => 'on',
 					'video_url'    => '#',
-					'content_type' => 'custom',
+					'content_type' => 'custom new',
 					'category'     => 'navigation',
-					'tags'         => 'menu nav navigation header links dropdown',
-					'feature_type' => 'pro',
+					'tags'         => 'menu nav navigation header links dropdown mega megamenu hamburger',
+					'feature_type' => 'free',
 					'demo_url'     => 'https://skyaddons.com/elementor/nav-menu-widget/',
 				],
 				[
@@ -1585,10 +1544,10 @@ class Sky_Addons_Admin {
 					'value'        => ! in_array( 'loop-grid', $inactive_widgets ) ? 'on' : 'off',
 					'default'      => 'on',
 					'video_url'    => '#',
-					'content_type' => 'custom',
+					'content_type' => 'custom new',
 					'category'     => 'post',
 					'tags'         => 'loop grid post query builder template repeater',
-					'feature_type' => 'pro',
+					'feature_type' => 'free',
 					'demo_url'     => 'https://skyaddons.com/elementor/loop-grid-widget/',
 				],
 				[
@@ -1598,10 +1557,10 @@ class Sky_Addons_Admin {
 					'value'        => ! in_array( 'loop-carousel', $inactive_widgets ) ? 'on' : 'off',
 					'default'      => 'on',
 					'video_url'    => '#',
-					'content_type' => 'custom',
+					'content_type' => 'custom new',
 					'category'     => 'post',
 					'tags'         => 'loop carousel post query builder template repeater',
-					'feature_type' => 'pro',
+					'feature_type' => 'free',
 					'demo_url'     => 'https://skyaddons.com/elementor/loop-carousel-widget/',
 				],
 			],
@@ -2182,7 +2141,7 @@ class Sky_Addons_Admin {
 							'name'        => 'form_builder_email_to',
 							'label'       => esc_html__( 'Receiver Email', 'sky-elementor-addons' ),
 							'placeholder' => esc_html__( 'Email Address', 'sky-elementor-addons' ),
-							'description' => esc_html__( 'By default, the form builder sends emails to the admin email. Configure a different address here.', 'sky-elementor-addons' ),
+							'description' => esc_html__( 'Used for all forms. Leave empty to use the WordPress admin email. A form can set its own email in the widget.', 'sky-elementor-addons' ),
 							'type'        => 'input',
 							'value'       => ! empty( $saved_api['form_builder_email_to'] ) ? $saved_api['form_builder_email_to'] : null,
 						],
@@ -2364,94 +2323,110 @@ class Sky_Addons_Admin {
 					],
 					'feature_type' => 'pro',
 				],
-				'sky_addons_api_twitter_group' => [
-					'label'        => esc_html__( 'Twitter / X', 'sky-elementor-addons' ),
-					'icon_key'     => 'x-twitter',
-					'input_box'    => [
-						[
-							'name'        => 'twitter_api_key',
-							'label'       => esc_html__( 'API Key', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'API Key', 'sky-elementor-addons' ),
-							'description' => '',
-							'type'        => 'password',
-							'value'       => ! empty( $saved_api['twitter_api_key'] ) ? $saved_api['twitter_api_key'] : null,
-						],
-						[
-							'name'        => 'twitter_api_secret',
-							'label'       => esc_html__( 'API Secret', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'API Secret', 'sky-elementor-addons' ),
-							'description' => '',
-							'type'        => 'password',
-							'value'       => ! empty( $saved_api['twitter_api_secret'] ) ? $saved_api['twitter_api_secret'] : null,
-						],
-						[
-							'name'        => 'twitter_bearer_token',
-							'label'       => esc_html__( 'Bearer Token', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'Bearer Token', 'sky-elementor-addons' ),
-							'description' => '',
-							'type'        => 'password',
-							'value'       => ! empty( $saved_api['twitter_bearer_token'] ) ? $saved_api['twitter_bearer_token'] : null,
-						],
-					],
-					'feature_type' => 'free',
-				],
 				'sky_addons_api_captcha_group' => [
-					'label'        => esc_html__( 'Login CAPTCHA', 'sky-elementor-addons' ),
+					'label'        => esc_html__( 'CAPTCHA (Stop Spam)', 'sky-elementor-addons' ),
 					'icon_key'     => 'shield-halved',
 					'input_box'    => [
 						[
 							'name'        => 'login_captcha_provider',
-							'label'       => esc_html__( 'Provider', 'sky-elementor-addons' ),
-							'description' => esc_html__( 'Spam/bot protection for the Login and Register forms. Configure the matching key pair below.', 'sky-elementor-addons' ),
+							'label'       => esc_html__( 'Choose a service', 'sky-elementor-addons' ),
+							'description' => esc_html__( 'Blocks bots that send fake messages through your forms.', 'sky-elementor-addons' ),
 							'type'        => 'select',
 							'default'     => 'none',
 							'options'     => [
 								[
 									'value' => 'none',
-									'label' => esc_html__( 'None', 'sky-elementor-addons' ),
+									'label' => esc_html__( 'Off', 'sky-elementor-addons' ),
+								],
+								[
+									'value' => 'turnstile',
+									'label' => esc_html__( 'Cloudflare Turnstile (recommended)', 'sky-elementor-addons' ),
 								],
 								[
 									'value' => 'recaptcha_v3',
 									'label' => esc_html__( 'Google reCAPTCHA v3', 'sky-elementor-addons' ),
 								],
-								[
-									'value' => 'turnstile',
-									'label' => esc_html__( 'Cloudflare Turnstile', 'sky-elementor-addons' ),
-								],
 							],
 							'value'       => ! empty( $saved_api['login_captcha_provider'] ) ? $saved_api['login_captcha_provider'] : 'none',
 						],
 						[
-							'name'        => 'recaptcha_v3_site_key',
-							'label'       => esc_html__( 'reCAPTCHA v3 Site Key', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'Site Key', 'sky-elementor-addons' ),
-							'description' => esc_html__( 'From Google reCAPTCHA admin (v3). The site key is public.', 'sky-elementor-addons' ),
-							'type'        => 'input',
-							'value'       => ! empty( $saved_api['recaptcha_v3_site_key'] ) ? $saved_api['recaptcha_v3_site_key'] : null,
-						],
-						[
-							'name'        => 'recaptcha_v3_secret_key',
-							'label'       => esc_html__( 'reCAPTCHA v3 Secret Key', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'Secret Key', 'sky-elementor-addons' ),
-							'description' => esc_html__( 'Keep this private — used only for server-side verification.', 'sky-elementor-addons' ),
-							'type'        => 'password',
-							'value'       => ! empty( $saved_api['recaptcha_v3_secret_key'] ) ? $saved_api['recaptcha_v3_secret_key'] : null,
-						],
-						[
 							'name'        => 'turnstile_site_key',
-							'label'       => esc_html__( 'Turnstile Site Key', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'Site Key', 'sky-elementor-addons' ),
-							'description' => esc_html__( 'From the Cloudflare Turnstile dashboard. The site key is public.', 'sky-elementor-addons' ),
+							'label'       => esc_html__( 'Site Key', 'sky-elementor-addons' ),
+							'placeholder' => esc_html__( 'Paste it here', 'sky-elementor-addons' ),
+							'description' => '',
 							'type'        => 'input',
+							'link'        => [
+								'label' => esc_html__( 'Get free keys', 'sky-elementor-addons' ),
+								'url'   => 'https://dash.cloudflare.com/?to=/:account/turnstile',
+							],
+							'show_if'     => [
+								'field'  => 'login_captcha_provider',
+								'values' => [ 'turnstile' ],
+							],
 							'value'       => ! empty( $saved_api['turnstile_site_key'] ) ? $saved_api['turnstile_site_key'] : null,
 						],
 						[
 							'name'        => 'turnstile_secret_key',
-							'label'       => esc_html__( 'Turnstile Secret Key', 'sky-elementor-addons' ),
-							'placeholder' => esc_html__( 'Secret Key', 'sky-elementor-addons' ),
-							'description' => esc_html__( 'Keep this private — used only for server-side verification.', 'sky-elementor-addons' ),
+							'label'       => esc_html__( 'Secret Key', 'sky-elementor-addons' ),
+							'placeholder' => esc_html__( 'Paste it here', 'sky-elementor-addons' ),
+							'description' => '',
 							'type'        => 'password',
+							'show_if'     => [
+								'field'  => 'login_captcha_provider',
+								'values' => [ 'turnstile' ],
+							],
 							'value'       => ! empty( $saved_api['turnstile_secret_key'] ) ? $saved_api['turnstile_secret_key'] : null,
+						],
+						[
+							'name'        => 'recaptcha_v3_site_key',
+							'label'       => esc_html__( 'Site Key', 'sky-elementor-addons' ),
+							'placeholder' => esc_html__( 'Paste it here', 'sky-elementor-addons' ),
+							'description' => '',
+							'type'        => 'input',
+							'link'        => [
+								'label' => esc_html__( 'Get free keys', 'sky-elementor-addons' ),
+								'url'   => 'https://www.google.com/recaptcha/admin/create',
+							],
+							'show_if'     => [
+								'field'  => 'login_captcha_provider',
+								'values' => [ 'recaptcha_v3' ],
+							],
+							'value'       => ! empty( $saved_api['recaptcha_v3_site_key'] ) ? $saved_api['recaptcha_v3_site_key'] : null,
+						],
+						[
+							'name'        => 'recaptcha_v3_secret_key',
+							'label'       => esc_html__( 'Secret Key', 'sky-elementor-addons' ),
+							'placeholder' => esc_html__( 'Paste it here', 'sky-elementor-addons' ),
+							'description' => '',
+							'type'        => 'password',
+							'show_if'     => [
+								'field'  => 'login_captcha_provider',
+								'values' => [ 'recaptcha_v3' ],
+							],
+							'value'       => ! empty( $saved_api['recaptcha_v3_secret_key'] ) ? $saved_api['recaptcha_v3_secret_key'] : null,
+						],
+						[
+							'name'        => 'form_builder_captcha',
+							'label'       => esc_html__( 'Use on all Form Builder forms?', 'sky-elementor-addons' ),
+							'description' => esc_html__( 'After saving, clear your website cache. For Login forms, turn on CAPTCHA in the Login widget.', 'sky-elementor-addons' ),
+							'type'        => 'select',
+							// Sites that already used CAPTCHA for Login keep their forms unchanged.
+							'default'     => empty( $saved_api['login_captcha_provider'] ) || 'none' === $saved_api['login_captcha_provider'] ? 'yes' : 'no',
+							'options'     => [
+								[
+									'value' => 'yes',
+									'label' => esc_html__( 'Yes', 'sky-elementor-addons' ),
+								],
+								[
+									'value' => 'no',
+									'label' => esc_html__( 'No', 'sky-elementor-addons' ),
+								],
+							],
+							'show_if'     => [
+								'field'  => 'login_captcha_provider',
+								'values' => [ 'turnstile', 'recaptcha_v3' ],
+							],
+							'value'       => ! empty( $saved_api['form_builder_captcha'] ) ? $saved_api['form_builder_captcha'] : null,
 						],
 					],
 					'feature_type' => 'pro',

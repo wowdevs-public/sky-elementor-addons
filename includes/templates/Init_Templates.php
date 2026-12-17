@@ -48,7 +48,7 @@ class Init_Templates {
 						'templatesNoResultsTitle'   => esc_html__( 'Sorry, Results doesn\'t Found.', 'sky-elementor-addons' ),
 						'templatesNoResultsMessage' => esc_html__( 'Please make sure that the keywords you entered are spelled correctly. If your search does not return any results, try checking for different keywords.', 'sky-elementor-addons' ),
 					],
-					'tab_style'      => json_encode( self::get_tabs() ),
+					'tab_style'      => wp_json_encode( self::get_tabs() ),
 					'default_tab'    => 'page',
 				];
 				wp_localize_script(

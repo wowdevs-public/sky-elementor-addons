@@ -1,0 +1,273 @@
+@import url(../utils/variables.less);
+
+// ── Content transition keyframes ───────────────────────────────────────────────
+@keyframes sa-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes sa-slide-up-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sa-zoom-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.sa-content-switcher {
+
+    // ── Content visibility ─────────────────────────────────────────────────────
+    .sa-content-container {
+        .sa-switch-content-item {
+            display: none;
+
+            &.sa-active {
+                display: block;
+            }
+        }
+    }
+
+    // ── Content transition animations ──────────────────────────────────────────
+    &.sa-transition-fade .sa-switch-content-item.sa-active {
+        animation: sa-fade-in var(--sa-transition-speed, 400ms) ease;
+    }
+
+    &.sa-transition-slide-up .sa-switch-content-item.sa-active {
+        animation: sa-slide-up-in var(--sa-transition-speed, 400ms) ease;
+    }
+
+    &.sa-transition-zoom-in .sa-switch-content-item.sa-active {
+        animation: sa-zoom-in var(--sa-transition-speed, 400ms) ease;
+    }
+
+    // ── Tab labels ─────────────────────────────────────────────────────────────
+    .sa-switcher-wrap {
+        .sa-switch-item {
+            font-weight: 600;
+            font-size: 18px;
+
+            &.sa-active {
+                color: @color-primary;
+            }
+        }
+    }
+
+    // ── Binary toggle ──────────────────────────────────────────────────────────
+    .sa-switcher-toggle {
+        position: relative;
+        display: flex;
+        width: 5em;
+        height: 2.5em;
+        font-size: 12px;
+
+        input[type="checkbox"] {
+            display: none;
+
+            &:focus {
+                outline-style: none;
+                box-shadow: none;
+                border-color: transparent;
+            }
+        }
+    }
+
+    .sa-switcher-slider {
+        position: absolute;
+        display: block;
+        cursor: pointer;
+        width: 4.5em;
+        height: 2.5em;
+        border-radius: 1.5em;
+        transition: 350ms;
+        background: @color-primary;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+    }
+
+    .sa-switcher-slider::before {
+        position: absolute;
+        content: "";
+        width: 2em;
+        height: 2em;
+        top: 0.25em;
+        left: 0.25em;
+        border-radius: 50%;
+        transition: 250ms ease-in-out;
+        background-color: #f5f5f5;
+    }
+
+    input:checked+.sa-switcher-slider::before {
+        left: 0.25em;
+        transform: translateX(100%);
+    }
+
+    .sa-icon-position-before {
+        .sa-icon-wrapper {
+            margin-right: var(--sa-switcher-icon-spacing, .8em);
+        }
+    }
+
+    .sa-icon-position-after {
+        flex-direction: row-reverse;
+        .sa-icon-wrapper {
+            margin-left: var(--sa-switcher-icon-spacing, .8em);
+        }
+    }
+
+    &.sa-style-round-fancy {
+        .sa-switcher-slider {
+            height: 1em;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #c9a4db;
+
+            &:before {
+                top: -50%;
+                left: -0.1em;
+                background: @color-primary;
+            }
+        }
+
+        input:checked+.sa-switcher-slider::before {
+            left: 1em;
+        }
+    }
+
+    &.sa-style-square {
+        .sa-switcher-slider {
+            border-radius: 0;
+
+            &:before {
+                border-radius: 0;
+            }
+        }
+    }
+
+    &.sa-style-square-fancy {
+        .sa-switcher-slider {
+            height: 1em;
+            top: 50%;
+            transform: translateY(-50%);
+            border-radius: 0;
+            background: #c9a4db;
+
+            &:before {
+                top: -50%;
+                left: -0.1em;
+                background: @color-primary;
+                border-radius: 0;
+            }
+        }
+
+        input:checked+.sa-switcher-slider::before {
+            left: 1.2em;
+        }
+    }
+
+    // ── Button (tabs) mode ─────────────────────────────────────────────────────
+    .sa-switcher-tabs {
+        position: relative;
+        background: #fff;
+        border-radius: 50px;
+        box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+
+        .sa-switch-item {
+            font-weight: 400;
+            font-size: 15px;
+
+            &.sa-active {
+                color: #fff;
+            }
+        }
+
+        a {
+            color: #777;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            position: relative;
+            z-index: 1;
+            transition-duration: 0.6s;
+
+            &:focus {
+                outline: none;
+            }
+        }
+
+        .sa-selector {
+            height: 100%;
+            display: inline-block;
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            z-index: 1;
+            border-radius: 50px;
+            transition-duration: 0.6s;
+            transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(240deg, @color-primary 0%, @color-secondary 100%);
+        }
+    }
+
+}
+
+// ── Switcher Bar hugs the buttons ──────────────────────────────────────────────
+// Bar styles sit on .sa-switcher-container; shrink it to the buttons so the
+// background/border wrap them. --sa-bar-align comes from Switcher Alignment.
+.sa-content-switcher {
+    display: flex;
+    flex-direction: column;
+
+    .sa-switcher-container {
+        align-self: var(--sa-bar-align, center);
+        max-width: 100%;
+    }
+}
+
+// ── Vertical tabs layout (applied via prefix_class on the Elementor wrapper) ──
+// Handles desktop: .sa-orientation-horizontal-, tablet: .sa-orientation-tablet-,
+// mobile: .sa-orientation-mobile- prefix classes generated by Elementor.
+.sa-orientation-vertical,
+[class*="sa-orientation"][class*="-vertical"] {
+    .sa-content-switcher {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .sa-switcher-container {
+        margin-bottom: 0;
+        flex-shrink: 0;
+        justify-content: flex-start;
+        align-self: auto;
+    }
+
+    .sa-switcher-wrap {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .sa-switcher-tabs {
+        flex-direction: column;
+        border-radius: 12px;
+
+        a {
+            width: 100%;
+        }
+
+        .sa-selector {
+            width: 100%;
+            left: 0;
+            height: auto;
+            border-radius: 8px;
+        }
+    }
+
+    .sa-content-container {
+        flex: 1;
+        min-width: 0;
+    }
+}

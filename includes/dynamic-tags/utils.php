@@ -236,22 +236,53 @@ trait UtilsTrait {
 		);
 	}
 
+	/**
+	 * Post ID for post tags. A selected ID comes from tag settings, so it is used only
+	 * when the viewer may read that post (published, or readable by them); otherwise 0.
+	 */
 	protected function get_post_id() {
 		$settings = $this->get_settings();
 		if ( ! empty( $settings['sky_post_type'] ) && 'selected' === $settings['sky_post_type'] && ! empty( $settings['sky_posts_selected_id'] ) ) {
-			return $settings['sky_posts_selected_id'];
+			$post_id = $settings['sky_posts_selected_id'];
+			return sky_addons_can_render_template( $post_id ) ? $post_id : 0;
 		}
 		return get_the_ID();
 	}
 
+	/**
+	 * Term ID for term tags. Comes from tag settings, so only a term the viewer may see.
+	 */
 	protected function get_term_id() {
 		$settings = $this->get_settings();
 
-		if ( empty( $settings['sky_selected_term_id'] ) ) {
+		if ( empty( $settings['sky_selected_term_id'] ) || ! $this->can_read_term( $settings['sky_selected_term_id'] ) ) {
 			return;
 		}
 
 		return $settings['sky_selected_term_id'];
+	}
+
+	/**
+	 * Whether a term may be shown: terms of public taxonomies, or of a private taxonomy when
+	 * the viewer (or, on the front end, the page author) may manage its terms.
+	 *
+	 * @param int $term_id Term ID from tag settings.
+	 * @return bool
+	 */
+	protected function can_read_term( $term_id ) {
+		$term = get_term( absint( $term_id ) );
+
+		if ( ! $term || is_wp_error( $term ) ) {
+			return false;
+		}
+
+		$taxonomy = get_taxonomy( $term->taxonomy );
+
+		if ( ! $taxonomy ) {
+			return false;
+		}
+
+		return $taxonomy->public || $taxonomy->publicly_queryable || $this->viewer_or_page_author_can( $taxonomy->cap->manage_terms );
 	}
 
 	protected function get_user_id() {
@@ -264,6 +295,84 @@ trait UtilsTrait {
 		return $user_id;
 	}
 
+	/**
+	 * Whether the viewer, or on the public front end the author of the page holding the tag,
+	 * has a capability.
+	 *
+	 * Tag settings are written by whoever edits the page, so a Contributor could point a tag
+	 * at someone else's private data. In the editor, preview and AJAX the viewer is the one
+	 * who wrote the settings, so only the viewer's own rights count there. On a published page
+	 * the settings were saved by its author, so an admin-built page keeps working for visitors.
+	 *
+	 * @param string $capability Capability, e.g. 'edit_user', 'edit_post'.
+	 * @param mixed  ...$args    Object ID for meta capabilities.
+	 * @return bool
+	 */
+	protected function viewer_or_page_author_can( $capability, ...$args ) {
+		if ( current_user_can( $capability, ...$args ) ) {
+			return true;
+		}
+
+		$elementor = \Elementor\Plugin::$instance;
+		if ( wp_doing_ajax() || is_preview() || $elementor->editor->is_edit_mode() || $elementor->preview->is_preview_mode() ) {
+			return false;
+		}
+
+		$document  = $elementor->documents->get_current();
+		$source_id = $document ? $document->get_main_id() : get_the_ID();
+		$author_id = $source_id ? (int) get_post_field( 'post_author', $source_id ) : 0;
+
+		return $author_id && user_can( $author_id, $capability, ...$args );
+	}
+
+	/**
+	 * Whether a user's private data (email, login, user meta) may be printed by this tag:
+	 * the viewer's own data, or a user the viewer (or page author, see above) may edit.
+	 *
+	 * @param int $user_id Target user ID.
+	 * @return bool
+	 */
+	protected function can_show_private_user_data( $user_id ) {
+		$user_id = absint( $user_id );
+
+		if ( ! $user_id ) {
+			return false;
+		}
+
+		return get_current_user_id() === $user_id || $this->viewer_or_page_author_can( 'edit_user', $user_id );
+	}
+
+	/**
+	 * Whether a free-text meta key may be read: protected keys (leading underscore) and login
+	 * sessions only for someone who may edit the object (viewer, or page author on the front end).
+	 *
+	 * @param string $meta_type  'post', 'term' or 'user'.
+	 * @param string $meta_key   Key from tag settings.
+	 * @param int    $object_id  Object the meta belongs to.
+	 * @return bool
+	 */
+	protected function can_read_meta_key( $meta_type, $meta_key, $object_id ) {
+		if ( 'session_tokens' === $meta_key ) {
+			return false;
+		}
+
+		if ( ! is_protected_meta( $meta_key, $meta_type ) ) {
+			return true;
+		}
+
+		return $this->viewer_or_page_author_can( 'edit_' . $meta_type, absint( $object_id ) );
+	}
+
+	/**
+	 * Encode shortcode brackets so visitor input printed by a tag is never run by do_shortcode().
+	 *
+	 * @param string $text Text that came from the request.
+	 * @return string
+	 */
+	protected function neutralize_shortcodes( $text ) {
+		return sky_addons_neutralize_shortcodes( $text );
+	}
+
 	protected function get_product_id(): ?int {
 		$settings   = $this->get_settings();
 		$product_id = $settings['sky_product_id'] ?? null;
@@ -273,6 +382,11 @@ trait UtilsTrait {
 		}
 
 		if ( ! $product_id || get_post_type( $product_id ) !== 'product' ) {
+			return null;
+		}
+
+		// A selected ID comes from tag settings: only a product the viewer may read.
+		if ( ! sky_addons_can_render_template( $product_id ) ) {
 			return null;
 		}
 

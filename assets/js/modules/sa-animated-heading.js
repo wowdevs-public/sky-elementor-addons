@@ -25,7 +25,8 @@ var widgetAnimatedHeading = function ($scope, $) {
             // escaped markup so a title like <img onerror> renders as text, not HTML.
             var $morph = $('#' + selector);
             $morph.text($morph.html());
-            $morph.Morphext($settings);
+            // loop 0 = never stop, activeClass keeps its default `active` class off the page.
+            $morph.Morphext($.extend({ loop: 0, activeClass: 'sa-morphext-active' }, $settings));
         } else if ('highlight' === style) {
             saHighlight('#' + selector, $settings);
         } else if ('glitch' === style) {

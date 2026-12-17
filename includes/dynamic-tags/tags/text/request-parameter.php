@@ -89,6 +89,7 @@ class Dynamic_Tag_Request_Parameter extends \Elementor\Core\DynamicTags\Tag {
 			}
 		}
 		// phpcs:enable WordPress.Security.NonceVerification
-		echo wp_kses_post( $value );
+		// Visitor input: encode [ ] so do_shortcode() on the_content cannot run it.
+		echo sky_addons_neutralize_shortcodes( esc_html( $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_html() first.
 	}
 }

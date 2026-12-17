@@ -1,0 +1,30 @@
+.sky-addons * {
+  box-sizing: border-box;
+}
+
+// Cap the dashboard on wide screens and center it. Below the cap it keeps WP's .wrap gutters (2px / 20px).
+#sky-addons.wrap {
+  max-width: 1600px;
+  margin-left: max(2px, calc((100% - 1600px) / 2));
+  margin-right: max(20px, calc((100% - 1600px) / 2));
+}
+
+.dark .sky-addons,
+.dark #wpcontent {
+  background: #1f2937;
+}
+
+.dark .sky-addons {
+  .lb-tab li.lb-tab-active div:last-child {
+    background: #1f2937;
+    color: #fff;
+  }
+}
+
+.linkboss-setup-wizard-step {
+  li.active {
+    &::after {
+      border-color: #3949ab;
+    }
+  }
+}

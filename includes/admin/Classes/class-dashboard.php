@@ -114,7 +114,7 @@ class Dashboard {
 	 * @return WP_REST_Response
 	 */
 	public function dashboard_welcome() {
-		$cache_key  = 'dci_dashboard_welcome_data';
+		$cache_key  = 'sky_addons_dashboard_welcome_data';
 		$cache_time = 2 * MINUTE_IN_SECONDS; // Cache for 12 hours
 
 		$data = get_transient( $cache_key );

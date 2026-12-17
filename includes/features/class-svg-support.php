@@ -22,7 +22,8 @@ class Svg_Support {
 	 * Add Mime Types
 	 */
 	public function set_svg_mimes( $mimes = [] ) {
-		if ( current_user_can( 'administrator' ) ) {
+		// An SVG can hold scripts, so unfiltered_html is needed too (a multisite site admin has none).
+		if ( current_user_can( 'administrator' ) && current_user_can( 'unfiltered_html' ) ) {
 			// allow SVG file upload
 			$mimes['svg']  = 'image/svg+xml';
 			$mimes['svgz'] = 'image/svg+xml';

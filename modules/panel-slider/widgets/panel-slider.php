@@ -371,7 +371,7 @@ class Panel_Slider extends Widget_Base {
 		$this->add_control(
 			'show_content',
 			[
-				'label'     => esc_html__( 'Show Content', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+				'label'     => esc_html__( 'Show Content', 'sky-elementor-addons' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'hover',
 				'options'   => [
@@ -1335,7 +1335,7 @@ class Panel_Slider extends Widget_Base {
 		 */
 		$this->render_header_attributes( 'panel-slider' );
 
-		$show_content = ( sky_addons_init_pro() === true ) ? $settings['show_content'] : 'hover';
+		$show_content = $settings['show_content'];
 
 		$this->add_render_attribute(
 			[

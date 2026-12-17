@@ -1,0 +1,805 @@
+@import url(../utils/variables.less);
+
+/**
+ * WhatsApp Button
+ *
+ * ARCHITECTURE — read before editing.
+ *
+ * Every design value is a CSS custom property declared on `.sa-wa`.
+ * Elementor controls set those tokens; this stylesheet only ever *consumes* them
+ * with a fallback. Custom properties inherit by name, so a control can never lose
+ * a specificity fight against a rule written here.
+ *
+ * RULE: never hardcode a design value in a rule. Add a token, give it a sane
+ * fallback here, and point a control at it.
+ *
+ * Logical properties throughout, so LTR and RTL share one stylesheet and
+ * grunt-rtlcss has nothing to flip. "Bottom right" is really inline-end, which is
+ * why the position controls store `end` and `start` rather than left and right.
+ *
+ * State classes come from PHP on first paint and are corrected by the JS when a
+ * cached page is serving a stale business-hours state:
+ *   `--open`      chat card is showing
+ *   `--offline`   outside business hours
+ */
+
+.sa-wa {
+	--sa-wa-btn-size: 60px;
+	--sa-wa-icon-size: 28px;
+	--sa-wa-btn-radius: 50%;
+	--sa-wa-btn-gap: 10px;
+	--sa-wa-btn-bg: #25d366;
+	--sa-wa-btn-color: #ffffff;
+	--sa-wa-pulse-color: rgba(37, 211, 102, 0.45);
+	--sa-wa-offset-x: 24px;
+	--sa-wa-offset-y: 24px;
+	--sa-wa-z-index: 9999;
+	--sa-wa-panel-width: 320px;
+	--sa-wa-panel-bg: #ffffff;
+	--sa-wa-panel-radius: 16px;
+	--sa-wa-header-bg: #075e54;
+	--sa-wa-header-color: #ffffff;
+	--sa-wa-body-bg: #ece5dd;
+	--sa-wa-bubble-bg: #ffffff;
+	--sa-wa-bubble-color: #111b21;
+	--sa-wa-cta-bg: #25d366;
+	--sa-wa-cta-color: #ffffff;
+	--sa-wa-dot-online: #4ade80;
+	--sa-wa-dot-offline: #9ca3af;
+	--sa-wa-tooltip-bg: #111b21;
+	--sa-wa-tooltip-color: #ffffff;
+	--sa-wa-tooltip-radius: 8px;
+	--sa-wa-tooltip-padding: 8px 12px;
+	--sa-wa-close-color: currentColor;
+
+	position: relative;
+	display: inline-flex;
+	line-height: 1;
+}
+
+/**
+ * PHP prints `hidden` on the root. The UA sheet hides the widget on the first
+ * paint, which is what stops the card flashing open while this stylesheet is
+ * still on its way from the footer in per-widget asset mode. Author rules beat
+ * the UA origin, so the widget appears the moment this file lands — no JS in
+ * the critical path.
+ */
+.sa-wa[hidden] {
+	display: inline-flex;
+}
+
+/**
+ * Toggle button.
+ *
+ * Wrapper-scoped AND element-qualified, same reason as `.sa-wa a.sa-wa__close`
+ * below: the toggle is an `<a>`, so a bare `.sa-wa__toggle` at (0,1,0) loses to
+ * Elementor's `.elementor-kit-{id} a` and a theme's `.entry-content a`, both
+ * (0,1,1) — which is how a theme background and underline end up on the button.
+ * (0,2,1) here still sits under `{{WRAPPER}}` (0,3,0), so controls keep winning.
+ */
+.sa-wa a.sa-wa__toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--sa-wa-btn-gap);
+	min-width: var(--sa-wa-btn-size);
+	min-height: var(--sa-wa-btn-size);
+	border-radius: var(--sa-wa-btn-radius);
+	background-color: var(--sa-wa-btn-bg);
+	color: var(--sa-wa-btn-color);
+	text-decoration: none;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--sa-wa-btn-bg-hover, var(--sa-wa-btn-bg));
+		color: var(--sa-wa-btn-color-hover, var(--sa-wa-btn-color));
+	}
+
+	&:hover {
+		transform: translateY(-2px);
+	}
+}
+
+.sa-wa__icon,
+.sa-wa__toggle-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sa-wa__icon {
+	font-size: var(--sa-wa-icon-size);
+
+	svg {
+		width: var(--sa-wa-icon-size);
+		height: var(--sa-wa-icon-size);
+		fill: currentColor;
+	}
+}
+
+.sa-wa__label {
+	white-space: nowrap;
+}
+
+/**
+ * Pulse ring — the one animation this widget owns. Entrance animations belong to
+ * Elementor's Advanced tab, so nothing here duplicates them.
+ */
+.sa-wa__pulse {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background-color: var(--sa-wa-pulse-color);
+	animation: sa-wa-pulse 2s ease-out infinite;
+	pointer-events: none;
+	z-index: -1;
+}
+
+@keyframes sa-wa-pulse {
+	0% {
+		transform: scale(1);
+		opacity: 0.8;
+	}
+
+	100% {
+		transform: scale(1.7);
+		opacity: 0;
+	}
+}
+
+/**
+ * Floating placement.
+ *
+ * `position: fixed` is resolved against the viewport unless an ancestor is
+ * transformed, filtered or has a `will-change` — in that case the browser makes
+ * that ancestor the containing block and the button follows it instead. That is a
+ * platform rule, not something a stylesheet can opt out of.
+ */
+.sa-wa-type-floating .sa-wa {
+	position: fixed;
+	inset-block-end: var(--sa-wa-offset-y);
+	z-index: var(--sa-wa-z-index);
+	flex-direction: column;
+	align-items: flex-end;
+}
+
+.sa-wa-pos-end .sa-wa {
+	inset-inline-end: var(--sa-wa-offset-x);
+}
+
+.sa-wa-pos-start .sa-wa {
+	inset-inline-start: var(--sa-wa-offset-x);
+	align-items: flex-start;
+}
+
+.sa-wa-type-floating a.sa-wa__toggle {
+	width: var(--sa-wa-btn-size);
+	height: var(--sa-wa-btn-size);
+}
+
+/**
+ * Icon swaps to a close mark while the card is open.
+ */
+.sa-wa__toggle-close {
+	position: absolute;
+	opacity: 0;
+	transform: rotate(-90deg) scale(0.6);
+	pointer-events: none;
+}
+
+.sa-wa--open {
+	.sa-wa__icon {
+		opacity: 0;
+		transform: rotate(90deg) scale(0.6);
+	}
+
+	.sa-wa__toggle-close {
+		opacity: 1;
+		transform: rotate(0) scale(1);
+	}
+
+	.sa-wa__pulse {
+		display: none;
+	}
+}
+
+/**
+ * Chat card
+ */
+/**
+ * The card is anchored above the button and clamped to the space that is actually
+ * there — width against the viewport, height against whatever is left above the
+ * button. On a short viewport (landscape phone) the body scrolls instead of the
+ * card being clipped, so no JS has to measure anything, no resize handler runs,
+ * and there is no layout thrash on open.
+ */
+.sa-wa__panel {
+	position: absolute;
+	inset-block-end: calc(var(--sa-wa-btn-size) + 16px);
+	display: flex;
+	flex-direction: column;
+	inline-size: min(var(--sa-wa-panel-width), calc(100vw - 32px));
+	max-block-size: calc(100vh - var(--sa-wa-offset-y) - var(--sa-wa-btn-size) - 32px);
+	border-radius: var(--sa-wa-panel-radius);
+	background-color: var(--sa-wa-panel-bg);
+	box-shadow: 0 18px 50px rgba(11, 20, 26, 0.22);
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(12px) scale(0.96);
+	transform-origin: bottom var(--sa-wa-panel-origin, right);
+	transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+
+.sa-wa-pos-end .sa-wa__panel {
+	inset-inline-end: 0;
+}
+
+.sa-wa-pos-start .sa-wa__panel {
+	--sa-wa-panel-origin: left;
+	inset-inline-start: 0;
+}
+
+.sa-wa--open .sa-wa__panel {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0) scale(1);
+}
+
+.sa-wa__header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 16px;
+	background-color: var(--sa-wa-header-bg);
+	color: var(--sa-wa-header-color);
+}
+
+/**
+ * THEME RESET — read before changing a selector here.
+ *
+ * Elementor's Theme Style emits `.elementor-kit-{id} a` and `.elementor-kit-{id} img`
+ * at (0,1,1), and themes emit `.entry-content a` / `.entry-content ul` at (0,1,1).
+ * A bare `.sa-wa__close` is only (0,1,0) and loses, which is how a theme
+ * background ends up painted behind the close icon and a theme `img` rule un-rounds
+ * the avatar.
+ *
+ * So every element a theme can reach — button, img, ul, li, a — is written
+ * wrapper-scoped AND element-qualified, giving (0,2,1) and the last word.
+ */
+.sa-wa img.sa-wa__avatar,
+.sa-wa img.sa-wa__agent-avatar {
+	max-inline-size: none;
+	border: 0;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+
+.sa-wa img.sa-wa__avatar {
+	inline-size: 44px;
+	block-size: 44px;
+}
+
+/* Header identity and agent row share a column layout; only the gap differs. */
+.sa-wa__identity,
+.sa-wa__agent-text {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	gap: 4px;
+	min-inline-size: 0;
+}
+
+.sa-wa__title,
+.sa-wa__agent-name {
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.sa-wa__title {
+	font-size: 15px;
+}
+
+.sa-wa__status,
+.sa-wa__agent-role,
+.sa-wa__agent-state {
+	font-size: 12px;
+	line-height: 1.3;
+}
+
+/**
+ * Normal text flow, NOT flex.
+ *
+ * As flex items the role and the status could only break between each other, so
+ * a long pair wrapped as "Support Care ·" / "Typically replies instantly" and
+ * left the separator dangling. In normal flow the whole line wraps as prose.
+ */
+.sa-wa__status {
+	display: block;
+	opacity: 0.85;
+}
+
+/* Separator lives in CSS, so `.sa-wa__status-text` stays a clean target for the
+   JS to rewrite when it corrects a cached page. */
+.sa-wa__role::after {
+	content: " ·";
+}
+
+/**
+ * Presence is drawn ONE way: a dot pinned to the corner of the avatar, in the
+ * header and in the agent list alike. The inline variant is only a fallback for
+ * a header that has no avatar to pin anything to.
+ */
+.sa-wa__dot,
+.sa-wa__agent-dot {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-end: 0;
+	inline-size: 11px;
+	block-size: 11px;
+	border: 2px solid var(--sa-wa-panel-bg);
+	border-radius: 50%;
+	background-color: var(--sa-wa-dot-online);
+	flex-shrink: 0;
+}
+
+.sa-wa__dot {
+	border-color: var(--sa-wa-header-bg);
+}
+
+.sa-wa__dot--inline {
+	position: static;
+	display: inline-block;
+	inline-size: 8px;
+	block-size: 8px;
+	margin-inline-end: 6px;
+	border: 0;
+}
+
+.sa-wa--offline .sa-wa__dot,
+.sa-wa__agent--offline .sa-wa__agent-dot {
+	background-color: var(--sa-wa-dot-offline);
+}
+
+.sa-wa a.sa-wa__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	inline-size: 28px;
+	block-size: 28px;
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--sa-wa-close-bg, transparent);
+	box-shadow: none;
+	color: var(--sa-wa-close-color);
+	font-size: inherit;
+	line-height: 1;
+	text-decoration: none;
+	text-shadow: none;
+	cursor: pointer;
+	opacity: 0.75;
+	transition: opacity 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		background: var(--sa-wa-close-bg-hover, var(--sa-wa-close-bg, rgba(255, 255, 255, 0.16)));
+		color: var(--sa-wa-close-color-hover, var(--sa-wa-close-color));
+		opacity: 1;
+	}
+}
+
+.sa-wa__body {
+	padding: 20px 16px;
+	background-color: var(--sa-wa-body-bg);
+	min-block-size: 72px;
+	overflow-y: auto;
+	flex: 1 1 auto;
+}
+
+/* The greeting and the typing card are the same chat bubble in two states. */
+.sa-wa__bubble,
+.sa-wa__typing {
+	padding: 12px 14px;
+	border-radius: 4px 12px 12px 12px;
+	background-color: var(--sa-wa-bubble-bg);
+}
+
+.sa-wa__bubble {
+	position: relative;
+	margin: 0;
+	color: var(--sa-wa-bubble-color);
+	font-size: 14px;
+	line-height: 1.5;
+	box-shadow: 0 1px 2px rgba(11, 20, 26, 0.12);
+}
+
+/**
+ * Typing indicator.
+ *
+ * The animations are declared under `--open` so they start when the card opens and
+ * restart on every reopen — no JS timer schedules any of this.
+ */
+.sa-wa__typing {
+	display: none;
+	gap: 4px;
+	inline-size: fit-content;
+
+	i {
+		inline-size: 6px;
+		block-size: 6px;
+		border-radius: 50%;
+		background-color: var(--sa-wa-bubble-color);
+		opacity: 0.4;
+	}
+}
+
+.sa-wa--open {
+	.sa-wa__typing {
+		display: inline-flex;
+		animation: sa-wa-fade-out 0.2s ease 0.9s forwards;
+
+		i {
+			animation: sa-wa-typing 1s ease-in-out infinite;
+
+			&:nth-child(2) {
+				animation-delay: 0.15s;
+			}
+
+			&:nth-child(3) {
+				animation-delay: 0.3s;
+			}
+		}
+	}
+
+	.sa-wa__typing + .sa-wa__bubble {
+		animation: sa-wa-bubble-in 0.25s ease 0.95s both;
+	}
+}
+
+@keyframes sa-wa-typing {
+	0%,
+	100% {
+		transform: translateY(0);
+		opacity: 0.4;
+	}
+
+	50% {
+		transform: translateY(-3px);
+		opacity: 1;
+	}
+}
+
+@keyframes sa-wa-fade-out {
+	to {
+		opacity: 0;
+		block-size: 0;
+		padding-block: 0;
+		margin-block-end: -8px;
+	}
+}
+
+@keyframes sa-wa-bubble-in {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/**
+ * Footer — one CTA for a single agent, a pick list for several.
+ */
+.sa-wa__footer {
+	padding: 12px;
+	background-color: var(--sa-wa-panel-bg);
+}
+
+/* Both footer rows are flex links with the same shape; only the skin differs.
+   Both are `<a>`, so both are element-qualified for the reason spelled out at
+   the toggle — a bare class loses to `.elementor-kit-{id} a`. */
+.sa-wa a.sa-wa__cta,
+.sa-wa a.sa-wa__agent {
+	display: flex;
+	align-items: center;
+	border-radius: 10px;
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.sa-wa a.sa-wa__cta {
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 16px;
+	background-color: var(--sa-wa-cta-bg);
+	color: var(--sa-wa-cta-color);
+	font-weight: 600;
+	transition: filter 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--sa-wa-cta-color);
+		filter: brightness(0.94);
+	}
+}
+
+.sa-wa__cta-icon,
+.sa-wa__agent-icon,
+.sa-wa__figure,
+.sa-wa__agent-figure {
+	display: inline-flex;
+	flex-shrink: 0;
+}
+
+.sa-wa ul.sa-wa__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-block-size: 260px;
+	overflow-y: auto;
+}
+
+.sa-wa li.sa-wa__list-item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&::marker,
+	&::before {
+		content: none;
+	}
+}
+
+.sa-wa a.sa-wa__agent {
+	gap: 10px;
+	padding: 10px;
+	color: var(--sa-wa-bubble-color);
+	transition: background-color 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--sa-wa-body-bg);
+		color: var(--sa-wa-bubble-color);
+	}
+}
+
+/**
+ * Per-agent availability.
+ *
+ * An agent can keep hours the rest of the team does not, so the row carries its
+ * own presence dot and its own "back at" line. Both states are printed and CSS
+ * picks one, exactly like the card-level state, so the JS can correct a single
+ * stale row on a cached page without rewriting its link.
+ */
+.sa-wa__figure,
+.sa-wa__agent-figure {
+	position: relative;
+}
+
+.sa-wa__agent-state {
+	display: none;
+	opacity: 0.6;
+}
+
+.sa-wa__agent--offline {
+	.sa-wa__agent-avatar {
+		filter: grayscale(1);
+		opacity: 0.7;
+	}
+
+	.sa-wa__agent-role {
+		display: none;
+	}
+
+	.sa-wa__agent-state {
+		display: block;
+	}
+}
+
+.sa-wa img.sa-wa__agent-avatar {
+	inline-size: 40px;
+	block-size: 40px;
+}
+
+.sa-wa__agent-text {
+	gap: 2px;
+}
+
+.sa-wa__agent-name {
+	font-size: 14px;
+}
+
+.sa-wa__agent-role {
+	opacity: 0.65;
+}
+
+.sa-wa__agent-icon {
+	color: var(--sa-wa-cta-bg);
+}
+
+/**
+ * Offline state.
+ *
+ * WhatsApp is never taken away — a message left after hours simply waits in the
+ * merchant's inbox, which beats asking the visitor to change channel. Only the
+ * label changes, and the alternative link is a quiet secondary line beneath it.
+ *
+ * Every variant is rendered by PHP and CSS picks one, so the state can flip on a
+ * cached page without a single href or string being rewritten.
+ */
+.sa-wa__cta-label--offline,
+.sa-wa__offline-note {
+	display: none;
+}
+
+.sa-wa__offline-note,
+.sa-wa a.sa-wa__alt-link {
+	color: var(--sa-wa-bubble-color);
+	font-size: 13px;
+	line-height: 1.4;
+	opacity: 0.75;
+}
+
+.sa-wa__offline-note {
+	margin: 0 0 10px;
+	padding-inline: 2px;
+}
+
+.sa-wa a.sa-wa__alt-link {
+	display: none;
+	margin-block-start: 10px;
+	text-align: center;
+	text-decoration: underline;
+	transition: opacity 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--sa-wa-bubble-color);
+		opacity: 1;
+	}
+}
+
+.sa-wa--offline {
+	.sa-wa__cta-label {
+		display: none;
+	}
+
+	.sa-wa__cta-label--offline,
+	.sa-wa__offline-note {
+		display: block;
+	}
+
+	a.sa-wa__alt-link {
+		display: block;
+	}
+}
+
+/**
+ * Tooltip — placed on the side away from the screen edge, so it can never be
+ * pushed off-screen. That is why there is no direction control.
+ */
+.sa-wa__tooltip {
+	position: absolute;
+	inset-block-end: calc((var(--sa-wa-btn-size) - 2em) / 2);
+	padding: var(--sa-wa-tooltip-padding);
+	border-radius: var(--sa-wa-tooltip-radius);
+	background-color: var(--sa-wa-tooltip-bg);
+	color: var(--sa-wa-tooltip-color);
+	font-size: 13px;
+	line-height: 1.3;
+	white-space: nowrap;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateX(0);
+	transition: opacity 0.2s ease, visibility 0.2s, transform 0.2s ease;
+	pointer-events: none;
+}
+
+.sa-wa-pos-end .sa-wa__tooltip {
+	inset-inline-end: calc(var(--sa-wa-btn-size) + 12px);
+}
+
+.sa-wa-pos-start .sa-wa__tooltip {
+	inset-inline-start: calc(var(--sa-wa-btn-size) + 12px);
+}
+
+/**
+ * ONE rule, deliberately — two rules racing on specificity is what broke this.
+ *
+ * `.sa-wa:hover .sa-wa__tooltip` (0,3,0) outranked `.sa-wa--open .sa-wa__tooltip`
+ * (0,2,0), so the tooltip stayed visible with the card open. Worse, `.sa-wa:hover`
+ * is the whole widget, so hovering the card body counted as hovering the button.
+ *
+ * Keying off the toggle itself fixes the target, and folding the open state into
+ * `:not()` means there is no second rule to lose a specificity fight.
+ */
+.sa-wa:not(.sa-wa--open) a.sa-wa__toggle:hover + .sa-wa__tooltip,
+.sa-wa:not(.sa-wa--open) a.sa-wa__toggle:focus-visible + .sa-wa__tooltip {
+	opacity: 1;
+	visibility: visible;
+}
+
+/**
+ * Editor canvas.
+ *
+ * The button STAYS fixed while editing, because a floating widget rendered inline
+ * lies about where it will land and eats a row of layout. What a fixed root does
+ * cost is a zero-height wrapper that cannot be clicked, so PHP prints a chip in
+ * the flow beside it — the widget stays selectable and its place in the document
+ * stays visible, while the preview tells the truth.
+ *
+ * The chip is emitted only when `sky_addons_editor_mode()` is true, so none of
+ * this reaches the front end.
+ */
+/* Editor-only: PHP adds this class solely when sky_addons_editor_mode() is true. */
+.sa-wa--editor-hidden {
+	display: none;
+}
+
+.sa-wa-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border: 1px dashed currentColor;
+	border-radius: 999px;
+	color: #25d366;
+	font-size: 12px;
+	line-height: 1.4;
+	opacity: 0.9;
+}
+
+.sa-wa-chip::before {
+	content: "";
+	inline-size: 8px;
+	block-size: 8px;
+	border-radius: 50%;
+	background-color: currentColor;
+}
+
+/**
+ * Editor-only notices. Never rendered on the front end.
+ */
+.sa-wa__notice {
+	padding: 14px 16px;
+	border-radius: 8px;
+	background-color: #fdf3d8;
+	color: #7a5b13;
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	/**
+	 * The typing indicator is REMOVED here, not merely stilled.
+	 *
+	 * It is revealed by `--open` and the only thing that ever takes it away is the
+	 * fade-out animation. Setting `animation: none` would therefore leave three
+	 * frozen dots parked above the greeting forever — the visitors who asked for
+	 * less motion would be the only ones to see a broken card. Bouncing dots are
+	 * the motion they opted out of anyway, so the whole element goes.
+	 */
+	.sa-wa--open .sa-wa__typing {
+		display: none;
+	}
+
+	.sa-wa__pulse,
+	.sa-wa--open .sa-wa__typing + .sa-wa__bubble {
+		animation: none;
+	}
+
+	.sa-wa a.sa-wa__toggle:hover {
+		transform: none;
+	}
+}

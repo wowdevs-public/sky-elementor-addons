@@ -875,6 +875,11 @@ class Post_Comments extends Widget_Base {
 		if ( 'custom' === $source_type ) {
 			$post_id = isset( $settings['source_custom'] ) ? (int) $settings['source_custom'] : 0;
 			if ( $post_id ) {
+				// The ID comes from widget settings: only a post the viewer may read.
+				if ( ! sky_addons_can_render_template( $post_id ) ) {
+					return;
+				}
+
 				global $post;
 				$post = get_post( $post_id );
 				setup_postdata( $post );
@@ -885,7 +890,10 @@ class Post_Comments extends Widget_Base {
 		echo '<div class="sa-post-comments">';
 
 		if ( comments_open() || get_comments_number() ) {
+			// Visitors write the names and comments. Encode [ ] so do_shortcode() cannot run them.
+			ob_start();
 			comments_template();
+			echo sky_addons_neutralize_shortcodes( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- comment template HTML, only brackets are encoded.
 		} else {
 			echo '<p class="sa-no-comments">' . esc_html__( 'Comments are closed.', 'sky-elementor-addons' ) . '</p>';
 		}

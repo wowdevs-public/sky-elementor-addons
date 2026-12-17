@@ -315,17 +315,15 @@ class Module extends Module_Base {
 				]
 			);
 
-			$sa_reveal_fx_selector = ( sky_addons_init_pro() === true || sky_addons_editor_mode() === true ) ? true : false;
-
 			$widget->add_control(
 				'sa_reveal_fx_selector',
 				[
-					'label'              => esc_html__( 'CSS Selector', 'sky-elementor-addons' ) . sky_addons_control_indicator_pro(),
+					'label'              => esc_html__( 'CSS Selector', 'sky-elementor-addons' ),
 					'description'        => esc_html__( 'CSS selector for the inner elements to animate individually (e.g. .post-item, .sa-card). Each matched element gets its own reveal animation.', 'sky-elementor-addons' ),
 					'type'               => Controls_Manager::TEXT,
 					'ai'                 => [ 'active' => false ],
 					'render_type'        => 'none',
-					'frontend_available' => $sa_reveal_fx_selector,
+					'frontend_available' => true,
 					'condition'          => [
 						'sa_reveal_fx_enable'      => 'yes',
 						'sa_reveal_fx_select_type' => 'custom',
@@ -357,8 +355,7 @@ class Module extends Module_Base {
 	public function widget_reveal_fx_before_render( $widget ) {
 			$settings = $widget->get_settings_for_display();
 		if ( isset( $settings['sa_reveal_fx_enable'] ) && 'yes' === $settings['sa_reveal_fx_enable'] ) {
-				wp_enqueue_script( 'anime' );
-				wp_enqueue_script( 'revealFx' );
+				wp_enqueue_script( 'sky-addons-anime' );
 				wp_enqueue_script( 'sa-reveal-effects' );
 		}
 	}

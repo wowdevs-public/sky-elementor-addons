@@ -1,0 +1,66 @@
+body .sky-social-icons {
+  flex-wrap: wrap;
+
+  .sa-social-icon {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px;
+    transition: all .4s;
+    gap: 5px;
+
+    font-size: var(--icon-size, 20px);
+    line-height: var(--icon-size, 20px);
+    color: #fff;
+    border-radius: 4px;
+
+    i {
+      width: 1em;
+      height: 1em;
+      position: relative;
+      display: block;
+    }
+
+    i:before,
+    svg:before {
+      position: absolute;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+      transform: translateX(-50%);
+    }
+
+    &:hover {
+      color: #ddd;
+    }
+  }
+
+  .sa-social-label {
+    margin-inline-start: 5px;
+    width: auto;
+    height: 100%;
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .sa-social-icon-separator {
+    margin-inline-end: 5px;
+
+    &:last-child {
+      display: none;
+    }
+
+    &.sa-default {
+      width: 1px;
+      height: 1em;
+      background: #000;
+    }
+  }
+
+  .sa-social-icon {
+    svg {
+      width: 1em;
+      height: 1em;
+      fill: currentColor;
+    }
+  }
+}

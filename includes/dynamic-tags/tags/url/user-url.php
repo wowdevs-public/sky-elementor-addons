@@ -78,7 +78,8 @@ class Dynamic_Tag_User_URL extends Data_Tag {
 				$url = $user->user_url;
 				break;
 			case 'email':
-				$url = 'mailto:' . $user->user_email;
+				// Private: only for a viewer allowed to see this user's email.
+				$url = $this->can_show_private_user_data( $user_id ) ? 'mailto:' . $user->user_email : '';
 				break;
 			case 'feed':
 				$url = get_author_feed_link( $user_id );

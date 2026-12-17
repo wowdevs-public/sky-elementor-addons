@@ -1,0 +1,91 @@
+
+.sa-sapling-carousel {
+
+    .swiper-slide {
+        // height: auto;
+        height: initial;
+    }
+
+    .sa-post-item {
+        position: relative;
+        grid-gap: 32px;
+    }
+
+    .sa-post-img-wrapper {
+        position: relative;
+        min-width: 100%;
+        max-width: 100%;
+    }
+
+    .sa-post-content-wrapper {
+        flex: 1;
+    }
+
+    .sa-post-title {
+        flex: 1;
+        color: #181b31;
+        font-size: 24px;
+        line-height: 1.2em;
+    }
+
+    .sa-post-category {
+        font-size: 11px;
+
+        a {
+            color: #000000;
+            background-color: #e8ecef;
+            padding: 10px 18px;
+            transition: all .3s;
+            border-radius: 16px;
+            line-height: 1;
+            font-weight: 500;
+        }
+    }
+
+    .sa-post-meta {
+        grid-gap: 16px;
+        flex-wrap: wrap;
+
+        a {
+            &:hover span {
+                color: #E0528D;
+            }
+        }
+    }
+
+    .sa-post-meta .sa-icon-wrap,
+    .sa-post-meta span {
+        font-size: var(--sa-post-meta-size, 12px);
+        color: var(--sa-post-meta-color, #8c8c8c);
+    }
+
+}
+
+// The `grid-template-columns` rules that used to live here were dead: `.sa-sapling-carousel`
+// is never `display: grid` — column count comes from Swiper's `slidesPerView`, fed by the
+// Columns control's breakpoint config, not from CSS. Leftover from a pre-Swiper layout.
+@media only screen and (max-device-width: 1024px) {
+    .sa-sapling-carousel {
+        .sa-post-title {
+            font-size: 22px;
+        }
+
+        .sa-post-meta {
+            grid-gap: 2px;
+        }
+    }
+}
+
+
+// play button
+.sa-sapling-carousel {
+    .sa-post-play-button-wrapper {
+        z-index: 1;
+    }
+
+    .sa-post-play-button {
+        font-size: 14px;
+    }
+}
+
+// end play button

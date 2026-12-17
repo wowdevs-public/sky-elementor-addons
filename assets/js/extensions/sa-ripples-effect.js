@@ -85,8 +85,9 @@
       run: function () {
         var options = this.getDefaultSettings(),
           elementID = this.getID(),
-          elementContainer = $('.elementor-element-' + elementID),
-          element = $('.elementor-element-' + elementID);
+          // Use the handler's own element, never a selector built from the saved ID.
+          elementContainer = this.$element,
+          element = this.$element;
 
         if (this.settings('enable') !== 'yes') {
           return;
@@ -97,7 +98,7 @@
         }
 
         if ($(this.$element).hasClass('elementor-column')) {
-          elementContainer = $('.elementor-element-' + elementID).find('.elementor-column-wrap');
+          elementContainer = this.$element.find('.elementor-column-wrap');
           element = elementContainer;
           elementContainer.css({ 'position': 'relative' });
         }

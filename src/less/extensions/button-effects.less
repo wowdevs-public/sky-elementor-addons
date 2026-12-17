@@ -1,0 +1,401 @@
+/**
+ * Button Effects — extension for Elementor's core Button widget.
+ *
+ * Every option arrives as a class on the widget wrapper (prefix_class) or a CSS custom
+ * property (control selectors), so nothing here depends on PHP-rendered markup — the core
+ * Button renders from a JS template in the editor.
+ *
+ * Layer budget on the core Button markup:
+ *   .elementor-button::before                  -> effect layer A
+ *   .elementor-button-content-wrapper::before  -> effect layer B (positions against the
+ *                                                 button, the wrapper is not positioned)
+ *   .elementor-button::after                   -> halo ring
+ *
+ * No effect uses `overflow: hidden` on the button, so the ring is never clipped. Fills are
+ * animated background images rather than transformed boxes, which is why nothing overflows.
+ */
+
+@sa-btnfx-dur: var(--sa-btnfx-dur, .4s);
+@sa-btnfx-c1: var(--sa-btnfx-c1, currentColor);
+@sa-btnfx-ring-c: var(--sa-btnfx-ring-c, var(--sa-btnfx-c1, currentColor));
+@sa-btnfx-line: var(--sa-btnfx-line, 2px);
+
+@property --sa-btnfx-a {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+/* Registered so it can interpolate — an unregistered custom property cannot be transitioned. */
+@property --sa-btnfx-arc {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 360deg;
+}
+
+@keyframes sa-btnfx-orbit {
+	to {
+		--sa-btnfx-a: 360deg;
+	}
+}
+
+/* rtl:ignore — see the Diagonal Sweep note; these are inside the negative track too. */
+/*rtl:ignore*/
+@keyframes sa-btnfx-shine {
+	from {
+		background-position: 100% 0;
+	}
+
+	to {
+		background-position: 0 0;
+	}
+}
+
+@keyframes sa-btnfx-swap {
+	0% {
+		transform: translateY(0);
+	}
+
+	49% {
+		transform: translateY(-115%);
+	}
+
+	50% {
+		transform: translateY(115%);
+	}
+
+	100% {
+		transform: translateY(0);
+	}
+}
+
+@keyframes sa-btnfx-glitch {
+
+	0%,
+	100% {
+		text-shadow: none;
+		transform: translateX(0);
+	}
+
+	25% {
+		text-shadow: -2px 0 @sa-btnfx-c1, 2px 0 currentColor;
+		transform: translateX(1px);
+	}
+
+	75% {
+		text-shadow: 2px 0 @sa-btnfx-c1, -2px 0 currentColor;
+		transform: translateX(-1px);
+	}
+}
+
+/* Base — stacking context so the layers sit above the button background, below its text. */
+.sa-btnfx-active .elementor-button {
+	position: relative;
+	z-index: 0;
+	isolation: isolate;
+}
+
+.sa-btnfx-active .elementor-button::before,
+.sa-btnfx-active .elementor-button-content-wrapper::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	box-sizing: border-box;
+	border-radius: inherit;
+	background-repeat: no-repeat;
+	pointer-events: none;
+	transition: background-size @sa-btnfx-dur ease, background-position @sa-btnfx-dur ease, clip-path @sa-btnfx-dur ease;
+}
+
+/* Layer B is only used by the two-part effects. */
+.sa-btnfx-active .elementor-button-content-wrapper::before {
+	content: none;
+}
+
+/* 1. Sweep Fill */
+.sa-btnfx--sweep .elementor-button::before {
+	background-image: linear-gradient(@sa-btnfx-c1, @sa-btnfx-c1);
+	background-position: left center;
+	background-size: 0 100%;
+}
+
+.sa-btnfx--sweep.sa-btnfx-dir--right .elementor-button::before {
+	background-position: right center;
+}
+
+.sa-btnfx--sweep.sa-btnfx-dir--top .elementor-button::before {
+	background-position: center top;
+	background-size: 100% 0;
+}
+
+.sa-btnfx--sweep.sa-btnfx-dir--bottom .elementor-button::before {
+	background-position: center bottom;
+	background-size: 100% 0;
+}
+
+/* Grows out of the middle in both directions; the shared hover rule takes it to 100%. */
+.sa-btnfx--sweep.sa-btnfx-dir--center .elementor-button::before {
+	background-position: center;
+}
+
+.sa-btnfx--sweep .elementor-button:hover::before,
+.sa-btnfx--sweep .elementor-button:focus-visible::before {
+	background-size: 100% 100%;
+}
+
+/**
+ * 2. Diagonal Sweep
+ *
+ * With a background image wider than its box, a percentage position resolves against a
+ * NEGATIVE track: offset = P x (100% - 260%). So 0% parks the image's transparent left edge in
+ * view and 100% brings the coloured right edge in — anything outside 0-100% pushes the fill
+ * back into the button at rest.
+ *
+ * rtl:ignore — mirroring only these two values would swap the rest state with the hover state
+ * and leave RTL buttons pre-filled. The diagonal runs the same way in both directions.
+ */
+/*rtl:ignore*/
+.sa-btnfx--skew .elementor-button::before {
+	background-image: linear-gradient(115deg, transparent 0 42%, @sa-btnfx-c1 42% 100%);
+	background-position: 0 0;
+	background-size: 260% 100%;
+}
+
+/*rtl:ignore*/
+.sa-btnfx--skew .elementor-button:hover::before,
+.sa-btnfx--skew .elementor-button:focus-visible::before {
+	background-position: 100% 0;
+}
+
+/**
+ * 3. Split Fill — both halves close in on the text.
+ *
+ * Layer B lives on the content wrapper, and `border-radius: inherit` inherits from its PARENT,
+ * not from the button. Core styles the wrapper with display/gap only, so layer B computed a
+ * radius of 0 and the lower half painted square corners outside a rounded button — nothing
+ * clips it, by design. Passing the radius down the wrapper fixes it with no new property.
+ */
+.sa-btnfx--split .elementor-button-content-wrapper {
+	border-radius: inherit;
+}
+
+.sa-btnfx--split .elementor-button::before,
+.sa-btnfx--split .elementor-button-content-wrapper::before {
+	content: "";
+	background-image: linear-gradient(@sa-btnfx-c1, @sa-btnfx-c1);
+	background-position: center top;
+	background-size: 100% 0;
+}
+
+.sa-btnfx--split .elementor-button-content-wrapper::before {
+	background-position: center bottom;
+}
+
+.sa-btnfx--split .elementor-button:hover::before,
+.sa-btnfx--split .elementor-button:focus-visible::before,
+.sa-btnfx--split .elementor-button:hover .elementor-button-content-wrapper::before,
+.sa-btnfx--split .elementor-button:focus-visible .elementor-button-content-wrapper::before {
+	background-size: 100% 51%;
+}
+
+/* 4. Border Draw — clip-path wipe, so the radius never distorts. */
+.sa-btnfx--border .elementor-button::before {
+	border: @sa-btnfx-line solid @sa-btnfx-c1;
+	clip-path: inset(0 100% 0 0);
+}
+
+.sa-btnfx--border .elementor-button:hover::before,
+.sa-btnfx--border .elementor-button:focus-visible::before {
+	clip-path: inset(0);
+}
+
+/* 5. Shine Pass — one pass per hover, then it leaves. */
+/*rtl:ignore*/
+.sa-btnfx--shine .elementor-button::before {
+	background-image: linear-gradient(100deg, transparent 25%, @sa-btnfx-c1 50%, transparent 75%);
+	background-position: 100% 0;
+	background-size: 250% 100%;
+}
+
+.sa-btnfx--shine .elementor-button:hover::before,
+.sa-btnfx--shine .elementor-button:focus-visible::before {
+	animation: sa-btnfx-shine @sa-btnfx-dur ease;
+}
+
+/* 6. Radial Reveal */
+.sa-btnfx--radial .elementor-button::before {
+	background-image: radial-gradient(circle at center, @sa-btnfx-c1 0 100%);
+	background-position: center;
+	background-size: 0 0;
+}
+
+.sa-btnfx--radial .elementor-button:hover::before,
+.sa-btnfx--radial .elementor-button:focus-visible::before {
+	background-size: 300% 300%;
+}
+
+/**
+ * 7. Underline Grow — rtlcss flips the origin for RTL.
+ *
+ * Direction reads as the growth origin here (left / right / center); From Top additionally moves
+ * the line to the top edge. From Bottom is the default, so it needs no rule.
+ */
+.sa-btnfx--underline .elementor-button::before {
+	background-image: linear-gradient(@sa-btnfx-c1, @sa-btnfx-c1);
+	background-position: left bottom;
+	background-size: 0 @sa-btnfx-line;
+}
+
+.sa-btnfx--underline.sa-btnfx-dir--right .elementor-button::before {
+	background-position: right bottom;
+}
+
+.sa-btnfx--underline.sa-btnfx-dir--center .elementor-button::before {
+	background-position: center bottom;
+}
+
+.sa-btnfx--underline.sa-btnfx-dir--top .elementor-button::before {
+	background-position: left top;
+}
+
+.sa-btnfx--underline .elementor-button:hover::before,
+.sa-btnfx--underline .elementor-button:focus-visible::before {
+	background-size: 100% @sa-btnfx-line;
+}
+
+/* 8. Text Swap — one element, no duplicated text: it exits up and re-enters from below. */
+.sa-btnfx--swap .elementor-button-content-wrapper {
+	overflow: hidden;
+}
+
+.sa-btnfx--swap .elementor-button-text {
+	display: inline-block;
+}
+
+.sa-btnfx--swap .elementor-button:hover .elementor-button-text,
+.sa-btnfx--swap .elementor-button:focus-visible .elementor-button-text {
+	animation: sa-btnfx-swap @sa-btnfx-dur ease;
+}
+
+/* 9. Glitch */
+.sa-btnfx--glitch .elementor-button-text {
+	display: inline-block;
+}
+
+/* Two iterations, so each runs half the slider value — total runtime matches every other effect. */
+.sa-btnfx--glitch .elementor-button:hover .elementor-button-text,
+.sa-btnfx--glitch .elementor-button:focus-visible .elementor-button-text {
+	animation: sa-btnfx-glitch calc(@sa-btnfx-dur / 2) steps(2, end) 2;
+}
+
+/* 10. Icon Reveal — needs an icon on the button. */
+.sa-btnfx--icon .elementor-button-icon {
+	max-width: 0;
+	opacity: 0;
+	overflow: hidden;
+	transform: translateX(-.35em);
+	transition: max-width @sa-btnfx-dur ease, opacity @sa-btnfx-dur ease, transform @sa-btnfx-dur ease;
+}
+
+.sa-btnfx--icon .elementor-button:hover .elementor-button-icon,
+.sa-btnfx--icon .elementor-button:focus-visible .elementor-button-icon {
+	max-width: 2em;
+	opacity: 1;
+	transform: translateX(0);
+}
+
+/**
+ * Halo ring — one masked pseudo for all three shapes; the two mask layers are deliberately
+ * written with different colours so a minifier cannot collapse them into one.
+ */
+.sa-btnfx-ring-on .elementor-button::after {
+	content: "";
+	position: absolute;
+	inset: calc(-1 * var(--sa-btnfx-ring-gap, 6px));
+	z-index: -1;
+	box-sizing: border-box;
+	border-radius: inherit;
+	padding: var(--sa-btnfx-ring-w, 1px);
+	/* One token every shape paints with, so the hover colour needs a single swap rule. */
+	--sa-btnfx-ring-cur: @sa-btnfx-ring-c;
+	background: var(--sa-btnfx-ring-cur);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#000 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+	transition: opacity @sa-btnfx-dur ease, transform @sa-btnfx-dur ease;
+}
+
+.sa-btnfx-ring-on .elementor-button:hover::after,
+.sa-btnfx-ring-on .elementor-button:focus-visible::after {
+	--sa-btnfx-ring-cur: var(--sa-btnfx-ring-ch, @sa-btnfx-ring-c);
+}
+
+.sa-btnfx-ring--notched .elementor-button::after {
+	background: conic-gradient(from 190deg, var(--sa-btnfx-ring-cur) 0 340deg, transparent 340deg);
+}
+
+/**
+ * The arc holds full colour across 70%-95% rather than peaking at a single stop — a 1px ring
+ * made of a soft gradient reads as no ring at all.
+ * Without @property support the angle cannot animate and this settles as a static arc.
+ */
+.sa-btnfx-ring--orbit .elementor-button::after {
+	background: conic-gradient(from var(--sa-btnfx-a), transparent 0 55%, var(--sa-btnfx-ring-cur) 70% 95%, transparent 100%);
+	animation: sa-btnfx-orbit 3s linear infinite;
+}
+
+/**
+ * Retract — a full ring at rest that shrinks into a notch at top centre, over a static track.
+ *
+ * The same registered angle sets both the arc length and the `from` offset (half of it,
+ * negated), which is what keeps the leftover notch centred at the top instead of drifting
+ * clockwise as it shortens. Two background layers: the arc paints over the track, so the track
+ * only shows where the arc has retreated. Track = Ring Color, arc = Ring Color (Hover) — set
+ * both, or the arc is the same colour as the track and the retraction is invisible.
+ *
+ * Without @property the angle cannot interpolate and the ring simply stays whole.
+ */
+.sa-btnfx-ring-state--retract .elementor-button::after {
+	--sa-btnfx-arc: 360deg;
+	background:
+		conic-gradient(from calc(var(--sa-btnfx-arc) * -0.5), var(--sa-btnfx-ring-cur) 0 var(--sa-btnfx-arc), transparent 0),
+		linear-gradient(@sa-btnfx-ring-c, @sa-btnfx-ring-c);
+	transition: --sa-btnfx-arc @sa-btnfx-dur ease, opacity @sa-btnfx-dur ease;
+}
+
+/**
+ * The arc falls back to the effect colour, not the ring colour, so retract is visible the moment
+ * it is selected — matching the track would hide the notch and read as a dead option.
+ */
+.sa-btnfx-ring-state--retract .elementor-button:hover::after,
+.sa-btnfx-ring-state--retract .elementor-button:focus-visible::after {
+	--sa-btnfx-arc: 24deg;
+	--sa-btnfx-ring-cur: var(--sa-btnfx-ring-ch, var(--sa-btnfx-c1, currentColor));
+}
+
+.sa-btnfx-ring-state--hover .elementor-button::after {
+	opacity: 0;
+	transform: scale(.92);
+}
+
+.sa-btnfx-ring-state--hover .elementor-button:hover::after,
+.sa-btnfx-ring-state--hover .elementor-button:focus-visible::after {
+	opacity: 1;
+	transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.sa-btnfx-active .elementor-button,
+	.sa-btnfx-active .elementor-button::before,
+	.sa-btnfx-active .elementor-button::after,
+	.sa-btnfx-active .elementor-button-text,
+	.sa-btnfx-active .elementor-button-icon,
+	.sa-btnfx-active .elementor-button-content-wrapper::before {
+		transition-duration: .01ms !important;
+		animation: none !important;
+	}
+}

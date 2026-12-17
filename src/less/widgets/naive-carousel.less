@@ -1,0 +1,157 @@
+@import url(../utils/variables.less);
+
+.sa-naive-carousel {
+     .swiper {
+         width: 100%;
+         height: auto;
+     }
+    .sa-post-item {
+        grid-gap: 36px;
+
+        >div {
+            width: 50%;
+        }
+    }
+
+    .sa-post-category {
+        left: 15px;
+        top: 15px;
+        font-size: 12px;
+        font-weight: 700;
+
+        a {
+            border: 1px solid var(--e-global-color-secondary, @color-secondary);
+            padding: 7px 12px;
+            color: #fff;
+            background: var(--e-global-color-secondary, @color-secondary);
+        }
+    }
+
+    .sa-post-title {
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .sa-post-text {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.5em;
+        letter-spacing: 0.01em;
+
+        p {
+            margin-bottom: 1.5em;
+        }
+    }
+
+    .sa-post-img-wrapper {
+        .sa-post-img {
+            border-radius: 0.25rem;
+        }
+    }
+
+    .sa-post-meta {
+        grid-gap: 16px;
+        flex-wrap: wrap;
+
+        a {
+            &:hover span {
+                color: #E0528D;
+            }
+        }
+    }
+
+    .sa-post-meta .sa-icon-wrap,
+    .sa-post-meta span {
+        font-size: var(--sa-post-meta-size, 12px);
+        color: var(--sa-post-meta-color, #8c8c8c);
+    }
+
+    .sa-general-button {
+        color: #000;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid #c3c3c3;
+        &:hover{
+            border-color: #000;
+        }
+    }
+
+}
+
+
+@media (max-width: 1023px) {
+    .sa-naive-carousel {
+        // The gap lives on `.sa-post-item`, not on the wrapper — this used to sit on
+        // `.sa-naive-carousel`, which is `display: block` at this width, so the tablet
+        // gap never applied and items stayed at the desktop 36px.
+        .sa-post-item {
+            grid-gap: 18px;
+        }
+
+        .sa-post-category {
+            font-size: 10px;
+        }
+
+        .sa-post-title {
+            font-size: 28px;
+        }
+
+        .sa-post-text {
+            font-size: 16px;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .sa-naive-carousel {
+        display: grid;
+
+        .sa-post-item {
+            grid-gap: 24px;
+            flex-direction: column;
+            // Mobile-only breathing room once the item stacks. Deliberately NOT mirrored
+            // into the Padding control as a mobile_default: a materialised breakpoint value
+            // overrides the desktop one the user did set, so a customised 40px would
+            // silently collapse to this on phones. Desktop padding is genuinely 0 here, so
+            // the panel already tells the truth where it matters, and any value set in the
+            // control outranks this rule (0,4,0 un-media-queried vs 0,2,0) at every width.
+            padding: 10px;
+
+            >div {
+                width: 100%;
+            }
+        }
+    }
+}
+
+.sa-naive-carousel-layout_1 {
+    .sa-post-item {
+        flex-direction: column;
+
+        .sa-post-img-wrapper,
+        .sa-post-img-parent,
+        .sa-post-content-wrapper {
+            width: 100%;
+        }
+    }
+
+    .sa-post-title {
+        font-size: 22px;
+    }
+}
+
+.sa-naive-carousel-layout_2 {
+    .sa-post-item {
+        flex-direction: column-reverse;
+
+        .sa-post-img-wrapper,
+        .sa-post-img-parent,
+        .sa-post-content-wrapper {
+            width: 100%;
+        }
+    }
+
+    .sa-post-title {
+        font-size: 22px;
+    }
+}

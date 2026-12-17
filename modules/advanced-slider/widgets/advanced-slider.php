@@ -2812,7 +2812,8 @@ class Advanced_Slider extends Widget_Base {
 			return [];
 		}
 
-		if ( isset( $_GET['preview_id'] ) && isset( $_GET['preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		// preview_id comes from the URL: honour it only for someone allowed to edit that post.
+		if ( isset( $_GET['preview_id'] ) && isset( $_GET['preview'] ) && current_user_can( 'edit_post', absint( $_GET['preview_id'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$post_id = absint( $_GET['preview_id'] ); // phpcs:ignore WordPress.Security.NonceVerification
 		} else {
 			$post_id   = get_the_ID();

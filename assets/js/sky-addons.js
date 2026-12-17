@@ -35,7 +35,7 @@ var widgetAdvancedAccordion = function ($scope, $) {
         duration:     $settings.duration,
         showMultiple: $settings.showMultiple,
         collapse:     $settings.collapse,
-        elementClass: 'sa-ac-item',
+        itemClass:    'sa-ac-item',
         triggerClass: 'sa-ac-trigger',
         panelClass:   'sa-ac-panel',
         activeClass:  'is-active',
@@ -319,7 +319,8 @@ var widgetAnimatedHeading = function ($scope, $) {
             // escaped markup so a title like <img onerror> renders as text, not HTML.
             var $morph = $('#' + selector);
             $morph.text($morph.html());
-            $morph.Morphext($settings);
+            // loop 0 = never stop, activeClass keeps its default `active` class off the page.
+            $morph.Morphext($.extend({ loop: 0, activeClass: 'sa-morphext-active' }, $settings));
         } else if ('highlight' === style) {
             saHighlight('#' + selector, $settings);
         } else if ('glitch' === style) {
@@ -1501,7 +1502,12 @@ var widgetGlorySlider = function ($scope, $) {
                 var duration = $settings.entryAnimationDuration || 800;
                 var ease = $settings.smoothingEase || 'ease-out';
                 var keyframeStyle = '@keyframes sa-ic-fade-in { from { opacity: 0; } to { opacity: 1; } }';
-                $('<style id="sa-ic-anim-' + $settings.id + '">' + keyframeStyle + '</style>').appendTo('head');
+                // Build the <style> as a node: $settings.id holds the editor-saved element id,
+                // so it must never be concatenated into an HTML string.
+                var styleEl = document.createElement('style');
+                styleEl.id = 'sa-ic-anim-' + $settings.id;
+                styleEl.textContent = keyframeStyle;
+                document.head.appendChild(styleEl);
                 $(element).find('.icv__control').css('animation', 'sa-ic-fade-in ' + duration + 'ms ' + ease + ' forwards');
             }
         });
@@ -1599,6 +1605,298 @@ var widgetGlorySlider = function ($scope, $) {
     jQuery(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction('frontend/element_ready/sky-logo-grid.default', widgetLogoGrid);
     });
+
+}(jQuery, window.elementorFrontend));
+
+;(function ($, elementor) {
+	'use strict';
+
+	// This widget uses the global carousel handler. `widgetGlobalCarousel` is a top-level
+	// global in the free plugin's base.js (handle `sky-addons-base`), which every per-module
+	// pro handle and the pro editor bundle already depend on. The wrapper prints
+	// `sa-swiper-global-carousel`, which is what that handler looks for.
+	jQuery(window).on('elementor/frontend/init', function () {
+		elementorFrontend.hooks.addAction('frontend/element_ready/sky-loop-carousel.default', widgetGlobalCarousel);
+	});
+
+}(jQuery, window.elementorFrontend));
+
+;(function ($, elementor) {
+	'use strict';
+
+	function parsePageFromHref(href) {
+		if (!href) {
+			return 1;
+		}
+
+		var match = href.match(/\/page\/(\d+)(?:\/|$|\?|#)/) || href.match(/[?&](?:paged|page)=(\d+)/);
+		var page  = match ? parseInt(match[1], 10) : 1;
+
+		return page > 0 ? page : 1;
+	}
+
+	// Slugs of non-Latin terms are stored percent-encoded; the URL should hold the readable text.
+	function decodeSlug(slug) {
+		try {
+			return decodeURIComponent(slug || '');
+		} catch (e) {
+			return slug || '';
+		}
+	}
+
+	var widgetLoopGrid = function ($scope, $) {
+		var $filter = $scope.find('.sa-loop-grid-filter').first();
+		var $grid   = $scope.find('.sa-loop-grid').first();
+
+		if (!$filter.length || !$grid.length) {
+			return;
+		}
+
+		var elementId = $scope.data('id');
+		var $toggle   = $filter.children('.sa-loop-grid-filter-toggle');
+
+		// ── Visible limit (per device via the --sa-lgf-limit CSS var) ─────────
+		function readLimit() {
+			var value = parseInt(window.getComputedStyle($filter[0]).getPropertyValue('--sa-lgf-limit'), 10);
+			return value > 0 ? value : 0;
+		}
+
+		function updateToggleText() {
+			if (!$toggle.length) {
+				return;
+			}
+
+			var expanded = $filter.hasClass('is-expanded');
+			var hidden   = $filter.children('.sa-loop-grid-filter-item.sa-is-collapsed').length;
+			var text     = expanded
+				? ($toggle.attr('data-less') || '')
+				: ($toggle.attr('data-more') || '').split('{count}').join(String(hidden));
+
+			$toggle.attr('aria-expanded', expanded ? 'true' : 'false').text(text);
+		}
+
+		function applyLimit() {
+			var limit  = readLimit();
+			var hidden = 0;
+
+			// "All" (data-term 0) and the active tab never collapse.
+			$filter.children('.sa-loop-grid-filter-item').not('[data-term="0"]').each(function (index) {
+				var collapse = limit > 0 && index >= limit && !$(this).hasClass('is-active');
+				$(this).toggleClass('sa-is-collapsed', collapse);
+				hidden += collapse ? 1 : 0;
+			});
+
+			$toggle.toggleClass('sa-is-hidden', 0 === hidden);
+			updateToggleText();
+		}
+
+		function toggleMore() {
+			$filter.toggleClass('is-expanded');
+			updateToggleText();
+		}
+
+		$filter
+			.off('.saLoopGridToggle')
+			.on('click.saLoopGridToggle', '.sa-loop-grid-filter-toggle', toggleMore)
+			.on('keydown.saLoopGridToggle', '.sa-loop-grid-filter-toggle', function (e) {
+				if ('Enter' === e.key || ' ' === e.key) {
+					e.preventDefault();
+					toggleMore();
+				}
+			});
+
+		var resizeTimer = null;
+		var resizeNs    = 'resize.saLoopGrid' + elementId;
+
+		$(window).off(resizeNs).on(resizeNs, function () {
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(applyLimit, 150);
+		});
+
+		applyLimit();
+
+		if (window.elementorFrontend && elementorFrontend.isEditMode()) {
+			return;
+		}
+
+		// ── AJAX filtering ────────────────────────────────────────────────────
+		var settings = $filter.data('settings');
+		var postId   = $scope.closest('[data-elementor-id]').data('elementor-id');
+
+		if (!settings || !settings.ajaxUrl || !postId || !elementId) {
+			return;
+		}
+
+		var urlKey      = settings.urlKey || '';
+		var defaultTerm = parseInt(settings.defaultTerm, 10) || 0;
+		var $initial    = $filter.children('.sa-loop-grid-filter-item.is-active').first();
+		var activeTerm  = $initial.length ? (parseInt($initial.attr('data-term'), 10) || 0) : 0;
+		var currentXhr  = null;
+		// Own pagination only: a Loop Grid inside the loop template prints its own list.
+		var paginationSel = '.sa-post-pagination[data-widget-id="' + elementId + '"]';
+
+		function setActiveButton($btn) {
+			$filter.children('.sa-loop-grid-filter-item').removeClass('is-active').attr('aria-pressed', 'false');
+			$btn.addClass('is-active').attr('aria-pressed', 'true');
+			applyLimit();
+		}
+
+		function findTab(termId) {
+			return $filter.children('.sa-loop-grid-filter-item').filter(function () {
+				return (parseInt($(this).attr('data-term'), 10) || 0) === termId;
+			}).first();
+		}
+
+		// Compare values, never build a selector from URL text.
+		function findTabBySlug(slug) {
+			return $filter.children('.sa-loop-grid-filter-item').filter(function () {
+				return decodeSlug($(this).attr('data-slug')) === slug;
+			}).first();
+		}
+
+		function pushUrl($btn) {
+			if (!urlKey || !window.history || !window.history.pushState || !window.URL) {
+				return;
+			}
+
+			var termId = parseInt($btn.attr('data-term'), 10) || 0;
+			var url    = new URL(window.location.href);
+
+			if (termId === defaultTerm) {
+				url.searchParams.delete(urlKey);
+			} else {
+				// "All" while a Default Tab exists → empty value.
+				url.searchParams.set(urlKey, 0 === termId ? '' : decodeSlug($btn.attr('data-slug')));
+			}
+
+			window.history.pushState({ saLoopGrid: elementId }, '', url.toString());
+		}
+
+		function loadPage(termId, page, $prevBtn, prevTerm) {
+			if (currentXhr) {
+				currentXhr.abort();
+			}
+
+			$grid.addClass('is-loading').attr('aria-busy', 'true');
+
+			var xhr = $.ajax({
+				url: settings.ajaxUrl,
+				method: 'POST',
+				dataType: 'json',
+				data: {
+					action: 'sky_addons_loop_grid_filter',
+					post_id: postId,
+					element_id: elementId,
+					term_id: termId,
+					page: page
+				}
+			});
+
+			currentXhr = xhr;
+
+			function restore() {
+				if ($prevBtn && $prevBtn.length) {
+					activeTerm = prevTerm;
+					setActiveButton($prevBtn);
+				}
+			}
+
+			xhr.done(function (res) {
+				if (!res || !res.success || !res.data) {
+					restore();
+					return;
+				}
+
+				$grid.html(res.data.html || '');
+				$scope.find(paginationSel).remove();
+
+				if (res.data.pagination) {
+					$grid.after(res.data.pagination);
+				}
+
+				if (window.elementorFrontend && elementorFrontend.elementsHandler) {
+					$grid.find('.elementor-element').each(function () {
+						elementorFrontend.elementsHandler.runReadyTrigger($(this));
+					});
+				}
+
+				var rect = $filter[0].getBoundingClientRect();
+				if (rect.top < 0) {
+					$filter[0].scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}
+			}).fail(function (_jqXhr, status) {
+				if ('abort' !== status) {
+					restore();
+				}
+			}).always(function () {
+				if (currentXhr !== xhr) {
+					return;
+				}
+
+				currentXhr = null;
+				$grid.removeClass('is-loading').removeAttr('aria-busy');
+			});
+		}
+
+		function activateItem($btn, fromHistory) {
+			if (!$btn.length) {
+				return;
+			}
+
+			var termId = parseInt($btn.attr('data-term'), 10) || 0;
+
+			if (termId === activeTerm && $btn.hasClass('is-active')) {
+				return;
+			}
+
+			var $prevBtn = $filter.children('.sa-loop-grid-filter-item.is-active');
+			var prevTerm = activeTerm;
+
+			activeTerm = termId;
+			setActiveButton($btn);
+
+			if (!fromHistory) {
+				pushUrl($btn);
+			}
+
+			loadPage(termId, 1, $prevBtn, prevTerm);
+		}
+
+		$filter
+			.off('.saLoopGridFilter')
+			.on('click.saLoopGridFilter', '.sa-loop-grid-filter-item', function () {
+				activateItem($(this), false);
+			})
+			.on('keydown.saLoopGridFilter', '.sa-loop-grid-filter-item', function (e) {
+				if ('Enter' === e.key || ' ' === e.key) {
+					e.preventDefault();
+					activateItem($(this), false);
+				}
+			});
+
+		$scope
+			.off('click.saLoopGridFilter')
+			.on('click.saLoopGridFilter', paginationSel + ' a', function (e) {
+				e.preventDefault();
+				var page = parsePageFromHref($(this).attr('href'));
+				loadPage(activeTerm, page, null, activeTerm);
+			});
+
+		if (urlKey) {
+			var popNs = 'popstate.saLoopGrid' + elementId;
+
+			$(window).off(popNs).on(popNs, function () {
+				var value = new URL(window.location.href).searchParams.get(urlKey);
+				var $btn  = null === value ? findTab(defaultTerm) : findTabBySlug(value);
+
+				activateItem($btn.length ? $btn : findTab(defaultTerm), true);
+			});
+		}
+	};
+
+	jQuery(window).on('elementor/frontend/init', function () {
+		elementorFrontend.hooks.addAction('frontend/element_ready/sky-loop-grid.default', widgetLoopGrid);
+	});
 
 }(jQuery, window.elementorFrontend));
 
@@ -1857,6 +2155,368 @@ var widgetMateSlider = function ($scope, $) {
 
     jQuery(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction('frontend/element_ready/' + 'sky-naive-carousel.default', widgetGlobalCarousel);
+    });
+
+}(jQuery, window.elementorFrontend));
+
+;(function ($, elementor) {
+    'use strict';
+
+(function ($) {
+  // Not `bdkoderMenu`: that name is Pro's copy of this script, see widgetNavMenu.
+  $.fn.saNavMenu = function (options) {
+
+    //plugin's default options
+    var defaults = {
+      animationSpeed: 'fast', //slow, medium, fast
+    };
+
+    //Variables
+    var options = $.extend(defaults, options),
+      opt = options,
+      $animationSpeed = opt.animationSpeed,
+      $bdkoderMenu = $(this);
+
+    // Initilizing — scope to real submenus only, never template content uls
+    $bdkoderMenu.find('ul.sky-nav-menu-dropdown-nav').addClass("sub-menu");
+    $bdkoderMenu.find('ul.sky-nav-menu-dropdown-nav, .sky-nav-mega-menu-panel').siblings('a').append(`<span class="sa-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path>
+                          </svg></span>`);
+
+    // Line the panel up with the header's own container instead of with the nav.
+    // The nav is only as wide as the column the widget sits in — often a fraction
+    // of the header — so `full` can't produce a panel that matches the logo/menu
+    // row. The container that has to be matched is not a positioned ancestor, so
+    // its box is measured and applied inline. Outermost container wins, and its
+    // `.e-con-inner` is preferred, since that is the boxed content width.
+    function alignPanelToContainer($li, $panel) {
+      var $target = $li.parents('.e-con').last();
+
+      if ($target.length && $target.children('.e-con-inner').length) {
+        $target = $target.children('.e-con-inner').first();
+      }
+
+      if (!$target.length) {
+        $target = $li.closest('.sky-nav-menu-wrapper');
+      }
+
+      if (!$target.length) {
+        return;
+      }
+
+      var target = $target[0].getBoundingClientRect(),
+        origin = ($panel[0].offsetParent || $li[0]).getBoundingClientRect();
+
+      $panel.css({
+        left: Math.round(target.left - origin.left) + 'px',
+        width: Math.round(target.width) + 'px'
+      });
+    }
+
+    // A dropdown-layout panel hangs off its item's left edge, so a wide panel on a
+    // right-hand item overshoots the viewport. Measure once it is on screen and,
+    // if it does, flip it to hang off the item's right edge instead. Only the
+    // dropdown layout can overshoot — `center` and `full` position themselves.
+    function keepPanelOnScreen($li) {
+      var $panel = $li.children('.sky-nav-mega-menu-panel');
+
+      if (!$panel.length) {
+        return;
+      }
+
+      if ($li.hasClass('sky-mega-container')) {
+        alignPanelToContainer($li, $panel);
+        return;
+      }
+
+      if (!$li.hasClass('sky-mega-dropdown')) {
+        return;
+      }
+
+      $panel.removeClass('sky-mega-flip').css('maxWidth', '');
+
+      if ($panel[0].getBoundingClientRect().right <= window.innerWidth - 8) {
+        return;
+      }
+
+      $panel.addClass('sky-mega-flip');
+
+      // Flipped, a panel wider than the room to the item's left now overshoots the
+      // other edge. Trim it to what is actually there rather than pick a side to
+      // clip against.
+      var flipped = $panel[0].getBoundingClientRect();
+
+      if (flipped.left < 8) {
+        $panel.css('maxWidth', Math.round(flipped.right - 8) + 'px');
+      }
+    }
+
+    // Main function
+    return this.each(function () {
+      // Function for Horizontal menu on mouseenter
+      $bdkoderMenu.on('mouseover', '> li a', function () {
+        if ($bdkoderMenu.hasClass('collapse') === true) {
+          return false;
+        }
+        // Ignore links inside a mega template panel — leave template widgets alone
+        if ($(this).closest('.sky-nav-mega-menu-panel').length) {
+          return;
+        }
+        $(this).off('click', '> li a');
+        // Dropdowns ship with `hidden` so they can't paint before the stylesheet
+        // lands; it comes off while open and goes back on when closed.
+        $(this).parent('li').siblings().children('.sub-menu').stop(true, true).slideUp($animationSpeed).removeClass('slide').removeAttr('style').attr('hidden', 'hidden').stop();
+        $(this).parent().addClass('menu-active').children('.sub-menu').removeAttr('hidden').slideDown($animationSpeed).addClass('slide');
+        keepPanelOnScreen($(this).parent());
+        return;
+      });
+      $bdkoderMenu.on('mouseleave', 'li', function () {
+        if ($bdkoderMenu.hasClass('collapse') === true) {
+          return false;
+        }
+        // Ignore list items inside a mega template panel
+        if ($(this).closest('.sky-nav-mega-menu-panel').length) {
+          return;
+        }
+        $(this).off('click', '> li a');
+        $(this).removeClass('menu-active');
+        $(this).children('.sub-menu').stop(true, true).slideUp($animationSpeed).removeClass('slide').removeAttr('style').attr('hidden', 'hidden');
+        return;
+      });
+      //End of Horizontal menu function
+
+    });
+    //End of Main function
+  }
+})(jQuery);
+
+// Offcanvas Accordion Object
+const OffcanvasAccordion = {
+
+  init: function ($scope, $id) {
+    this.$scope = $scope;
+    this.$menu = $scope.find('.sa-offcanvas');
+    this.modalId = $id + '-offcanvas';
+
+    if (!this.$menu.length) return;
+
+    this.addArrowIcons();
+    this.bindEvents();
+    this.bindModalEvents();
+    this.initStates();
+  },
+
+  addArrowIcons: function () {
+    const arrowSvg = `<span class="sa-arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"></path>
+      </svg>
+    </span>`;
+
+   this.$scope.find('.sa-offcanvas-wrapper ul.sky-nav-menu-dropdown-nav, .sa-offcanvas-wrapper .sky-nav-mega-menu-panel').siblings('a').append(arrowSvg);
+  },
+
+  bindEvents: function () {
+    // Arrow click for accordion toggle
+    this.$menu.on('click', '.sky-nav-menu-parent > a .sa-arrow', (e) => {
+      if ($(e.target).closest('.sky-nav-mega-menu-panel').length) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.toggleAccordion($(e.target));
+    });
+
+    // Text click for navigation or accordion
+    this.$menu.on('click', '.sky-nav-menu-parent > a', (e) => {
+      if ($(e.target).closest('.sa-arrow').length) return;
+      if ($(e.target).closest('.sky-nav-mega-menu-panel').length) return;
+
+      const href = $(e.currentTarget).attr('href');
+      if (!href || href === '#') {
+        e.preventDefault();
+        this.toggleAccordion($(e.currentTarget));
+      }
+    });
+
+    // Prevent submenu clicks from bubbling
+    this.$menu.on('click', '.sky-nav-menu-dropdown-nav', (e) => {
+      e.stopPropagation();
+    });
+  },
+
+  bindModalEvents: function() {
+      // Open modal when clicking hamburger button
+      $(document).on('click', '.sa-hb-btn', function(e) {
+          e.preventDefault();
+          const modalId = $(this).data('modal-id');
+          OffcanvasAccordion.openModal(modalId);
+      });
+
+      // Close modal when clicking close button
+      $(document).on('click', '.sa-hb-btn-close', function(e) {
+          e.preventDefault();
+          const modalId = $(this).data('modal-id');
+          OffcanvasAccordion.closeModal(modalId);
+      });
+
+      // Close modal when clicking overlay
+      $(document).on('click', '.sky-offcanvas-overlay', function(e) {
+          e.preventDefault();
+          // The overlay is no longer nested inside the panel, so closest('[id]') would
+          // walk past it to whatever ancestor happens to carry an id.
+          const modalId = $(this).data('modal-id');
+          OffcanvasAccordion.closeModal(modalId);
+      });
+
+      // ESC key to close modal
+      $(document).on('keydown', function(e) {
+          if (e.key === 'Escape') {
+              const $openModal = $('.sa-offcanvas-wrapper.active');
+              if ($openModal.length) {
+                  const modalId = $openModal.attr('id');
+                  OffcanvasAccordion.closeModal(modalId);
+              }
+          }
+      });
+  },
+
+  openModal: function(modalId) {
+      const $modal = $('#' + modalId);
+      if ($modal.length) {
+          // The wrapper ships with `hidden` so it can't paint before the
+          // stylesheet lands. Drop it while open so assistive tech reading the
+          // attribute doesn't see a live dialog marked hidden.
+          $modal.removeAttr('hidden');
+          $modal.addClass('active');
+          $('.sa-hb-btn[data-modal-id="' + modalId + '"]').attr('aria-expanded', 'true');
+          $('body').addClass('sky-offcanvas-open').css('overflow', 'hidden');
+      }
+  },
+
+  closeModal: function(modalId) {
+      const $modal = $('#' + modalId);
+      if ($modal.length) {
+          $modal.removeClass('active');
+          $modal.attr('hidden', 'hidden');
+          $('.sa-hb-btn[data-modal-id="' + modalId + '"]').attr('aria-expanded', 'false');
+          $('body').removeClass('sky-offcanvas-open').css('overflow', '');
+
+          // Close all open accordions when closing modal
+          $modal.find('.sky-nav-menu-parent.accordion-open').removeClass('accordion-open');
+          $modal.find('.sky-nav-menu-dropdown-nav.active').removeClass('active').attr('hidden', 'hidden');
+      }
+  },
+
+  toggleAccordion: function ($trigger) {
+    const $parent = $trigger.closest('.sky-nav-menu-parent');
+    const $submenu = $parent.find('> .sky-nav-menu-dropdown-nav');
+    const isOpen = $parent.hasClass('accordion-open');
+
+    this.closeSiblings($parent);
+
+    if (isOpen) {
+      this.closeAccordion($parent, $submenu);
+    } else {
+      this.openAccordion($parent, $submenu);
+    }
+  },
+
+  openAccordion: function ($parent, $submenu) {
+    $parent.addClass('accordion-open');
+    $submenu.removeAttr('hidden').addClass('active');
+  },
+
+  closeAccordion: function ($parent, $submenu) {
+    $parent.removeClass('accordion-open');
+    $submenu.removeClass('active').attr('hidden', 'hidden');
+
+    // Close nested accordions
+    $submenu.find('.sky-nav-menu-parent').removeClass('accordion-open');
+    $submenu.find('.sky-nav-menu-dropdown-nav').removeClass('active').attr('hidden', 'hidden');
+  },
+
+  closeSiblings: function ($parent) {
+    $parent.siblings('.sky-nav-menu-parent').each((index, element) => {
+      const $sibling = $(element);
+      const $siblingSubmenu = $sibling.find('> .sky-nav-menu-dropdown-nav');
+
+      $sibling.removeClass('accordion-open');
+      $siblingSubmenu.removeClass('active').attr('hidden', 'hidden');
+    });
+  },
+
+  initStates: function () {
+    setTimeout(() => {
+      this.$menu.find('.sky-nav-menu-parent.accordion-open').each((index, element) => {
+        const $parent = $(element);
+        const $submenu = $parent.find('> .sky-nav-menu-dropdown-nav');
+        $submenu.removeAttr('hidden').addClass('active');
+      });
+    }, 100);
+  }
+};
+
+var widgetNavMenu = function ($scope, $) {
+  var $navMenu = $scope.find('.sky-nav-menu-wrapper'),
+    $settings = $navMenu.data('settings');
+
+  if (!$navMenu.length) {
+    return;
+  }
+
+  // No `core` flag = rendered by Pro 5.0.2 or older, which still ships this widget. When that
+  // Pro's own script is loaded too (editor, merged bundle) it binds the widget — don't bind twice.
+  if (!($settings && $settings.core) && $.fn.bdkoderMenu) {
+    return;
+  }
+
+  $(document).ready(function () {
+    $('#' + $settings.id).find(".sky-nav-menu").saNavMenu({
+      animationSpeed: $settings.animation_speed ? $settings.animation_speed : 'fast',
+    });
+
+  // Move the offcanvas panel to <body> before init. It is positioned against the
+  // viewport, but a `transform`, `filter` or `backdrop-filter` on any ancestor makes
+  // that ancestor the containing block for fixed descendants — an Elementor container
+  // with a glass blur traps the panel inside the header, so `left:-450px` no longer
+  // clears the screen and `height:100%` resolves to the header's height. No Elementor
+  // style control targets the panel, so the move only has to keep the vendor CSS in
+  // scope, which is what the wrapper class is for.
+    var $panel  = $scope.find('.sa-offcanvas-wrapper'),
+      // The overlay is a sibling of the panel, so it has to travel with it — and stay
+      // immediately after it, which is what the `.active + .sky-offcanvas-overlay` rule
+      // in nav-menu.less keys off.
+      $overlay  = $scope.find('.sky-offcanvas-overlay'),
+      portalSel = '.sa-offcanvas-portal[data-owner="' + $settings.id + '"]',
+      $host;
+
+    if ($panel.length) {
+      $('body').children(portalSel).remove();
+      $host = $('<div class="elementor-widget-sky-nav-menu sa-offcanvas-portal"></div>')
+        .attr('data-owner', $settings.id)
+        .append($panel)
+        .append($overlay)
+        .appendTo('body');
+    } else {
+      // Re-init on the same DOM (editor refresh): the panel already lives in its portal.
+      $host = $('body').children(portalSel);
+    }
+
+    OffcanvasAccordion.init($host.length ? $host : $scope, $settings.id);
+
+  // Custom trigger — any element matching the selector opens the panel
+    if ($settings.trigger_selector) {
+      $(document)
+        .off('click.saNav' + $settings.id)
+        .on('click.saNav' + $settings.id, $settings.trigger_selector, function (e) {
+          e.preventDefault();
+          OffcanvasAccordion.openModal($settings.id + '-offcanvas');
+        });
+    }
+  });
+};
+
+    jQuery(window).on('elementor/frontend/init', function () {
+        elementorFrontend.hooks.addAction('frontend/element_ready/sky-nav-menu.default', widgetNavMenu);
     });
 
 }(jQuery, window.elementorFrontend));
@@ -4585,33 +5245,34 @@ var widgetStellarSlider = function ($scope, $) {
 
             onElementChange: debounce(function (prop) {
                 if (prop.indexOf('sa_agbg_') !== -1) {
-                    if ($('#' + this.Granim).length) {
-                        $('#' + this.Granim).remove();
+                    if (this.$canvas) {
+                        this.$canvas.remove();
+                        this.$canvas = null;
                     }
                     this.run();
                 }
             }, 400),
 
             run: function () {
+                // Never put the element ID into a selector or an HTML string: it is saved by
+                // whoever edits the page, so it may hold quotes or markup. Use this.$element.
                 var options = this.getDefaultSettings(),
-                    elementID = this.getID(),
-                    elementContainer = $('.elementor-element-' + elementID),
-                    element = 'sa-agbg-' + elementID;
+                    elementContainer = this.$element;
 
                 if (this.settings('enable') !== 'yes') {
                     return;
                 }
 
-                if ($(this.$element).hasClass('elementor-widget')) {
-                    elementContainer = $('.elementor-element-' + elementID + ' > :first-child');
+                if (this.$element.hasClass('elementor-widget')) {
+                    elementContainer = this.$element.children().first();
                     elementContainer.css({
                         'position': 'relative',
                         'overflow': 'hidden',
                     });
                 }
 
-                if ($(this.$element).hasClass('elementor-column')) {
-                    elementContainer = $('.elementor-element-' + elementID).find('.elementor-column-wrap');
+                if (this.$element.hasClass('elementor-column')) {
+                    elementContainer = this.$element.find('.elementor-column-wrap');
                     elementContainer.css({
                         // 'position' : 'relative',
                         'overflow': 'hidden',
@@ -4646,9 +5307,16 @@ var widgetStellarSlider = function ($scope, $) {
                     gradients = gradients.map(function (g) { return [g[0], g[g.length - 1]]; });
                 }
 
-                elementContainer.prepend('<canvas id="' + element + '" class="sa-animated-gradient-bg sa-d-block sa-w-100 sa-h-100"></canvas>');
+                // Build the canvas as a node and keep a reference; Granim takes the element itself.
+                var $canvas = $('<canvas>', { 'class': 'sa-animated-gradient-bg sa-d-block sa-w-100 sa-h-100' });
 
-                $('#' + element).css({
+                // The id is still needed by the style controls (#sa-agbg-{{ID}}). Set as a DOM
+                // property it is plain text, never parsed as HTML.
+                $canvas[0].id = 'sa-agbg-' + this.getID();
+
+                elementContainer.first().prepend($canvas);
+
+                $canvas.css({
                     'position': 'absolute',
                     'top': 0,
                     'right': 0,
@@ -4657,7 +5325,8 @@ var widgetStellarSlider = function ($scope, $) {
                     'pointer-events': 'none',
                 });
 
-                options.element = '#' + element;
+                this.$canvas = $canvas;
+                options.element = $canvas[0];
                 options.isPausedWhenNotInView = this.settings('pause_on_scroll') !== 'no';
 
                 if (this.settings('direction')) {
@@ -4688,7 +5357,6 @@ var widgetStellarSlider = function ($scope, $) {
                 }
 
                 granimInstance = new Granim(options);
-                this.Granim = element;
             }
         });
 
@@ -4826,7 +5494,8 @@ var widgetStellarSlider = function ($scope, $) {
                     return;
                 }
 
-                var elementContainer = $('.elementor-element-' + this.getID()),
+                // Use the handler's own element, never a selector built from the saved ID.
+                var elementContainer = this.$element,
                     applyElements    = this.settings('apply_elements') || 'select_widgets',
                     groups           = this.getTargetGroups(elementContainer),
                     self             = this,
@@ -4920,27 +5589,22 @@ var widgetStellarSlider = function ($scope, $) {
         isBlank = function (v) {
             return '' === v || null === v || undefined === v;
         },
-        // anime.js 3.x resolves an easing name through its Penner table and calls
-        // `.apply` on the result, so an unknown name (CSS names like 'ease-in-out'
-        // from imported or hand-edited data) throws "Cannot read properties of
-        // undefined (reading 'apply')" and kills every handler after it. Map the
-        // CSS names, accept anything anime knows, fall back to the default otherwise.
+        // anime.js 5 names drop the `ease` prefix ('easeInOutSine' -> 'inOutSine'), and an unknown
+        // name silently becomes linear. Saved values and CSS names are mapped here, anything else
+        // falls back to the default.
         CSS_EASING_MAP = {
             'linear': 'linear',
-            'ease': 'easeInOutSine',
-            'ease-in': 'easeInSine',
-            'ease-out': 'easeOutSine',
-            'ease-in-out': 'easeInOutSine'
+            'ease': 'inOutSine',
+            'ease-in': 'inSine',
+            'ease-out': 'outSine',
+            'ease-in-out': 'inOutSine'
         },
-        ANIME_EASING = /^(linear|spring|steps|cubicBezier|ease(In|Out|InOut|OutIn)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Bounce|Elastic))(\(.*\))?$/,
+        ANIME_EASING = /^ease(InOut|OutIn|In|Out)(Quad|Cubic|Quart|Quint|Sine|Expo|Circ|Back|Bounce|Elastic)$/,
         normalizeEasing = function (value, fallback) {
-            if (typeof value !== 'string' || '' === value) {
-                return fallback;
-            }
             if (CSS_EASING_MAP[value]) {
                 return CSS_EASING_MAP[value];
             }
-            return ANIME_EASING.test(value) ? value : fallback;
+            return ANIME_EASING.test(value) ? value.charAt(4).toLowerCase() + value.slice(5) : fallback;
         };
     $window.on('elementor/frontend/init', function () {
         var ModuleHandler = elementorModules.frontend.handlers.Base,
@@ -4954,8 +5618,8 @@ var widgetStellarSlider = function ($scope, $) {
 
             getDefaultSettings: function () {
                 return {
-                    direction: 'alternate',
-                    easing: 'easeInOutSine',
+                    alternate: true,
+                    ease: 'inOutSine',
                     loop: true
                 };
             },
@@ -4993,7 +5657,10 @@ var widgetStellarSlider = function ($scope, $) {
 
             onElementChange: debounce(function (prop) {
                 if (prop.indexOf('sa_floating') !== -1) {
-                    this.anime && this.anime.restart();
+                    if (this.anime) {
+                        this.anime.revert();
+                        this.anime = null;
+                    }
                     this.run();
                 }
             }, 400),
@@ -5001,8 +5668,6 @@ var widgetStellarSlider = function ($scope, $) {
             run: function () {
                 var options = this.getDefaultSettings(),
                     element = this.$element.get(0);
-
-                options.targets = element;
 
                 if (this.settings('enable') !== 'yes') {
                     return;
@@ -5013,11 +5678,20 @@ var widgetStellarSlider = function ($scope, $) {
                     addAxis = function (prop, key, group) {
                         var range = self.axis(key);
                         if (!range) { return; }
-                        options[prop] = {
-                            value: range,
-                            duration: self.settings(group + '_duration.size'),
-                            delay: self.settings(group + '_delay.size') || 0
-                        };
+                        var delay = self.settings(group + '_delay.size') || 0,
+                            move = {
+                                to: range[1],
+                                duration: self.settings(group + '_duration.size') || 1000
+                            };
+
+                        // The delay is a resting keyframe, so it repeats in every loop. anime.js 5
+                        // runs a `delay` only once, before the first loop.
+                        if (delay) {
+                            options[prop] = [{ from: range[0], to: range[0], duration: delay }, move];
+                        } else {
+                            move.from = range[0];
+                            options[prop] = move;
+                        }
                     };
 
                 if (this.settings('translate_toggle')) {
@@ -5041,7 +5715,7 @@ var widgetStellarSlider = function ($scope, $) {
                     addAxis('skewY', 'skew_y', 'skew');
                 }
 
-                options.easing = normalizeEasing(this.settings('easing'), options.easing);
+                options.ease = normalizeEasing(this.settings('easing'), options.ease);
 
                 if (
                     this.settings('translate_toggle') ||
@@ -5049,12 +5723,15 @@ var widgetStellarSlider = function ($scope, $) {
                     this.settings('scale_toggle') ||
                     this.settings('skew_toggle')
                 ) {
-                    this.anime = window.anime && window.anime(options);
+                    this.anime = window.SkyAddonsAnime && window.SkyAddonsAnime.animate(element, options);
                 }
 
             }
         });
 
+
+        // Atomic (V4) elements: the bridge runs this same handler (includes/atomic in Sky Addons Core).
+        (window.SkyAddonsAtomic = window.SkyAddonsAtomic || { handlers: {} }).handlers['floating-effects'] = FloatingEffects;
 
         elementorFrontend.hooks.addAction('frontend/element_ready/widget', function ($scope) {
             elementorFrontend.elementsHandler.addHandler(FloatingEffects, {
@@ -5086,6 +5763,119 @@ var widgetStellarSlider = function ($scope, $) {
                 func.apply(context, args);
             }
         };
+    };
+
+    // 'easeInOutQuint' -> 'inOutQuint', the anime.js 5 name.
+    var easeName = function (value) {
+        return /^ease(InOut|OutIn|In|Out)[A-Z][a-z]+$/.test(value)
+            ? value.charAt(4).toLowerCase() + value.slice(5)
+            : 'inOutQuint';
+    };
+
+    /**
+     * Covers an element with colored layers, then uncovers it.
+     * Based on RevealFx by Codrops (https://tympanus.net/codrops/, MIT License), with layers.
+     */
+    var RevealFx = function (el, options) {
+        this.el = el;
+        this.options = options;
+        this.revealLayers = [];
+        this._layout();
+    };
+
+    RevealFx.prototype._layout = function () {
+        var settings = this.options.revealSettings,
+            count = this.options.layers,
+            size = 100 / count,
+            isColumn = 'tb' === settings.direction || 'bt' === settings.direction,
+            position = window.getComputedStyle(this.el).position;
+
+        if (['fixed', 'absolute', 'relative'].indexOf(position) === -1) {
+            this.el.style.position = 'relative';
+        }
+
+        this.content = document.createElement('div');
+        this.content.className = 'block-revealer__content';
+        this.content.innerHTML = this.el.innerHTML;
+        if (this.options.isContentHidden) {
+            this.content.style.opacity = 0;
+        }
+
+        this.el.innerHTML = '';
+        this.el.appendChild(this.content);
+        this.el.classList.add('block-revealer');
+
+        for (var i = 0; i < count; i++) {
+            var layer = document.createElement('div');
+            layer.className = 'block-revealer__element';
+            Object.assign(layer.style, {
+                position: 'absolute',
+                top: isColumn ? '0%' : (i * size) + '%',
+                left: isColumn ? (i * size) + '%' : '0%',
+                width: isColumn ? size + '%' : '100%',
+                height: isColumn ? '100%' : (size + 0.5) + '%',
+                color: '#fff',
+                backgroundColor: settings.bgColors[i] || '#111111',
+                opacity: 0,
+                pointerEvents: 'none',
+                zIndex: 0
+            });
+            this.revealLayers.push(layer);
+            this.el.appendChild(layer);
+        }
+    };
+
+    RevealFx.prototype.reveal = function () {
+        var anime = window.SkyAddonsAnime,
+            self = this,
+            settings = this.options.revealSettings,
+            layers = this.revealLayers,
+            origins = {
+                lr: ['0 50%', '100% 50%'],
+                rl: ['100% 50%', '0 50%'],
+                tb: ['50% 0', '50% 100%'],
+                bt: ['50% 100%', '50% 0']
+            },
+            origin = origins[settings.direction] || origins.lr,
+            axis = 'tb' === settings.direction || 'bt' === settings.direction ? 'scaleY' : 'scaleX';
+
+        if (this.isAnimating) {
+            return;
+        }
+
+        // Never leave the content hidden when the library is missing.
+        if (!anime) {
+            settings.onHalfway(this.content);
+            return;
+        }
+
+        this.isAnimating = true;
+
+        var play = function (from, to, onComplete) {
+            var options = {
+                duration: settings.duration,
+                delay: anime.stagger(settings.delay),
+                ease: easeName(settings.easing),
+                onComplete: onComplete
+            };
+            options[axis] = { from: from, to: to };
+            anime.animate(layers, options);
+        };
+
+        layers.forEach(function (layer) {
+            layer.style.transformOrigin = origin[0];
+            layer.style.opacity = 1;
+        });
+
+        play(0, 1, function () {
+            layers.forEach(function (layer) {
+                layer.style.transformOrigin = origin[1];
+            });
+            settings.onHalfway(self.content);
+            play(1, settings.coverArea / 100, function () {
+                self.isAnimating = false;
+            });
+        });
     };
 
     $window.on('elementor/frontend/init', function () {
@@ -5147,7 +5937,8 @@ var widgetStellarSlider = function ($scope, $) {
                 }
 
                 if (this.$element.hasClass('elementor-widget')) {
-                    element = $('.elementor-element-' + elementID).get(0);
+                    // Use the handler's own element, never a selector built from the saved ID.
+                    element = this.$element.get(0);
                 }
 
                 if (!element) {
@@ -5324,8 +6115,9 @@ var widgetStellarSlider = function ($scope, $) {
       run: function () {
         var options = this.getDefaultSettings(),
           elementID = this.getID(),
-          elementContainer = $('.elementor-element-' + elementID),
-          element = $('.elementor-element-' + elementID);
+          // Use the handler's own element, never a selector built from the saved ID.
+          elementContainer = this.$element,
+          element = this.$element;
 
         if (this.settings('enable') !== 'yes') {
           return;
@@ -5336,7 +6128,7 @@ var widgetStellarSlider = function ($scope, $) {
         }
 
         if ($(this.$element).hasClass('elementor-column')) {
-          elementContainer = $('.elementor-element-' + elementID).find('.elementor-column-wrap');
+          elementContainer = this.$element.find('.elementor-column-wrap');
           element = elementContainer;
           elementContainer.css({ 'position': 'relative' });
         }
@@ -5547,76 +6339,117 @@ var widgetStellarSlider = function ($scope, $) {
      * Sticky extension (UIKit-style engine — no library, no GSAP).
      *
      * On stick: the element goes `position: fixed` and a **placeholder** of the exact same
-     * size takes its slot, so surrounding content never jumps. A throttled scroll/resize
+     * size takes its slot, so surrounding content never jumps. One rAF-throttled scroll/resize
      * loop keeps it aligned. Features: stick to Top or Bottom, "Stick Until" push-out,
-     * entrance animation, and Show-on-Scroll-Up (hide while scrolling down). Active-state
-     * styling (bg/shadow/padding/border) is pure CSS via the `.sa-stuck` class. Frontend
-     * only — fixing in the edit canvas would trap the element.
+     * Hide on Scroll Down (smart header), styles after a scroll distance,
+     * anchor-link offset. The entrance animation is CSS (printed by the module). Stuck-state styling is pure CSS via the `.sa-stuck` class.
+     *
+     * Automatic (no controls): WP admin bar offset, absolute (transparent) headers keep
+     * overlaying the page, the element stays visible while focused or while a menu inside it
+     * is open, and prefers-reduced-motion drops the motion. Frontend only — fixing in the
+     * edit canvas would trap the element.
      */
     $(window).on('elementor/frontend/init', function () {
 
-        if (typeof elementorModules === 'undefined') { return; }
+        if (typeof elementorModules === 'undefined' || elementorFrontend.isEditMode()) { return; }
+
+        var EASE = 'cubic-bezier(.4, 0, .2, 1)',
+            TOLERANCE = 8, // px travelled in one direction before Hide on Scroll Down flips.
+            PROPS = ['transform', 'background-color', 'box-shadow', 'padding', 'min-height', 'border-radius', 'backdrop-filter'],
+            bp = { mobile: 767, tablet: 1024 };
+
+        try {
+            var r = elementorFrontend.config.responsive.breakpoints;
+            bp.mobile = parseInt(r.mobile.value, 10) || bp.mobile;
+            bp.tablet = parseInt(r.tablet.value, 10) || bp.tablet;
+        } catch (e) { }
 
         var Sticky = elementorModules.frontend.handlers.Base.extend({
 
             bindEvents: function () {
-                if (elementorFrontend.isEditMode()) { return; }
-                if ('yes' !== this.setting('enable')) { return; }
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
                 this._el = this.$element[0];
                 this._until = this.resolveUntil();
                 this._pos = this.setting('stick_to') || 'top';
-                this._anim = this.setting('anim') || 'none';
                 this._scrollUp = 'yes' === this.setting('scroll_up');
+                this._anchor = 'top' === this._pos && 'yes' === this.setting('anchor_offset');
+                this._offMobile = 'yes' === this.setting('disable_mobile');
+                this._offTablet = 'yes' === this.setting('disable_tablet');
+                this._styleAfter = this.size('style_after', 0);
+                this._duration = reduce ? 0 : this.size('duration', 400);
+                this._offset = this.size('offset', 0);
+                this._bar = this.adminBar();
+                this.clearAdminBar();
                 this._lastY = window.pageYOffset;
+                this._lastW = window.innerWidth;
+                this._delta = 0;
                 this._ticking = false;
                 this._stuck = false;
                 this._hidden = false;
 
                 this._onScroll = this.onScroll.bind(this);
+                this._onResize = this.onResize.bind(this);
+                this._onFocus = this.setHidden.bind(this, false);
                 window.addEventListener('scroll', this._onScroll, { passive: true });
-                window.addEventListener('resize', this._onScroll);
+                window.addEventListener('resize', this._onResize);
+                this._el.addEventListener('focusin', this._onFocus);
+                this._quiet = true; // Already stuck on page load → no entrance.
                 this.update();
             },
 
             unbindEvents: function () {
-                if (this._onScroll) {
-                    window.removeEventListener('scroll', this._onScroll);
-                    window.removeEventListener('resize', this._onScroll);
-                }
-                this.unstick();
+                window.removeEventListener('scroll', this._onScroll);
+                window.removeEventListener('resize', this._onResize);
+                this._el.removeEventListener('focusin', this._onFocus);
+                this.unstick(true);
+                if (this._overlay) { this._overlay.style.marginTop = ''; }
             },
 
             setting: function (key) { return this.getElementSettings('sa_sticky_' + key); },
 
-            offset: function () {
-                var v = this.setting('offset');
-                return (v && '' !== v.size && typeof v.size !== 'undefined') ? parseFloat(v.size) : 0;
+            // Slider value → number, or the fallback when it is empty.
+            size: function (key, fallback) {
+                var v = this.setting(key),
+                    n = v ? parseFloat(v.size) : NaN;
+                return isNaN(n) ? fallback : n;
             },
 
             // Bare ID → element. Respects a typed #/. selector too. Null if not found.
             resolveUntil: function () {
                 var raw = (this.setting('until') || '').trim();
                 if (!raw) { return null; }
-                var sel = /^[#.]/.test(raw) ? raw : '#' + raw;
-                try { return document.querySelector(sel); } catch (e) { return null; }
+                try { return document.querySelector(/^[#.]/.test(raw) ? raw : '#' + raw); } catch (e) { return null; }
+            },
+
+            // Height of the WP admin bar while it is pinned (below 600px it scrolls away).
+            adminBar: function () {
+                var bar = document.getElementById('wpadminbar');
+                return (bar && 'top' === this._pos && 'fixed' === getComputedStyle(bar).position) ? bar.offsetHeight : 0;
+            },
+
+            // Overlay header: an absolute parent sits at the very top of the page, so for logged-in
+            // users the WP admin bar covers it (Elementor doesn't offset absolute elements). Push
+            // that parent down by exactly the overlap. No admin bar (visitors) → nothing happens.
+            clearAdminBar: function () {
+                var bar = document.getElementById('wpadminbar');
+                if (!bar || 'top' !== this._pos) { return; }
+                for (var p = this._el.parentElement; p && p !== document.body; p = p.parentElement) {
+                    if ('absolute' !== getComputedStyle(p).position) { continue; }
+                    p.style.marginTop = '';
+                    var overlap = bar.offsetHeight - (p.getBoundingClientRect().top + window.pageYOffset);
+                    if (overlap > 0) {
+                        p.style.marginTop = overlap + 'px';
+                        this._overlay = p;
+                    }
+                    return;
+                }
             },
 
             // Sticky allowed at the current viewport width (per the device toggles).
             enabled: function () {
-                var w = window.innerWidth,
-                    bp = { mobile: 767, tablet: 1024 };
-                try {
-                    var r = elementorFrontend.config.responsive.breakpoints;
-                    if (r) {
-                        if (r.mobile && r.mobile.value) { bp.mobile = parseInt(r.mobile.value, 10); }
-                        if (r.tablet && r.tablet.value) { bp.tablet = parseInt(r.tablet.value, 10); }
-                    }
-                } catch (e) { }
-
-                if (w <= bp.mobile) { return 'yes' !== this.setting('disable_mobile'); }
-                if (w <= bp.tablet) { return 'yes' !== this.setting('disable_tablet'); }
-                return true;
+                var w = window.innerWidth;
+                return w <= bp.mobile ? !this._offMobile : (w > bp.tablet || !this._offTablet);
             },
 
             onScroll: function () {
@@ -5629,137 +6462,211 @@ var widgetStellarSlider = function ($scope, $) {
                 });
             },
 
-            // Off-screen transform used by the scroll-up hide + slide entrance.
+            // A width change (rotation, window resize) can change the element's natural size,
+            // so measure it again from scratch. Height-only resizes (mobile URL bar) just re-align.
+            onResize: function () {
+                if (window.innerWidth !== this._lastW) {
+                    this._lastW = window.innerWidth;
+                    this._bar = this.adminBar();
+                    this.unstick(true);
+                    this.clearAdminBar();
+                    this._quiet = true; // Re-stick after re-measuring → no entrance.
+                }
+                this.onScroll();
+            },
+
+            // Off-screen transform used by Hide on Scroll Down. Clears the offset/admin bar plus
+            // room for a box shadow.
             hiddenTransform: function () {
-                return this._pos === 'bottom' ? 'translateY(150%)' : 'translateY(-150%)';
+                var gap = this._offset + this._bar + 50;
+                return 'bottom' === this._pos ? 'translateY(calc(100% + ' + gap + 'px))' : 'translateY(calc(-100% - ' + gap + 'px))';
+            },
+
+            transition: function (props) {
+                if (!this._duration) { return 'none'; }
+                var timing = ' ' + this._duration + 'ms ' + EASE;
+                return props.map(function (prop) { return prop + timing; }).join(', ');
             },
 
             stick: function () {
+                window.clearTimeout(this._settle);
                 var el = this._el,
                     r = el.getBoundingClientRect(),
-                    cs = getComputedStyle(el);
+                    cs = getComputedStyle(el),
+                    ph = document.createElement('div');
 
-                var ph = document.createElement('div');
                 ph.className = 'sa-sticky-placeholder';
                 ph.style.width = r.width + 'px';
                 ph.style.height = r.height + 'px';
                 ph.style.margin = cs.margin;
-                ph.style.flex = '0 0 auto';
-                // Placement, not just size. Going fixed takes the element out of flow, so in a
-                // grid parent the placeholder is what holds its cell — and an auto-placed
-                // placeholder does not land in the cell an explicitly placed element had, which
-                // shunts every following item into the wrong track. `order` does the same job
-                // for a flex parent that reorders its children.
-                ph.style.gridArea = cs.gridArea;
-                ph.style.order = cs.order;
+                if ('absolute' === cs.position) {
+                    // Overlay (transparent) header: it never took up space, so neither may the
+                    // placeholder — park it on the same spot, out of flow.
+                    ph.style.position = 'absolute';
+                    ph.style.top = cs.top;
+                    ph.style.left = cs.left;
+                    ph.style.pointerEvents = 'none';
+                } else {
+                    ph.style.flex = '0 0 auto';
+                    // Placement, not just size. Going fixed takes the element out of flow, so in a
+                    // grid parent the placeholder is what holds its cell — and an auto-placed
+                    // placeholder does not land in the cell an explicitly placed element had, which
+                    // shunts every following item into the wrong track. `order` does the same job
+                    // for a flex parent that reorders its children.
+                    ph.style.gridArea = cs.gridArea;
+                    ph.style.order = cs.order;
+                }
                 el.parentNode.insertBefore(ph, el);
                 this._ph = ph;
 
                 el.style.position = 'fixed';
                 el.style.margin = '0';
                 el.style.zIndex = this.setting('zindex') || 99;
-                el.style.transition = 'transform .4s ease, opacity .4s ease, background-color .3s ease, box-shadow .3s ease, padding .3s ease, border-radius .3s ease';
-                el.classList.add('sa-stuck');
+                el.style.transition = this.transition(PROPS);
+                // A boxed container pads its inner wrapper (via inherited variables), so that
+                // wrapper eases the shrink, not the element itself.
+                this._inner = el.querySelector(':scope > .e-con-inner');
+                if (this._inner) { this._inner.style.transition = this.transition(['padding']); }
                 this._stuck = true;
-                this._hidden = false;
+                this._hidden = this._styled = false;
+                this._delta = 0;
+                this._css = {};
+                if (this._anchor) { this._spPrev = document.documentElement.style.scrollPaddingTop; }
 
-                this.playEntrance();
+                // Entrance animation is CSS (keyframes on this class). Not on page load.
+                if (!this._quiet) { el.classList.add('sa-sticky-in'); }
             },
 
-            // One-shot entrance when the element becomes stuck.
-            playEntrance: function () {
-                if (this._anim === 'none') { return; }
-                var el = this._el;
-                if (this._anim === 'slide') { el.style.transform = this.hiddenTransform(); }
-                else if (this._anim === 'fade') { el.style.opacity = '0'; }
-                // Two frames so the start state paints before the transition runs.
-                window.requestAnimationFrame(function () {
-                    window.requestAnimationFrame(function () {
-                        el.style.transform = '';
-                        el.style.opacity = '';
-                    });
-                });
-            },
-
-            unstick: function () {
+            // Scroll-driven unstick keeps the transition alive for one duration, so the stuck
+            // styles (padding, background, radius…) ease back instead of snapping — no logo jump.
+            // `instant` (resize, teardown) resets at once because it re-measures from scratch.
+            unstick: function (instant) {
                 if (!this._stuck) { return; }
-                var el = this._el;
-                el.style.position = '';
-                el.style.top = '';
-                el.style.bottom = '';
-                el.style.left = '';
-                el.style.width = '';
-                el.style.margin = '';
-                el.style.zIndex = '';
-                el.style.transform = '';
-                el.style.opacity = '';
-                el.style.transition = '';
-                el.classList.remove('sa-stuck');
-                if (this._ph && this._ph.parentNode) { this._ph.parentNode.removeChild(this._ph); }
-                this._ph = null;
-                this._stuck = false;
-                this._hidden = false;
+                var el = this._el,
+                    inner = this._inner,
+                    clear = function () {
+                        el.style.transition = '';
+                        if (inner) { inner.style.transition = ''; }
+                    };
+
+                ['position', 'top', 'bottom', 'left', 'width', 'margin', 'zIndex', 'transform'].forEach(function (prop) {
+                    el.style[prop] = '';
+                });
+                el.classList.remove('sa-stuck', 'sa-sticky-in');
+
+                window.clearTimeout(this._settle);
+                if (instant || !this._duration) { clear(); }
+                else { this._settle = window.setTimeout(clear, this._duration); }
+
+                this._ph.parentNode.removeChild(this._ph);
+                if (this._anchor) {
+                    document.documentElement.style.scrollPaddingTop = this._spPrev || '';
+                    this._spVal = null;
+                }
+                this._ph = this._inner = null;
+                this._stuck = this._hidden = this._styled = false;
             },
 
-            // Show-on-scroll-up: slide the element out while scrolling down, back in on up.
-            applyScrollDirection: function () {
-                if (!this._scrollUp || !this._stuck) { return; }
-                var y = window.pageYOffset, el = this._el;
-                if (y > this._lastY + 4 && !this._hidden) {
-                    this._hidden = true;
-                    el.style.transform = this.hiddenTransform();
-                } else if (y < this._lastY - 4 && this._hidden) {
-                    this._hidden = false;
-                    el.style.transform = '';
+            setHidden: function (hide) {
+                if (!this._stuck || hide === this._hidden) { return; }
+                this._hidden = hide;
+                this._el.style.transform = hide ? this.hiddenTransform() : '';
+            },
+
+            // Hide on Scroll Down: out while scrolling down, back in on the first scroll up.
+            applyScrollDirection: function (y, h) {
+                var el = this._el,
+                    dy = y - this._lastY;
+
+                // Rubber-band overscroll at either end (iOS/macOS) reverses on its own — ignore it.
+                if (!dy || y < 0 || y > document.documentElement.scrollHeight - window.innerHeight) { return; }
+
+                // Count travel in one direction; a reversal restarts the count (no jitter).
+                this._delta = (dy > 0) === (this._delta > 0) ? this._delta + dy : dy;
+                if (Math.abs(this._delta) < TOLERANCE) { return; }
+
+                if (this._delta < 0) { this.setHidden(false); return; }
+
+                // Scrolling down: only once it is a full height past the stick point (no flash
+                // right after sticking), and never while the visitor is using it — keyboard
+                // focus inside, or an open menu/dropdown (any aria-expanded toggle).
+                if ('bottom' === this._pos || y - this._stickY > h) {
+                    this.setHidden(!el.matches(':focus-within') && !el.querySelector('[aria-expanded="true"]'));
                 }
-                this._lastY = y;
+            },
+
+            position: function (y) {
+                var el = this._el,
+                    base = this._offset + this._bar,
+                    toBottom = 'bottom' === this._pos,
+                    vh = window.innerHeight,
+                    refRect = (this._stuck ? this._ph : el).getBoundingClientRect(),
+                    shouldStick = toBottom ? (refRect.bottom >= vh - base) : (refRect.top <= base);
+
+                if (!shouldStick) { this.unstick(); return; }
+
+                var fresh = !this._stuck;
+                if (fresh) {
+                    // Scroll position where it stuck — style/hide distances count from here.
+                    this._stickY = Math.max(0, y + (toBottom ? refRect.bottom - vh + base : refRect.top - base));
+                    this.stick();
+                }
+
+                // Reads first, then writes (one layout per frame). While stuck, refRect already
+                // is the placeholder; height is only measured when something needs it.
+                var box = fresh ? this._ph.getBoundingClientRect() : refRect,
+                    h = (this._until || this._anchor || this._scrollUp) ? el.offsetHeight : 0,
+                    // An element that starts above the offset line (a header at the very top)
+                    // begins at its natural spot and glides to the line — no jump on load.
+                    top = Math.min(base, refRect.top + 2 * y);
+
+                // Stick Until push-out: when the target nears the sticky line, ride it up.
+                if (!toBottom && this._until) {
+                    top = Math.min(top, this._until.getBoundingClientRect().top - h);
+                }
+                if (this._scrollUp) { this.applyScrollDirection(y, h); }
+
+                this.css('left', box.left + 'px');
+                this.css('width', box.width + 'px');
+                this.css('top', toBottom ? 'auto' : top + 'px');
+                this.css('bottom', toBottom ? base + 'px' : 'auto');
+
+                // Keep in-page #links from landing behind the element (native scroll-padding).
+                if (this._anchor) {
+                    var pad = Math.round(base + h) + 'px';
+                    if (pad !== this._spVal) { document.documentElement.style.scrollPaddingTop = this._spVal = pad; }
+                }
+
+                var styled = toBottom || y - this._stickY > this._styleAfter;
+                if (styled !== this._styled) {
+                    this._styled = styled;
+                    el.classList.toggle('sa-stuck', styled);
+                }
+            },
+
+            // Inline style write, skipped when the value did not change since the last frame.
+            css: function (prop, value) {
+                if (this._css[prop] !== value) { this._el.style[prop] = this._css[prop] = value; }
             },
 
             update: function () {
-                var el = this._el;
-                if (!el) { return; }
+                var y = window.pageYOffset;
 
-                if (!this.enabled()) { this.unstick(); return; }
+                if (this.enabled()) { this.position(y); }
+                else { this.unstick(); }
 
-                var offset = this.offset(),
-                    toBottom = this._pos === 'bottom',
-                    ref = this._stuck ? this._ph : el,
-                    refRect = ref.getBoundingClientRect(),
-                    vh = window.innerHeight,
-                    shouldStick = toBottom ? (refRect.bottom >= vh - offset) : (refRect.top <= offset);
-
-                if (shouldStick) {
-                    if (!this._stuck) { this.stick(); }
-
-                    // Re-read the placeholder each frame so width/left survive resize.
-                    var box = this._ph.getBoundingClientRect();
-                    el.style.left = box.left + 'px';
-                    el.style.width = box.width + 'px';
-
-                    if (toBottom) {
-                        el.style.top = 'auto';
-                        el.style.bottom = offset + 'px';
-                    } else {
-                        var top = offset;
-                        // Footer push-out: when the target nears the sticky line, ride it up.
-                        if (this._until) {
-                            var limit = this._until.getBoundingClientRect().top - el.offsetHeight;
-                            if (limit < offset) { top = limit; }
-                        }
-                        el.style.bottom = 'auto';
-                        el.style.top = top + 'px';
-                    }
-
-                    this.applyScrollDirection();
-                } else if (this._stuck) {
-                    this.unstick();
-                }
+                this._lastY = y;
+                this._quiet = false;
             }
         });
 
+        // Only sticky elements get the engine — everything else is skipped without a handler.
         ['container', 'widget'].forEach(function (name) {
             elementorFrontend.hooks.addAction('frontend/element_ready/' + name, function ($scope) {
-                elementorFrontend.elementsHandler.addHandler(Sticky, { $element: $scope });
+                var s = $scope.data('settings');
+                if (s && 'yes' === s.sa_sticky_enable) {
+                    elementorFrontend.elementsHandler.addHandler(Sticky, { $element: $scope });
+                }
             });
         });
     });
@@ -5946,32 +6853,28 @@ var widgetStellarSlider = function ($scope, $) {
 }(jQuery));
 
 ;jQuery('body').on('click', '.sa-element-link', function () {
-    var timeout,
-        $element = jQuery(this),
-        data = $element.data('sa-element-link'),
-        id = 'sa-element-link-' + $element.data('id'),
-        idSelector = '#' + id;
+    var $element = jQuery(this),
+        data = $element.data('sa-element-link');
 
-    if (jQuery(idSelector).length === 0) {
-        var options = {
-            href: data.url,
-            target: data.is_external ? '_blank' : '_self',
-            class: 'sa-d-none',
-            id: id,
-            rel: data.nofollow ? 'nofollow noreferrer' : ''
-        };
-
-        jQuery('body').append(
-            jQuery(document.createElement('a')).prop(options)
-        );
-
-        jQuery(idSelector)[0].click();
-
-        timeout = setTimeout(function () {
-            jQuery('body').find(idSelector).remove();
-            clearTimeout(timeout);
-        }, 1000);
-
+    // Keep a reference to the temporary link instead of finding it again with a selector
+    // built from the saved element ID (that ID is editable and may hold selector syntax).
+    if ($element.data('saLinkBusy') || !data || !data.url) {
+        return;
     }
 
+    var $link = jQuery(document.createElement('a')).prop({
+        href: data.url,
+        target: data.is_external ? '_blank' : '_self',
+        className: 'sa-d-none',
+        rel: data.nofollow ? 'nofollow noreferrer' : ''
+    });
+
+    $element.data('saLinkBusy', true);
+    jQuery('body').append($link);
+    $link[0].click();
+
+    setTimeout(function () {
+        $link.remove();
+        $element.removeData('saLinkBusy');
+    }, 1000);
 });

@@ -548,7 +548,7 @@ class Changelog extends Widget_Base {
 		$id       = 'tf_changelog_' . $this->get_id();
 		require_once SKY_ADDONS_INC_PATH . 'class-parsedown.php';
 
-		$transient_key = $id . '_data';
+		$transient_key = $id . '_html';
 		$response_data = false;
 
 		$api_url = ! empty( $settings['remote_url'] ) ? $settings['remote_url'] : '';
@@ -564,9 +564,15 @@ class Changelog extends Widget_Base {
 		}
 
 		if ( ! $response_data ) {
-			$response      = wp_safe_remote_request( $api_url, [] );
-			$response_data = wp_remote_retrieve_body( $response );
-			$response_data = $this->parse_data( $response_data );
+			$response = wp_safe_remote_get( $api_url, [ 'limit_response_size' => 2 * MB_IN_BYTES ] );
+
+			if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+				esc_html_e( 'Data not found.', 'sky-elementor-addons' );
+				return;
+			}
+
+			$response_data = wp_check_invalid_utf8( wp_remote_retrieve_body( $response ), true );
+			$response_data = wp_kses_post( $this->parse_data( $response_data ) );
 
 			if ( 'yes' === $settings['cache_data'] ) {
 				$cache_time = ! empty( $settings['cache_time'] ) ? $settings['cache_time'] : 3;
@@ -575,11 +581,6 @@ class Changelog extends Widget_Base {
 		}
 
 		$final_response_data = $response_data;
-
-		if ( ! is_array( $final_response_data ) && is_wp_error( $final_response_data ) ) {
-			echo 'Data not found.';
-			return;
-		}
 
 		// Strip leading/trailing = from version heading paragraphs only (e.g. "= 3.3.3 =" → "3.3.3")
 		$final_response_data = preg_replace( '/<p>=\s*(.*?)\s*=<\/p>/', '<p>$1</p>', $final_response_data );

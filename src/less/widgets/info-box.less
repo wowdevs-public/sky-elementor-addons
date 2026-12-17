@@ -1,0 +1,69 @@
+@import url(../utils/variables.less);
+
+.elementor-widget-sky-info-box {
+    width: 100%;
+    border-radius: 5px;
+    padding: 25px;
+    box-shadow: 0 3px 40px rgba(36, 36, 36, .1);
+
+    &:hover {
+        box-shadow: 0 3px 40px rgba(36, 36, 36, .2);
+    }
+}
+
+.sa-info-box {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    .sa-infobox-figure {
+        -webkit-transform: translate(var(--sky-media-h-offset, 0), var(--sky-media-v-offset, 0)) rotate(var(--sky-media-rotate, 0));
+        transform: translate(var(--sky-media-h-offset, 0), var(--sky-media-v-offset, 0)) rotate(var(--sky-media-rotate, 0));
+    }
+
+    .sa-media-image {
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.8s;
+        }
+    }
+
+    .sa-infobox-figure.sa-icon-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        max-width: 100%;
+        font-size: 48px;
+        line-height: 1;
+        color: #7A7A7A;
+
+        i {
+            transition: all 0.4s;
+            -webkit-transform: rotate(~'calc(-1 * var(--sky-media-rotate))');
+            -ms-transform: rotate(~'calc(-1 * var(--sky-media-rotate))');
+            transform: rotate(~'calc(-1 * var(--sky-media-rotate))');
+        }
+
+        svg {
+            fill: currentColor;
+            transition: all 0.4s;
+            -webkit-transform: rotate(~'calc(-1*var(--sky-media-rotate))');
+            -ms-transform: rotate(~'calc(-1*var(--sky-media-rotate))');
+            transform: rotate(~'calc(-1*var(--sky-media-rotate))');
+        }
+    }
+
+    .sa-button {
+        color: @color-primary;
+        font-weight: 500;
+        line-height: 1;
+        transition: 0.3s;
+
+        &:hover {
+            color: @color-secondary;
+        }
+    }
+}

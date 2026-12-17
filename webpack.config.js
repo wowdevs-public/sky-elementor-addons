@@ -9,4 +9,8 @@ module.exports = {
       ...defaultConfig.externals,
       window: 'window',
     },
+    output: {
+        ...defaultConfig.output,
+        chunkFilename: '[id].[contenthash].js',
+    },
 };

@@ -184,7 +184,8 @@ class Dynamic_Tag_Post_Title extends \Elementor\Core\DynamicTags\Tag {
 			'selected' === $settings['sky_post_type']
 		) {
 			$legacy_id = ! empty( $settings['sky_posts_selected_id_legacy'] ) ? (int) $settings['sky_posts_selected_id_legacy'] : 0;
-			$post_id   = $legacy_id;
+			// Selected ID comes from tag settings: only a post the viewer may read.
+			$post_id   = $legacy_id && sky_addons_can_render_template( $legacy_id ) ? $legacy_id : 0;
 		} else {
 			$post_id = get_the_ID();
 		}

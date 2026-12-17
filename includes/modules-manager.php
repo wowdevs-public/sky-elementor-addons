@@ -154,7 +154,10 @@ final class Managers {
 		$modules[] = 'list-group';
 		$modules[] = 'logo-grid';
 		$modules[] = 'logo-carousel';
+		$modules[] = 'loop-grid';
+		$modules[] = 'loop-carousel';
 		$modules[] = 'momentum-slider';
+		$modules[] = 'nav-menu';
 		$modules[] = 'panel-slider';
 		$modules[] = 'pdf-viewer';
 		$modules[] = 'portion-effect';
@@ -311,11 +314,15 @@ final class Managers {
 			}
 
 			if ( $this->has_module_script( $module_id ) ) {
+				// Declared here, not only enqueued: Elementor's element cache stores the handles of a page,
+				// so a page cached before an update would otherwise miss a library that got a new handle.
+				$libs = in_array( $module_id, [ 'floating-effects', 'reveal-effects' ], true ) ? [ 'sky-addons-anime' ] : [];
+
 				if ( $optimized ) {
-					wp_register_script( 'sa-' . $module_id, false, [], SKY_ADDONS_VERSION, true );
+					wp_register_script( 'sa-' . $module_id, false, $libs, SKY_ADDONS_VERSION, true );
 				} else {
 					$script_suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
-					wp_register_script( 'sa-' . $module_id, SKY_ADDONS_ASSETS_URL . 'js/' . $sub_dir . 'sa-' . $module_id . $script_suffix . '.js', [ 'jquery', 'elementor-frontend', 'sky-addons-base' ], SKY_ADDONS_VERSION, true );
+					wp_register_script( 'sa-' . $module_id, SKY_ADDONS_ASSETS_URL . 'js/' . $sub_dir . 'sa-' . $module_id . $script_suffix . '.js', array_merge( [ 'jquery', 'elementor-frontend', 'sky-addons-base' ], $libs ), SKY_ADDONS_VERSION, true );
 				}
 			}
 

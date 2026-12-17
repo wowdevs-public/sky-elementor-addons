@@ -122,10 +122,23 @@ class Menu {
 			'plugin_layout',
 		] );
 
+		add_submenu_page( $parent_slug, esc_html__( 'Starter Sites', 'sky-elementor-addons' ), esc_html__( 'Starter Sites', 'sky-elementor-addons' ), $capability, $parent_slug . '#starter_sites', [
+			$this,
+			'plugin_layout',
+		] );
+
 		add_submenu_page( $parent_slug, esc_html__( 'Custom Scripts', 'sky-elementor-addons' ), esc_html__( 'Custom Scripts', 'sky-elementor-addons' ), $capability, $parent_slug . '#custom_scripts', [
 			$this,
 			'plugin_layout',
 		] );
+
+		// Form Entries data lives in Pro (5.0.4+); show the link only when that code is loaded.
+		if ( class_exists( '\SkyAddonsPro\Form_Entries\Form_Entries' ) ) {
+			add_submenu_page( $parent_slug, esc_html__( 'Form Entries', 'sky-elementor-addons' ), esc_html__( 'Form Entries', 'sky-elementor-addons' ), $capability, $parent_slug . '#form_entries', [
+				$this,
+				'plugin_layout',
+			] );
+		}
 
 		add_submenu_page( $parent_slug, esc_html__( 'Advanced', 'sky-elementor-addons' ), esc_html__( 'Advanced', 'sky-elementor-addons' ), $capability, $parent_slug . '#advanced', [
 			$this,
@@ -169,7 +182,7 @@ class Menu {
 	public static function get_b64_icon() {
 		static $icon = null;
 		if ( null === $icon ) {
-			$icon = 'data:image/svg+xml;base64,' . base64_encode( file_get_contents( SKY_ADDONS_ASSETS_PATH . 'images/sky-top-menu-logo.svg' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$icon = 'data:image/svg+xml;base64,' . base64_encode( file_get_contents( SKY_ADDONS_ASSETS_PATH . 'images/icon-mono.svg' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		}
 		return $icon;
 	}

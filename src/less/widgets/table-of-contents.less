@@ -1,0 +1,501 @@
+@toc-accent : #2563eb;
+@toc-soft : #f1f5f9;
+@toc-soft-2 : #f8fafc;
+@toc-border : #e2e8f0;
+@toc-text : #0f172a;
+@toc-muted : #64748b;
+@toc-light : #94a3b8;
+@toc-tx : color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .25s ease;
+@toc-ease : cubic-bezier(.4, 0, .2, 1);
+
+// Timeline geometry — edit these to restyle; dot positions derive from them.
+@tl-pad : 30px; // left padding on .sa-toc--timeline
+@tl-trk : 9px; // track center X from left edge
+@tl-d1 : 12px;
+@tl-d2 : 8px;
+@tl-d3 : 6px; // dot diameters per level
+@tl-ind2 : 18px;
+@tl-ind3 : 14px; // nested list indents
+// Dot left = track-center − cumulative-offset − dot-radius
+@tl-left1 : (@tl-trk - @tl-pad - @tl-d1 / 2); // = -27px
+@tl-left2 : (@tl-trk - @tl-pad - @tl-ind2 - @tl-d2 / 2); // = -43px
+@tl-left3 : (@tl-trk - @tl-pad - @tl-ind2 - @tl-ind3 - @tl-d3 / 2); // = -56px
+
+@keyframes sa-toc-dot-pulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 2px #fff,
+            0 0 0 4px @toc-accent,
+            0 0 0 8px color-mix(in srgb, @toc-accent 18%, transparent);
+    }
+
+    55% {
+        box-shadow:
+            0 0 0 2px #fff,
+            0 0 0 4px @toc-accent,
+            0 0 0 13px color-mix(in srgb, @toc-accent 0%, transparent);
+    }
+}
+
+// ===== BASE =====
+.sa-toc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: @toc-text;
+
+    &-nav ul,
+    .sa-toc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sa-toc-item {
+        margin: 0;
+        padding: 0;
+    }
+
+    .sa-toc-link {
+        display: block;
+        padding: 6px 12px;
+        color: @toc-muted;
+        font-size: 13.5px;
+        line-height: 1.5;
+        text-decoration: none;
+        transition: @toc-tx;
+
+        &:hover,
+        &:focus {
+            color: @toc-text;
+            text-decoration: none;
+            outline: none;
+        }
+    }
+
+    .is-active-link {
+        color: @toc-accent;
+    }
+
+    // JS measures scrollHeight and sets inline max-height for pixel-perfect transitions.
+    .is-collapsible {
+        overflow: hidden;
+        opacity: 1;
+        max-height: 9999px;
+        transition: max-height .4s @toc-ease, opacity .35s @toc-ease;
+    }
+
+    .is-collapsed {
+        max-height: 0;
+        opacity: 0;
+    }
+}
+
+// ===== MINIMAL =====
+.sa-toc--minimal {
+    .sa-toc-link {
+        padding: 6px 14px;
+        border-left: 2px solid @toc-border;
+        transition: @toc-tx, border-width .2s @toc-ease;
+
+        &:hover {
+            border-left-color: @toc-light;
+        }
+    }
+
+    .is-active-link {
+        font-weight: 600;
+        border-left-color: currentColor;
+        border-left-width: 3px;
+        padding-left: 13px; // compensate +1px border to keep text aligned
+    }
+
+    .sa-toc-list .sa-toc-list {
+        padding-left: 14px;
+
+        .sa-toc-link {
+            font-size: 12.75px;
+        }
+    }
+}
+
+// ===== ACCORDION =====
+.sa-toc--accordion {
+    .sa-toc-nav {
+        border: 1px solid @toc-border;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .sa-toc-item+.sa-toc-item {
+        border-top: 1px solid @toc-border;
+    }
+
+    .sa-toc-link {
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 13px 18px;
+        color: @toc-text;
+        font-weight: 500;
+        transition: color .25s @toc-ease, background-color .25s @toc-ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: currentColor;
+            transform: scaleY(0);
+            transform-origin: center;
+            transition: transform .35s @toc-ease;
+        }
+
+        &:hover {
+            background: linear-gradient(90deg, @toc-soft 0%, @toc-soft-2 100%);
+            color: @toc-accent;
+        }
+    }
+
+    // margin-left: auto pushes chevron to far right regardless of justify-content
+    .sa-toc-item:has(> .is-collapsible)>.sa-toc-link::after {
+        content: '';
+        flex-shrink: 0;
+        margin-left: auto;
+        width: 7px;
+        height: 7px;
+        border-left: 2px solid @toc-light;
+        border-bottom: 2px solid @toc-light;
+        transform: rotate(45deg);
+        transition: transform .35s @toc-ease, border-color .25s ease;
+    }
+
+    .sa-toc-item:has(> .is-collapsible)>.sa-toc-link:hover::after {
+        border-color: currentColor;
+    }
+
+    .sa-toc-item:has(> .is-collapsible:not(.is-collapsed))>.sa-toc-link::after {
+        transform: rotate(-45deg);
+        border-color: currentColor;
+    }
+
+    .is-active-link {
+        background: color-mix(in srgb, currentColor 7%, transparent);
+
+        &::before {
+            transform: scaleY(1);
+        }
+    }
+
+    .sa-toc-list .sa-toc-list {
+        background: @toc-soft-2;
+
+        .sa-toc-item {
+            border-top: 1px solid @toc-border;
+        }
+
+        .sa-toc-link {
+            padding: 10px 18px 10px 38px;
+            font-size: 13px;
+            font-weight: 400;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        .sa-toc-list .sa-toc-link {
+            padding-left: 54px;
+        }
+    }
+}
+
+// ===== TIMELINE =====
+.sa-toc--timeline {
+    position: relative;
+    padding-left: @tl-pad;
+
+    // gradient track — accent top → border gray
+    &::before {
+        content: '';
+        position: absolute;
+        left: (@tl-trk - 1px);
+        top: 16px;
+        bottom: 16px;
+        width: 2px;
+        border-radius: 2px;
+        background: linear-gradient(180deg,
+                @toc-accent 0%,
+                color-mix(in srgb, @toc-accent 45%, @toc-border) 40%,
+                @toc-border 100%);
+    }
+
+    // --- Level 1 ---
+    .sa-toc-link {
+        position: relative;
+        padding: 7px 8px;
+        font-weight: 500;
+        border-radius: 5px;
+        transition: color .2s ease, background-color .2s ease;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: @tl-left1;
+            top: 50%;
+            transform: translateY(-50%);
+            width: @tl-d1;
+            height: @tl-d1;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid @toc-border;
+            box-sizing: border-box;
+            transition: border-color .2s ease, background .2s ease,
+                box-shadow .25s ease, transform .25s ease;
+            z-index: 1;
+        }
+
+        &:hover {
+            background: color-mix(in srgb, @toc-accent 5%, transparent);
+
+            &::before {
+                border-color: @toc-accent;
+                transform: translateY(-50%) scale(1.2);
+            }
+        }
+    }
+
+    .is-active-link {
+        font-weight: 600;
+        background: color-mix(in srgb, @toc-accent 7%, transparent);
+
+        &::before {
+            background: @toc-accent;
+            border-color: @toc-accent;
+            animation: sa-toc-dot-pulse 2.4s ease-in-out infinite;
+        }
+    }
+
+    // --- Level 2 ---
+    .sa-toc-list .sa-toc-list {
+        padding-left: @tl-ind2;
+
+        .sa-toc-link {
+            font-size: 12.75px;
+            font-weight: 400;
+            padding-top: 5px;
+            padding-bottom: 5px;
+
+            &::before {
+                left: @tl-left2;
+                width: @tl-d2;
+                height: @tl-d2;
+                border-width: 1.5px;
+                border-color: @toc-light;
+            }
+
+            &:hover::before {
+                border-color: @toc-accent;
+                transform: translateY(-50%) scale(1.25);
+            }
+        }
+
+        .is-active-link::before {
+            background: @toc-accent;
+            border-color: @toc-accent;
+            box-shadow: 0 0 0 2px #fff, 0 0 0 4px @toc-accent;
+            animation: sa-toc-dot-pulse 2.4s ease-in-out infinite;
+        }
+    }
+
+    // --- Level 3 ---
+    .sa-toc-list .sa-toc-list .sa-toc-list {
+        padding-left: @tl-ind3;
+
+        .sa-toc-link {
+            font-size: 12px;
+            color: @toc-light;
+            padding-top: 4px;
+            padding-bottom: 4px;
+
+            &::before {
+                left: @tl-left3;
+                width: @tl-d3;
+                height: @tl-d3;
+                background: @toc-light;
+                border: 0;
+                box-shadow: none;
+                transform: translateY(-50%);
+            }
+
+            &:hover {
+                color: @toc-muted;
+
+                &::before {
+                    background: @toc-muted;
+                    transform: translateY(-50%);
+                }
+            }
+        }
+
+        .is-active-link::before {
+            background: @toc-accent;
+            animation: none;
+        }
+    }
+
+    // parent dot pulses when any child heading is active
+    .sa-toc-item:has(.is-active-link)>.sa-toc-link:not(.is-active-link)::before {
+        background: @toc-accent;
+        border-color: @toc-accent;
+        animation: sa-toc-dot-pulse 2.4s ease-in-out infinite;
+    }
+}
+
+// ===== EXPAND ON HOVER =====
+.sa-toc-hover-yes {
+    .sa-toc--accordion .sa-toc-item:has(> .is-collapsible):hover>.sa-toc-link::after {
+        transform: rotate(-45deg);
+        border-color: currentColor;
+    }
+}
+
+// ===== MARKER =====
+// Uses counter ::before on links instead of native ::marker — native ::marker
+// renders outside LI bounds, escaping accordion nested-row backgrounds.
+.sa-toc-marker-yes {
+    .sa-toc-nav::before {
+        display: none;
+    }
+
+    .sa-toc-nav ul {
+        counter-reset: toc-marker;
+    }
+
+    .sa-toc-link {
+        border-left: 0;
+        display: flex;
+        align-items: center;
+
+        &::after {
+            display: none !important;
+        }
+    }
+
+    // Two selectors — second has higher specificity to beat per-style nested link rules
+    .sa-toc-link::before,
+    .sa-toc-nav>.sa-toc-list>.sa-toc-item>.sa-toc-link::before {
+        content: counter(toc-marker, var(--toc-marker-type, disc));
+        counter-increment: toc-marker;
+        display: inline-block;
+        flex-shrink: 0;
+        position: static;
+        transform: none;
+        background: transparent;
+        border: 0;
+        width: auto !important; // beats timeline L2/L3 4-class specificity
+        height: auto !important;
+        margin: 0 10px 0 0;
+        box-shadow: none;
+        animation: none;
+        color: currentColor;
+    }
+
+    // Per-style active ::before rules reach 3-4 class specificity — needs !important
+    .is-active-link::before {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+        animation: none !important;
+    }
+
+    // Timeline: ::before taken by counter, so dots move to ::after.
+    // display: block !important beats display: none !important from the blanket kill above.
+    // Remaining props use normal cascade (3-class selector beats 2-class blanket).
+    .sa-toc--timeline .sa-toc-link::after {
+        content: '';
+        display: block !important;
+        position: absolute;
+        left: @tl-left1;
+        top: 50%;
+        transform: translateY(-50%);
+        width: @tl-d1;
+        height: @tl-d1;
+        border-radius: 50%;
+        background: #fff;
+        border: 2px solid @toc-border;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+
+    .sa-toc--timeline .is-active-link::after,
+    .sa-toc--timeline .sa-toc-item:has(.is-active-link)>.sa-toc-link:not(.is-active-link)::after {
+        background: @toc-accent;
+        border-color: @toc-accent;
+        animation: sa-toc-dot-pulse 2.4s ease-in-out infinite;
+    }
+
+    .sa-toc--timeline .sa-toc-list .sa-toc-list .sa-toc-link::after {
+        left: @tl-left2;
+        width: @tl-d2;
+        height: @tl-d2;
+        border-width: 1.5px;
+        border-color: @toc-light;
+    }
+
+    .sa-toc--timeline .sa-toc-list .sa-toc-list .is-active-link::after {
+        background: @toc-accent;
+        border-color: @toc-accent;
+        box-shadow: 0 0 0 2px #fff, 0 0 0 4px @toc-accent;
+    }
+
+    .sa-toc--timeline .sa-toc-list .sa-toc-list .sa-toc-list .sa-toc-link::after {
+        left: @tl-left3;
+        width: @tl-d3;
+        height: @tl-d3;
+        background: @toc-light;
+        border: 0;
+        box-shadow: none;
+    }
+
+    .sa-toc--timeline .sa-toc-list .sa-toc-list .sa-toc-list .is-active-link::after {
+        background: @toc-accent;
+        animation: none;
+    }
+}
+
+// ===== STICKY =====
+.sa-toc-sticky-desktop-yes,
+.sa-toc-sticky-tablet-yes,
+.sa-toc-sticky-mobile-yes {
+    align-self: flex-start;
+}
+
+@media (min-width: 1025px) {
+    .sa-toc-sticky-desktop-yes {
+        position: sticky;
+        top: var(--sa-toc-sticky-offset, 0px);
+        z-index: var(--sa-toc-sticky-z, 10);
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .sa-toc-sticky-tablet-yes {
+        position: sticky;
+        top: var(--sa-toc-sticky-offset, 0px);
+        z-index: var(--sa-toc-sticky-z, 10);
+    }
+}
+
+@media (max-width: 767px) {
+    .sa-toc-sticky-mobile-yes {
+        position: sticky;
+        top: var(--sa-toc-sticky-offset, 0px);
+        z-index: var(--sa-toc-sticky-z, 10);
+    }
+}

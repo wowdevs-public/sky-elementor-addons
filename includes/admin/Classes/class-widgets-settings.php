@@ -182,7 +182,8 @@ class Widgets_Settings {
 			case 'advanced_features':
 				$slug  = isset( $_POST['feature'] ) ? sanitize_text_field( wp_unslash( $_POST['feature'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 				$value = isset( $_POST['value'] ) && 'on' === $_POST['value'] ? 'on' : 'off'; // phpcs:ignore WordPress.Security.NonceVerification
-				if ( ! $slug ) {
+				$known = wp_list_pluck( Sky_Addons_Admin::get_element_list()['sky_addons_advanced_settings'] ?? [], 'name' );
+				if ( ! in_array( $slug, $known, true ) ) {
 					wp_send_json_error( [ 'msg' => esc_html__( 'Unknown feature.', 'sky-elementor-addons' ) ] );
 				}
 				$_adv      = (array) get_option( self::ADVANCED_DB_KEY, [] );
@@ -198,6 +199,18 @@ class Widgets_Settings {
 					'status' => 'success',
 					'title'  => esc_html__( 'Successfully Updated.', 'sky-elementor-addons' ),
 					'msg'    => esc_html__( 'The feature setting has been saved.', 'sky-elementor-addons' ),
+				] );
+				break;
+
+			case 'usage_tracking':
+				$allowed = isset( $_POST['value'] ) && 'on' === $_POST['value'];
+				\Sky_Addons\Admin\Usage_Tracking::set_allowed( $allowed );
+				wp_send_json_success( [
+					'status' => 'success',
+					'title'  => esc_html__( 'Successfully Updated.', 'sky-elementor-addons' ),
+					'msg'    => $allowed
+						? esc_html__( 'Usage data will be shared once a month.', 'sky-elementor-addons' )
+						: esc_html__( 'No usage data will be sent.', 'sky-elementor-addons' ),
 				] );
 				break;
 
@@ -435,7 +448,7 @@ class Widgets_Settings {
 		$filtered_values = [];
 		foreach ( $post_value as $key => $value ) {
 			if ( 'off' === $value ) {
-				$filtered_values[ $key ] = sanitize_text_field( $value );
+				$filtered_values[ sanitize_key( $key ) ] = 'off';
 			}
 		}
 

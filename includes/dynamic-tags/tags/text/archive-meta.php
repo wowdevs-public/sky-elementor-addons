@@ -59,10 +59,11 @@ class Dynamic_Tag_Archive_Meta extends \Elementor\Core\DynamicTags\Tag {
 
 		if ( is_category() || is_tag() || is_tax() ) {
 			$term_id    = get_queried_object_id();
-			$meta_value = get_term_meta( $term_id, $key, true );
+			$meta_value = $this->can_read_meta_key( 'term', $key, $term_id ) ? get_term_meta( $term_id, $key, true ) : '';
 		} elseif ( is_author() ) {
 			$author_id  = get_queried_object_id();
-			$meta_value = get_user_meta( $author_id, $key, true );
+			// Key comes from tag settings: same rule as the User Meta tag.
+			$meta_value = $this->can_show_private_user_data( $author_id ) && $this->can_read_meta_key( 'user', $key, $author_id ) ? get_user_meta( $author_id, $key, true ) : '';
 		}
 
 		if ( is_array( $meta_value ) ) {

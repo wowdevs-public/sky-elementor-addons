@@ -1,0 +1,242 @@
+@import url(../utils/variables.less);
+
+.sa-luster-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-row-gap: 20px;
+    grid-column-gap: 20px;
+
+    .sa-post-item {
+        position: relative;
+
+        &:nth-child(3n+1) {
+            grid-column: span 4 / auto;
+            grid-row: span 2 / auto;
+
+            .sa-post-title {
+                font-size: 28px;
+            }
+        }
+
+        &:not(:nth-child(3n+1)) {
+            grid-column: span 2 / auto;
+
+            .sa-post-title {
+                font-size: 20px;
+            }
+
+            .sa-post-play-button-style-1 {
+                transform: scale(.8);
+
+                &:hover {
+                    transform: scale(1);
+                }
+            }
+
+            .sa-post-meta,
+            .sa-post-text {
+                display: none;
+            }
+        }
+
+        &:hover {
+            .sa-post-content-wrapper {
+                transform: translateY(-20px);
+            }
+        }
+    }
+
+    .sa-post-img-wrapper {
+        position: relative;
+        width: 100%;
+
+        &:after {
+            content: "";
+            position: absolute;
+            // z-index: 2;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .9) 0, transparent 80%);
+            // opacity: 0;
+            transition: all 0.6s ease-out;
+            border-radius: 0.25rem;
+        }
+    }
+
+    .sa-post-img {
+        border-radius: 0.25rem;
+    }
+
+    .sa-post-content-wrapper {
+        position: absolute;
+        bottom: -20px;
+        // `left: 0; right: 0; width: auto` renders identically to the markup's `sa-w-100`,
+        // but leaves right/left as real offsets for the Padding control to write into.
+        left: 0;
+        right: 0;
+        width: auto;
+        transition: all 0.4s ease-out;
+    }
+
+    .sa-post-title {
+        a {
+            color: #fff;
+        }
+    }
+
+    .sa-post-text {
+        color: #ddd;
+    }
+
+    .sa-post-category {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: auto;
+        font-size: 10px;
+
+        a {
+            border: 1px solid var(--e-global-color-secondary, @color-secondary);
+            padding: 7px 12px;
+            color: #fff;
+            background: var(--e-global-color-secondary, @color-secondary);
+        }
+    }
+
+    .sa-post-meta {
+        grid-gap: 16px;
+        flex-wrap: wrap;
+
+        a {
+            &:hover span {
+                color: var(--e-global-color-secondary, @color-secondary);
+            }
+        }
+    }
+
+    .sa-post-meta .sa-icon-wrap,
+    .sa-post-meta span {
+        font-size: var(--sa-post-meta-size, 14px);
+        color: var(--sa-post-meta-color, #fff);
+    }
+
+}
+
+
+// @media only screen and (max-device-width: 1024px) {
+@media (max-width:1024px) {
+    .sa-luster-grid {
+        .sa-post-item {
+            &:nth-child(3n+1) {
+                .sa-post-title {
+                    font-size: 24px;
+                }
+            }
+        }
+
+        .sa-post-text {
+            display: none;
+        }
+    }
+}
+
+// @media only screen and (max-device-width: 767px) {
+@media (max-width:767px) {
+    .sa-luster-grid {
+        grid-template-columns: repeat(1, 1fr);
+
+        .sa-post-item {
+            min-height: 320px;
+
+            &:nth-child(3n+1) {
+                .sa-post-title {
+                    font-size: 20px;
+                }
+            }
+
+            &:not(:nth-child(3n+1)) {
+                grid-column: span 4 / auto;
+                grid-row: span 2 / auto;
+
+                .sa-post-title {
+                    font-size: 20px;
+                }
+
+                .sa-post-meta {
+                    display: flex;
+                }
+            }
+        }
+
+        .sa-post-play-button-style-1 {
+            transform: scale(.8);
+
+            &:hover {
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+@media (max-width: 1024px) and (min-width:768px) {
+    .sa-luster-grid {
+        .sa-post-item {
+            min-height: 220px;
+
+            &:not(:nth-child(3n+1)) {
+                .sa-post-title {
+                    width: 100%;
+
+                    a {
+                        display: block;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// bar bottom of title
+
+.sa-luster-grid {
+    .sa-post-title {
+        &:after {
+            content: "";
+            display: block;
+            height: 3px;
+            margin-top: 20px;
+            width: 0;
+            transition: all 0.4s ease-out;
+            background-color: #fff;
+        }
+    }
+
+    .sa-post-item {
+        &:hover {
+            .sa-post-title {
+                &:after {
+                    width: 20%;
+                }
+            }
+        }
+    }
+}
+
+// play button
+.sa-luster-grid {
+    .sa-post-play-button-wrapper {
+        z-index: 1;
+    }
+
+    .sa-post-play-button {
+        font-size: 12px;
+    }
+}
+
+// end play button

@@ -1,0 +1,173 @@
+@import url(../utils/variables.less);
+
+.sa-ultra-carousel {
+    .swiper {
+        width: 100%;
+        height: 360px;
+    }
+
+    .sa-post-item {
+        position: relative;
+
+        // Symmetric reveal: the text lifts out as it fades, the button rises in. Both
+        // directions now agree, and neither state offsets content at rest.
+        &:hover {
+
+            .sa-post-meta,
+            .sa-post-category,
+            .sa-post-title,
+            .sa-post-text {
+                transform: translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .sa-general-button {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    }
+
+    .sa-post-img-wrapper {
+        position: relative;
+        width: 100%;
+
+        // The scrim inherits the item's corner rounding instead of hardcoding its own, so
+        // the Border Radius controls actually reach it. It was pinned at 0.25rem, which
+        // left a square scrim poking out of a rounded card at any other radius.
+        &:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .7) 0, transparent 50%);
+            border-radius: inherit;
+        }
+    }
+
+    // The overlay is position:absolute, so it resolves against the item's PADDING box and
+    // never sees `item_padding`. That control re-applies its values through these vars.
+    // Vars rather than plain offsets: a control writing `left`/`right`/`bottom` directly
+    // would tie with this rule on specificity, and which one won would depend on
+    // stylesheet print order.
+    // The text block and the Read More button share ONE grid cell, so the button costs no
+    // layout height while it is hidden. In flow it reserved its own box plus `margin-top`,
+    // which left a dead strip under the title on every un-hovered card and made the button
+    // appear well below the text it was replacing. The old `translateY(40px)` resting
+    // offset was compensating for exactly that strip — which is why removing the transform
+    // exposed it. `align-self: end` bottom-aligns the button to the text block, so the two
+    // states occupy the same spot.
+    .sa-post-content-wrapper {
+        position: absolute;
+        bottom: var(--sa-uc-inset-bottom, 0);
+        left: var(--sa-uc-inset-left, 0);
+        right: var(--sa-uc-inset-right, 0);
+        width: auto;
+        display: grid;
+    }
+
+    .sa-post-content-main,
+    .sa-post-content-cta {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    // Stretches on purpose. Do not put `justify-self` on the button — a grid item's own
+    // justify-self always beats the container's justify-items, so the Alignment control
+    // could never move it. Stretched wrapper + inline-block anchor = `text-align` places
+    // it, exactly as it did before the button left the flow.
+    .sa-post-content-cta {
+        align-self: end;
+    }
+
+
+    .sa-post-title {
+        font-size: 1.65rem;
+
+        a {
+            color: #000;
+            background: #fff;
+            padding: 6px;
+            // Not `word-break: break-all` — that splits ordinary words at an arbitrary
+            // letter ("showcase th / eir latest"). `anywhere` only breaks when a word
+            // genuinely cannot fit, which is what a long URL or CJK title needs.
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .sa-post-text {
+        color: #fff;
+    }
+
+    .sa-post-category {
+        font-size: 10px;
+
+        a {
+            border: 1px solid var(--e-global-color-secondary, @color-secondary);
+            padding: 7px 12px;
+            color: #fff;
+            background: var(--e-global-color-secondary, @color-secondary);
+        }
+    }
+
+    .sa-post-meta {
+        grid-gap: 16px;
+        flex-wrap: wrap;
+
+        a {
+            &:hover span {
+                color: var(--e-global-color-secondary, @color-secondary);
+            }
+        }
+    }
+
+    .sa-post-meta .sa-icon-wrap,
+    .sa-post-meta span {
+        font-size: var(--sa-post-meta-size, 14px);
+        color: var(--sa-post-meta-color, #fff);
+    }
+
+    // Resting state must be translateY(0). It used to be translateY(40px) for the whole
+    // group, which pushed the visible content 40px BELOW where the box actually sits — so
+    // Content Padding (and every spacing control) looked like it did nothing: adding 40px
+    // of bottom padding just moved the box up by the same amount the transform pushed it
+    // back down. Only the hidden button rests offset, because it is the thing that moves in.
+    .sa-post-meta,
+    .sa-post-category,
+    .sa-post-title,
+    .sa-post-text,
+    .sa-general-button {
+        transform: translateY(0);
+        transition: transform .8s cubic-bezier(.17, .73, .66, .99) 0s, opacity .4s ease, visibility .4s ease;
+    }
+
+    .sa-general-button {
+        color: #edf2f4;
+        text-transform: capitalize;
+        padding: 0;
+        // No `margin-top` any more — it only existed to space the button below the text in
+        // flow, and the two now share a grid cell.
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+}
+
+// play button
+.sa-ultra-carousel {
+    .sa-post-play-button-wrapper {
+        left: 40px;
+        top: 40px;
+        z-index: 1;
+    }
+
+    .sa-post-play-button {
+        padding: 14px;
+        font-size: 12px;
+    }
+}
+
+// end play button

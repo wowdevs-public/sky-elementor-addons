@@ -1456,7 +1456,8 @@ class List_Group extends Widget_Base {
 	 * resolved so ACF fields are always read from the published post.
 	 */
 	private function resolve_post_id(): int {
-		if ( isset( $_GET['preview_id'], $_GET['preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		// preview_id comes from the URL: honour it only for someone allowed to edit that post.
+		if ( isset( $_GET['preview_id'], $_GET['preview'] ) && current_user_can( 'edit_post', absint( $_GET['preview_id'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			return absint( $_GET['preview_id'] ); // phpcs:ignore WordPress.Security.NonceVerification
 		}
 		$post_id   = (int) get_the_ID();

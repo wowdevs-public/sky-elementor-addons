@@ -21,6 +21,119 @@
         };
     };
 
+    // 'easeInOutQuint' -> 'inOutQuint', the anime.js 5 name.
+    var easeName = function (value) {
+        return /^ease(InOut|OutIn|In|Out)[A-Z][a-z]+$/.test(value)
+            ? value.charAt(4).toLowerCase() + value.slice(5)
+            : 'inOutQuint';
+    };
+
+    /**
+     * Covers an element with colored layers, then uncovers it.
+     * Based on RevealFx by Codrops (https://tympanus.net/codrops/, MIT License), with layers.
+     */
+    var RevealFx = function (el, options) {
+        this.el = el;
+        this.options = options;
+        this.revealLayers = [];
+        this._layout();
+    };
+
+    RevealFx.prototype._layout = function () {
+        var settings = this.options.revealSettings,
+            count = this.options.layers,
+            size = 100 / count,
+            isColumn = 'tb' === settings.direction || 'bt' === settings.direction,
+            position = window.getComputedStyle(this.el).position;
+
+        if (['fixed', 'absolute', 'relative'].indexOf(position) === -1) {
+            this.el.style.position = 'relative';
+        }
+
+        this.content = document.createElement('div');
+        this.content.className = 'block-revealer__content';
+        this.content.innerHTML = this.el.innerHTML;
+        if (this.options.isContentHidden) {
+            this.content.style.opacity = 0;
+        }
+
+        this.el.innerHTML = '';
+        this.el.appendChild(this.content);
+        this.el.classList.add('block-revealer');
+
+        for (var i = 0; i < count; i++) {
+            var layer = document.createElement('div');
+            layer.className = 'block-revealer__element';
+            Object.assign(layer.style, {
+                position: 'absolute',
+                top: isColumn ? '0%' : (i * size) + '%',
+                left: isColumn ? (i * size) + '%' : '0%',
+                width: isColumn ? size + '%' : '100%',
+                height: isColumn ? '100%' : (size + 0.5) + '%',
+                color: '#fff',
+                backgroundColor: settings.bgColors[i] || '#111111',
+                opacity: 0,
+                pointerEvents: 'none',
+                zIndex: 0
+            });
+            this.revealLayers.push(layer);
+            this.el.appendChild(layer);
+        }
+    };
+
+    RevealFx.prototype.reveal = function () {
+        var anime = window.SkyAddonsAnime,
+            self = this,
+            settings = this.options.revealSettings,
+            layers = this.revealLayers,
+            origins = {
+                lr: ['0 50%', '100% 50%'],
+                rl: ['100% 50%', '0 50%'],
+                tb: ['50% 0', '50% 100%'],
+                bt: ['50% 100%', '50% 0']
+            },
+            origin = origins[settings.direction] || origins.lr,
+            axis = 'tb' === settings.direction || 'bt' === settings.direction ? 'scaleY' : 'scaleX';
+
+        if (this.isAnimating) {
+            return;
+        }
+
+        // Never leave the content hidden when the library is missing.
+        if (!anime) {
+            settings.onHalfway(this.content);
+            return;
+        }
+
+        this.isAnimating = true;
+
+        var play = function (from, to, onComplete) {
+            var options = {
+                duration: settings.duration,
+                delay: anime.stagger(settings.delay),
+                ease: easeName(settings.easing),
+                onComplete: onComplete
+            };
+            options[axis] = { from: from, to: to };
+            anime.animate(layers, options);
+        };
+
+        layers.forEach(function (layer) {
+            layer.style.transformOrigin = origin[0];
+            layer.style.opacity = 1;
+        });
+
+        play(0, 1, function () {
+            layers.forEach(function (layer) {
+                layer.style.transformOrigin = origin[1];
+            });
+            settings.onHalfway(self.content);
+            play(1, settings.coverArea / 100, function () {
+                self.isAnimating = false;
+            });
+        });
+    };
+
     $window.on('elementor/frontend/init', function () {
         var ModuleHandler = elementorModules.frontend.handlers.Base,
             RevealEffects;
@@ -80,7 +193,8 @@
                 }
 
                 if (this.$element.hasClass('elementor-widget')) {
-                    element = $('.elementor-element-' + elementID).get(0);
+                    // Use the handler's own element, never a selector built from the saved ID.
+                    element = this.$element.get(0);
                 }
 
                 if (!element) {

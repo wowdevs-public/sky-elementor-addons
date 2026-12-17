@@ -35,7 +35,7 @@ var widgetAdvancedAccordion = function ($scope, $) {
         duration:     $settings.duration,
         showMultiple: $settings.showMultiple,
         collapse:     $settings.collapse,
-        elementClass: 'sa-ac-item',
+        itemClass:    'sa-ac-item',
         triggerClass: 'sa-ac-trigger',
         panelClass:   'sa-ac-panel',
         activeClass:  'is-active',

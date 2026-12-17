@@ -65,6 +65,12 @@ class Dynamic_Tag_User_Meta extends \Elementor\Core\DynamicTags\Tag {
 			return;
 		}
 
-		echo wp_kses_post( get_user_meta( $user_id, $user_meta_key, true ) );
+		// Private data: never protected keys or login sessions, and only for an allowed user.
+		if ( is_protected_meta( $user_meta_key, 'user' ) || 'session_tokens' === $user_meta_key || ! $this->can_show_private_user_data( $user_id ) ) {
+			return;
+		}
+
+		// The user writes this value: encode [ ] so do_shortcode() cannot run it.
+		echo $this->neutralize_shortcodes( wp_kses_post( get_user_meta( $user_id, $user_meta_key, true ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 	}
 }

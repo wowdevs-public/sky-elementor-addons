@@ -1,0 +1,126 @@
+
+.sa-panel-slider {
+    height: 640px;
+
+    .swiper {
+        height: 100%;
+    }
+
+    .sa-img-wrapper {
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+
+        &::after {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+        }
+    }
+
+}
+
+/* == custom == */
+.sa-panel-slider {
+
+    .sa-title {
+        transform: translate(0%, 40px);
+        font-size: 22px;
+        font-family: var(--e-global-typography-secondary-font-family), Sans-serif;
+        font-weight: var(--e-global-typography-secondary-font-weight, 400);
+
+        a {
+            color: #fff;
+        }
+    }
+
+    .sa-text {
+        color: rgba(255, 255, 255, 0.8);
+        transform: translate(0%, 30px);
+        font-size: 15px;
+        font-family: var(--e-global-typography-text-font-family), Sans-serif;
+        font-weight: var(--e-global-typography-text-font-weight);
+
+        p:last-of-type {
+            margin-bottom: 0;
+        }
+    }
+
+    .sa-button {
+        transform: translate(0%, 20px);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+
+        &:hover {
+            color: #e6e6e6;
+        }
+    }
+
+    .sa-slide-wrapper {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .sa-content {
+        position: absolute;
+        bottom: 0;
+        left: 0%;
+        top: auto;
+        padding: 2.6em;
+
+    }
+
+    .swiper-slide {
+
+        .sa-title,
+        .sa-text,
+        .sa-button {
+            opacity: 0;
+            transition: .3s ease-out;
+            transition-property: opacity,
+                transform,
+                filter;
+        }
+
+        &.sa-active {
+
+            .sa-title,
+            .sa-text,
+            .sa-button {
+                opacity: 1;
+                transform: translate(0%, 0%);
+            }
+
+            .sa-text {
+                transition-delay: .2s;
+            }
+
+            .sa-button {
+                transition-delay: .4s;
+            }
+        }
+    }
+}
+
+
+
+// 768 - Mobiles
+@media (max-width:767px) {
+    .sa-panel-slider {
+        height: 400px;
+
+        .sa-content {
+            padding: .8em;
+        }
+
+        .sa-title {
+            font-size: 18px;
+        }
+    }
+}

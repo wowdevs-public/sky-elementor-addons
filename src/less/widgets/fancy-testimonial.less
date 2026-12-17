@@ -1,0 +1,595 @@
+@import url(../utils/variables.less);
+
+// Fancy Testimonial — a review slider with two avatar layouts: wave path and cluster wall.
+// Avatars never travel in either; only the active one changes.
+//
+// Layout is pure CSS and there is no decorative motion at all: the only per-element
+// write JS makes is `--sa-ft-wy` (wave: lifts a slide onto its curve).
+
+.sa-fancy-testimonial {
+	--sa-ft-avatar-size: 64px;
+	--sa-ft-active-scale: 1.18;
+	--sa-ft-inactive-opacity: 1;
+	--sa-ft-rating-color: #f5a623;
+	--sa-ft-rating-unmarked-color: #e2e8f0;
+	--sa-ft-rating-size: 18px;
+	--sa-ft-accent: #c9a227;
+	--sa-ft-avatar-gap: #fff;
+	--sa-ft-avatar-ring: rgba(15, 23, 42, .14);
+	--sa-ft-active-border: #fff;
+	--sa-ft-active-ring: rgba(99, 102, 241, .22);
+	--sa-ft-nav-size: 40px;
+	--sa-ft-inset: 3%;
+	--sa-ft-wall-gap: 30px;
+	--sa-ft-wall-stagger: 38px;
+	--sa-ft-wall-cols: 10;
+	--sa-ft-feature-size: 200px;
+	// Room for the featured avatar's ring, shadow and accent discs, which all sit
+	// OUTSIDE its box — without this the slide clips them top and bottom.
+	--sa-ft-feature-bleed: 26px;
+	--sa-ft-path-color: rgba(15, 23, 42, .28);
+	--sa-ft-dot-color: rgba(15, 23, 42, .75);
+
+	position: relative;
+	// Lets the rules at the end of this file react to the WIDGET's own width rather than
+	// the viewport's — the review stacks under the avatar because the widget is narrow,
+	// which is not the same question as "is this a phone".
+	container-type: inline-size;
+
+	// No baked stage background — the page container owns backgrounds.
+
+	// Base spot — layout-agnostic. Positioning belongs to the layout modifier.
+	&__spot {
+		--sa-ft-size: var(--sa-ft-avatar-size);
+		// Anchor for anything the layouts overlay on an avatar.
+		position: relative;
+
+		// `swiper-slide-thumb-active` is Swiper's own marker on the Wave rail. It has to
+		// be here: the loop CLONES the slides after the handler cached them, so the
+		// visible avatar is often a clone our `.is-active` never reaches.
+		&.is-active,
+		&.swiper-slide-thumb-active {
+			z-index: 3;
+
+			// The halo is a spread shadow on the avatar's OWN box, so it is concentric by
+			// construction — no second element to size, scale or keep aligned.
+			.sa-fancy-testimonial__avatar-img {
+				opacity: 1;
+				transform: scale(var(--sa-ft-active-scale));
+				border-color: var(--sa-ft-active-border);
+				box-shadow:
+					0 0 0 2.5px var(--sa-ft-active-ring),
+					0 12px 28px -10px rgba(15, 23, 42, .3);
+			}
+		}
+	}
+
+	// Double-class selector: theme/kit button styles (`.elementor-kit-x button`) paint
+	// this <button> otherwise — re-assert the reset above their specificity.
+	& &__avatar {
+		display: block;
+		width: 100%;
+		max-width: var(--sa-ft-size);
+		margin-inline: auto;
+		padding: 0;
+		margin: 0;
+		border: none;
+		border-radius: 50%;
+		background: transparent none;
+		box-shadow: none;
+		min-width: 0;
+		min-height: 0;
+		line-height: 0;
+		appearance: none;
+		-webkit-appearance: none;
+		cursor: pointer;
+
+		&:hover,
+		&:focus {
+			background: transparent none;
+			border: none;
+			box-shadow: none;
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--sa-ft-active-ring);
+			outline-offset: 3px;
+		}
+	}
+
+	// border-box is load-bearing, not tidiness: the ring is sized from `--sa-ft-size`,
+	// so the border has to live INSIDE that number or the avatar renders 6px wider than
+	// the ring assumes and the two stop being concentric.
+	&__avatar-img {
+		position: relative;
+		display: block;
+		box-sizing: border-box;
+		width: min(var(--sa-ft-size), 100%);
+		aspect-ratio: 1;
+		margin-inline: auto;
+		border-radius: 50%;
+		overflow: hidden;
+		// Photo, pale gap, thin ring — the border draws the gap and the spread shadow
+		// draws the ring, so both follow the avatar's own box at any size.
+		border: 3px solid var(--sa-ft-avatar-gap, #fff);
+		box-shadow:
+			0 0 0 1.5px var(--sa-ft-avatar-ring),
+			0 6px 16px -8px rgba(15, 23, 42, .18);
+		opacity: var(--sa-ft-inactive-opacity);
+		// NO entrance animation here. This element owns the active-state scale, and an
+		// animation on the same property wins over it for as long as it is applied —
+		// a staggered pop left avatars parked at scale(.4), sized wrong and detached
+		// from their ring. The active scale is the only transform this element gets.
+		transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .45s ease, box-shadow .45s ease, border-color .45s ease;
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+	}
+
+	&__avatar:hover .sa-fancy-testimonial__avatar-img {
+		opacity: 1;
+	}
+
+	// --- Wave layout ------------------------------------------------------
+	// Per-layout sizing defaults. The avatars ARE the design in Wave and Cluster, so
+	// they are sized generously here; the Avatar Size control (two classes deep) still
+	// outranks these the moment it is touched.
+	&--wave {
+		--sa-ft-avatar-size: 104px;
+		// The rail reads left to right, so the active avatar has to carry more weight
+		// than on the ring — it competes with its neighbours instead of standing alone.
+		--sa-ft-active-scale: 1.32;
+	}
+
+	// The rail is a Swiper of avatars; JS lifts each slide onto the drawn curve by
+	// writing `--sa-ft-wy` — the only per-slide style, so Swiper keeps full control
+	// of the horizontal translate.
+	// The extra avatar-size worth of height is headroom for the active avatar's scale
+	// and its ring — the rail must clip horizontally, so anything taller than this box
+	// gets sliced off at the top and bottom.
+	&__wave {
+		position: relative;
+		min-height: calc(200px + var(--sa-ft-avatar-size) * .9);
+	}
+
+	&__wave-path {
+		position: absolute;
+		left: 0;
+		top: 50%;
+		width: 100%;
+		height: 200px;         // 1 viewBox unit = 1px, so JS and the path agree
+		transform: translateY(-50%);
+		fill: none;
+		stroke: var(--sa-ft-path-color);
+		stroke-width: 1.5;
+		stroke-dasharray: 1 7;
+		stroke-linecap: round;
+		pointer-events: none;
+	}
+
+	// Node markers where the curve crosses the middle line.
+	&__wave-dot {
+		position: absolute;
+		top: 50%;
+		width: 7px;
+		height: 7px;
+		margin: -3.5px 0 0 -3.5px;
+		border-radius: 50%;
+		background: var(--sa-ft-dot-color);
+		pointer-events: none;
+	}
+
+	// Absolute + inset, so the rail has a real height for Swiper's `height: 100%`
+	// slides to resolve against — otherwise the avatars collapse to nothing.
+	&__rail {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+	}
+
+	// Until Swiper sizes them, every slide is 100% wide and they stack on top of each
+	// other — show only the first, exactly as the review slider does.
+	&__rail:not(.swiper-initialized) .swiper-slide:not(:first-child) {
+		display: none;
+	}
+
+	&__spot--wave {
+		--sa-ft-size: calc(var(--sa-ft-avatar-size) * var(--sa-ft-scale, 1));
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		transform: translateY(var(--sa-ft-wy, 0));
+	}
+
+	&__wave-bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 16px 24px;
+		margin-top: 28px;
+		padding: 0 var(--sa-ft-inset);
+	}
+
+	// --- Cluster layout ---------------------------------------------------
+	&--cluster {
+		--sa-ft-avatar-size: 96px;
+		--sa-ft-feature-size: 240px;
+	}
+
+	// A strict grid: every row lines up and every column lines up. Each column keeps a
+	// fixed width (the widest avatar), so the vertical alignment holds all the way
+	// across, and every SECOND column drops by one fixed stagger step.
+	//
+	// The column count must stay EVEN. `nth-child` parity is what marks a column as
+	// staggered, and with an odd count that parity flips on every new row — the neat
+	// two-line rhythm turns into a diagonal.
+	&__wall {
+		display: grid;
+		grid-template-columns: repeat(var(--sa-ft-wall-cols, 10), 1fr);
+		justify-content: center;
+		column-gap: var(--sa-ft-wall-gap);
+		// A stagger is a transform and reserves no space, so the row gap pays for it.
+		row-gap: calc(var(--sa-ft-wall-gap) + var(--sa-ft-wall-stagger));
+		width: 100%;
+		margin: 0 0 44px;
+		padding: 0 var(--sa-ft-inset) var(--sa-ft-wall-stagger);
+	}
+
+	&__spot--wall:nth-child(even) {
+		transform: translateY(var(--sa-ft-wall-stagger));
+	}
+
+	// The two accent circles sit on the wrapper, not the avatar — the avatar clips its
+	// own overflow to stay round, so anything drawn on it would be cut away.
+	// Constant size on every slide. Tying the avatar's height to the review beside it
+	// made it grow and shrink from slide to slide, which reads as a bug — so the avatar
+	// is a fixed square and effectively sets the block's minimum height, while a longer
+	// review is free to make the slide taller.
+	// The basis must be a real length: with `auto`, the column sized itself from the
+	// avatar while the avatar sized itself from the column, and the pair collapsed.
+	// Shrink is left on, so the avatar scales down with the column on narrow screens.
+	&__feature {
+		flex: 0 1 var(--sa-ft-feature-size);
+		max-width: var(--sa-ft-feature-size);
+		position: relative;
+	}
+
+	&__feature-avatar {
+		position: relative;
+		box-sizing: border-box;
+		z-index: 1;
+		width: 100%;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		overflow: hidden;
+		border: 6px solid var(--sa-ft-avatar-gap, #fff);
+		box-shadow:
+			0 0 0 2px var(--sa-ft-avatar-ring),
+			0 18px 40px -22px rgba(15, 23, 42, .4);
+
+		img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+	}
+
+	// --- Review card ------------------------------------------------------
+	// `overflow: visible` is deliberate: every layout uses the fade effect, so there is
+	// nothing to clip horizontally, and hiding overflow cut the featured avatar's ring
+	// and drop shadow off at the slider's edge.
+	&__slider {
+		position: relative;
+		z-index: 2;
+		max-width: 100%;
+	}
+
+	&--wave &__slider {
+		flex: 1 1 240px;
+		min-width: 0;
+		max-width: 520px;
+	}
+
+	&--cluster &__slider {
+		width: 100%;
+	}
+
+	// The gap has to clear BOTH the accent discs on the avatar's shoulder and the quote
+	// mark hanging off the text's left edge, or the two decorations sit on top of
+	// each other.
+	&--cluster .swiper-slide {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 40px 92px;
+		padding: var(--sa-ft-feature-bleed, 26px) var(--sa-ft-inset, 3%);
+	}
+
+	// Opening mark hangs to the left of the text; closing mark sits far bottom-right of
+	// the slide, mirrored. Both are decoration, so they never take part in the flow.
+	// Positioning is driven by the Featured Alignment control: absolute (hanging beside
+	// the review) when left-aligned, static (in the flow) once centred, so nothing hangs
+	// off the edge when the review stacks under the avatar.
+	&--cluster &__quote {
+		position: var(--sa-ft-quote-pos, absolute);
+		left: calc(var(--sa-ft-quote-gap, 58px) * -1);
+		top: 0;
+		margin: 0 0 10px;
+		color: var(--sa-ft-accent);
+
+		svg {
+			width: 40px;
+			height: auto;
+		}
+	}
+
+	&--cluster &__quote--close {
+		left: auto;
+		top: auto;
+		right: 0;
+		bottom: 0;
+		margin: 10px 0 0;
+		transform: rotate(180deg);
+	}
+
+	&--cluster &__card {
+		flex: 1 1 320px;
+		min-width: 0;
+		padding-left: var(--sa-ft-quote-gap, 58px);
+		// Room for the closing mark only while it is hanging; centred, it is in the flow.
+		padding-right: calc(var(--sa-ft-quote-gap, 58px) + 6px);
+	}
+
+	&--cluster &__text {
+		font-size: 1.25em;
+		line-height: 1.6;
+	}
+
+	&--cluster &__meta {
+		margin-top: 22px;
+	}
+
+	// Pre-init guard: without Swiper the slides would stack — show the first only.
+	&__slider:not(.swiper-initialized) .swiper-slide:not(:first-child) {
+		display: none;
+	}
+
+	// Bare by default — both layouts sit the review on the page rather than on a panel.
+	// The Review Card style section (background, border, radius, padding, shadow) is
+	// what puts chrome on it, so nothing has to be un-styled here first.
+	&__card {
+		position: relative;
+		text-align: center;
+	}
+
+	&__quote {
+		display: inline-flex;
+		color: #c7d2fe;
+		margin-bottom: 18px;
+	}
+
+	// Read More link — an <a>, so theme `button` rules cannot repaint it, with colour
+	// pinned in every state for the same reason.
+	& &__more {
+		display: inline;
+		margin-left: 6px;
+		color: var(--sa-ft-more-color, #8b5cf6);
+		background: none;
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+
+		&:hover,
+		&:focus,
+		&:active {
+			color: var(--sa-ft-more-color-hover, var(--sa-ft-more-color, #8b5cf6));
+			background: none;
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+	}
+
+	&__text {
+		font-size: 1.15em;
+		line-height: 1.7;
+		margin-bottom: 20px;
+	}
+
+	&__rating {
+		position: relative;
+		display: inline-block;
+		line-height: 1;
+		font-size: var(--sa-ft-rating-size);
+		letter-spacing: 3px;
+		color: var(--sa-ft-rating-unmarked-color);
+		margin-bottom: 18px;
+	}
+
+	&__stars--filled {
+		position: absolute;
+		top: 0;
+		left: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		color: var(--sa-ft-rating-color);
+	}
+
+	&__name {
+		font-weight: 700;
+		font-size: 1.05em;
+	}
+
+	&__role {
+		font-size: .85em;
+		margin-top: 2px;
+
+		// Faded by default, but carried on `color` rather than `opacity` so the
+		// Designation Color control renders exactly what the picker shows — an
+		// opacity here would composite on top of it and no picked value could
+		// reach the screen. Pick an rgba/hex8 colour to fade it differently.
+		color: inherit;
+		color: color-mix(in srgb, currentColor 70%, transparent);
+	}
+
+	// --- Navigation -------------------------------------------------------
+	// Cluster puts the pair under the review. In Wave
+	// the two buttons are rendered separately, flanking the text — no `__nav` at all.
+	&__nav {
+		display: flex;
+		justify-content: center;
+		gap: 10px;
+		z-index: 4;
+	}
+
+	&--cluster &__nav {
+		margin-top: 28px;
+	}
+
+	// Rendered as an <a>, so the kit's `button` rules miss it entirely. The reset stays
+	// because link rules leak just as readily — hence the doubled class.
+	& &__nav-btn {
+		text-decoration: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		width: var(--sa-ft-nav-size);
+		height: var(--sa-ft-nav-size);
+		min-width: 0;
+		min-height: 0;
+		padding: 0;
+		margin: 0;
+		border: 1px solid var(--sa-ft-nav-border, rgba(15, 23, 42, .12));
+		border-radius: 50%;
+		appearance: none;
+		-webkit-appearance: none;
+		cursor: pointer;
+		// Colour comes from a variable that every state re-reads. A theme styling
+		// `button:focus` otherwise repaints the arrow after a click — and since the
+		// glyph is `fill="currentColor"`, the arrow simply disappears.
+		color: var(--sa-ft-nav-color, #334155);
+		background: transparent none;
+		box-shadow: none;
+		transition: color .3s ease, background .3s ease, border-color .3s ease, transform .3s ease;
+
+		&:hover,
+		&:focus,
+		&:active {
+			color: var(--sa-ft-nav-color, #334155);
+			background: transparent none;
+			border-color: var(--sa-ft-nav-border, rgba(15, 23, 42, .12));
+			box-shadow: none;
+		}
+
+		&:hover {
+			transform: translateY(-2px);
+		}
+
+		&:focus {
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--sa-ft-active-ring);
+			outline-offset: 3px;
+		}
+
+		svg {
+			width: calc(var(--sa-ft-nav-size) * .3);
+			height: auto;
+		}
+	}
+
+	// Incoming card content rises in. Swiper adds `.swiper-slide-active`, and adding a
+	// class is enough to start a CSS animation — no scripting, no library.
+	.swiper-slide-active &__card > * {
+		animation: sa-ft-rise .5s ease-out backwards;
+
+		&:nth-child(2) { animation-delay: 70ms; }
+		&:nth-child(3) { animation-delay: 140ms; }
+		&:nth-child(4) { animation-delay: 210ms; }
+	}
+
+	// JS stamps this from matchMedia; kills every decorative animation at once.
+	// (A media query would live here, but breakpoints in this file belong to controls.)
+	&.sa-ft-reduced * {
+		animation: none !important;
+	}
+}
+
+@keyframes sa-ft-rise {
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
+}
+
+// RTL: the ring angles are symmetric, and the centering translate is direction-neutral.
+
+// Stacked state. A container query, NOT a media query: this is about the widget running
+// out of room, and it also works on a page whose widget was saved before the Featured
+// Alignment control existed (Elementor only writes CSS for settings a widget has saved).
+// The control outranks this whenever it is set — its selector carries the element class.
+@container (max-width: 700px) {
+
+	.sa-fancy-testimonial--cluster .sa-fancy-testimonial__card {
+		--sa-ft-quote-pos: static;
+		--sa-ft-quote-gap: 0px;
+		text-align: center;
+	}
+
+	// Ten columns across a phone leaves ~18px per avatar. The Wall Columns control
+	// overrides this the moment it is saved; until then the wall still has to be usable.
+	.sa-fancy-testimonial__wall {
+		--sa-ft-wall-cols: 6;
+	}
+}
+
+@container (max-width: 480px) {
+
+	.sa-fancy-testimonial__wall {
+		--sa-ft-wall-cols: 4;
+	}
+}
+
+// Wave navigation: keep the two arrows together once `[prev][slider][next]` stops fitting.
+//
+// Threshold, derived from the real geometry: `__wave-bottom` has `padding: 0 3%`
+// (--sa-ft-inset), so the flex line gets 0.94 * W. The three items' HYPOTHETICAL main sizes
+// — which is what line-breaking is decided on, before any shrinking — are 40px (prev,
+// `flex: none` at --sa-ft-nav-size), 240px (slider, `flex: 1 1 240px`) and 40px (next), plus
+// two 24px column gaps: 368px. So the row breaks at 0.94W < 368, i.e. W < ~392px. 400px
+// leaves a few px of slack for rounding without stacking a row that still fits.
+//
+// This block must NOT be merged into the 480px container query above: between 392px and
+// 480px the row still fits on one line, and stacking it there is a visible layout change on
+// a narrow desktop column, a 3-up grid cell or a tablet sidebar.
+//
+// Caveat: 392px assumes the default 40px arrows. Navigation > Size spans 28–80px, which moves
+// the true break point to ~366px / ~477px. A container query condition cannot read a custom
+// property, so no single number covers the range; 400px is tuned to the default, and the
+// `order` swap below is exactly what makes a query (rather than a self-deriving flex-basis)
+// unavoidable — `order: -1` is correct only in the wrapped state.
+@container (max-width: 400px) {
+
+	// Without `order`, the 100% basis breaks the line AFTER `prev`, so each arrow gets a row
+	// of its own. Pulled first, the slider takes row one and the two arrows wrap together
+	// onto row two, where the parent's `justify-content: center` centres the pair.
+	.sa-fancy-testimonial--wave .sa-fancy-testimonial__slider {
+		order: -1;
+		flex-basis: 100%;
+	}
+}

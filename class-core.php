@@ -77,7 +77,10 @@ final class Core {
 		require_once SKY_ADDONS_INC_PATH . 'custom-scripts/class-custom-scripts-loader.php';
 
 		if ( is_admin() ) {
-			require_once SKY_ADDONS_INC_PATH . 'class-admin-feeds.php';
+			require_once SKY_ADDONS_INC_PATH . 'admin/class-usage-tracking.php';
+			require_once SKY_ADDONS_INC_PATH . 'admin/class-review-notice.php';
+			Admin\Usage_Tracking::init();
+			Admin\Review_Notice::init();
 		}
 	}
 
@@ -171,10 +174,12 @@ final class Core {
 			'pro_version' => defined( 'SKY_ADDONS_PRO_VERSION' ) ? SKY_ADDONS_PRO_VERSION : '',
 			'nonce'       => wp_create_nonce( 'sky_addons_nonce' ),
 			'assets_url'  => SKY_ADDONS_ASSETS_URL,
-			'logo'        => SKY_ADDONS_ASSETS_URL . 'images/sky-logo-gradient.png',
+			'logo'        => SKY_ADDONS_ASSETS_URL . 'images/logo-animated.svg',
 			'root_url'    => SKY_ADDONS_URL,
 			'pro_init'    => apply_filters( 'sky_addons_pro_init', false ),
 			'system_info' => $this->get_system_info(),
+			'post_types'  => $this->get_viewable_post_types(),
+			'usage_tracking' => Admin\Usage_Tracking::is_allowed(),
 			'current_user' => [
 				'domain'       => esc_url( home_url() ),
 				'display_name' => wp_get_current_user()->display_name,
@@ -190,6 +195,32 @@ final class Core {
 		 * @param array $config
 		 */
 		return apply_filters( 'sky_addons/admin/config', $config );
+	}
+
+	/**
+	 * Viewable post types for the Theme Builder "Applies To" selector.
+	 *
+	 * Built in PHP rather than fetched from /wp/v2/types: the REST list skips
+	 * post types registered without `show_in_rest` (common in themes and older
+	 * plugins) and comes back empty when a security plugin blocks the REST API.
+	 *
+	 * @return array[] Each item: label, value (post type slug).
+	 */
+	public function get_viewable_post_types() {
+		$options = [];
+
+		foreach ( get_post_types( [], 'objects' ) as $post_type ) {
+			if ( ! is_post_type_viewable( $post_type ) ) {
+				continue;
+			}
+
+			$options[] = [
+				'label' => $post_type->labels->name ? $post_type->labels->name : $post_type->name,
+				'value' => $post_type->name,
+			];
+		}
+
+		return $options;
 	}
 
 	/**

@@ -74,13 +74,14 @@ class Dynamic_Tag_Archive_Meta_Image extends Data_Tag {
 			// Get author ID
 			$author_id = get_queried_object_id();
 			if ( $author_id ) {
-				$value = get_user_meta( $author_id, $meta_key, true );
+				// Key comes from tag settings: same rule as the User Meta tag.
+				$value = $this->can_show_private_user_data( $author_id ) && $this->can_read_meta_key( 'user', $meta_key, $author_id ) ? get_user_meta( $author_id, $meta_key, true ) : null;
 			}
 		} elseif ( is_category() || is_tag() || is_tax() ) {
 			// Get term ID
 			$term_id = get_queried_object_id();
 			if ( $term_id ) {
-				$value = get_term_meta( $term_id, $meta_key, true );
+				$value = $this->can_read_meta_key( 'term', $meta_key, $term_id ) ? get_term_meta( $term_id, $meta_key, true ) : null;
 			}
 		}
 

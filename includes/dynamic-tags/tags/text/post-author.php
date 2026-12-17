@@ -66,11 +66,12 @@ class Dynamic_Tag_Post_Author extends \Elementor\Core\DynamicTags\Tag {
 		if ( ! $post_id ) {
 			return;
 		}
+		// A selected post ID comes from tag settings: only a post the viewer may read.
 		$post = get_post( $post_id );
-		if ( ! $post ) {
+		if ( ! $post || ! sky_addons_can_render_template( $post->ID ) ) {
 			return;
 		}
-		$author_id = $post->post_author;
+		$author_id = (int) $post->post_author;
 		$data_type = $settings['sky_author_data_type'] ?? 'display_name';
 		$output    = '';
 		switch ( $data_type ) {
@@ -78,7 +79,7 @@ class Dynamic_Tag_Post_Author extends \Elementor\Core\DynamicTags\Tag {
 				$output = get_the_author_meta( 'description', $author_id );
 				break;
 			case 'user_email':
-				$output = get_the_author_meta( 'user_email', $author_id );
+				$output = $this->can_show_private_user_data( $author_id ) ? get_the_author_meta( 'user_email', $author_id ) : '';
 				break;
 			case 'first_name':
 				$output = get_the_author_meta( 'first_name', $author_id );
@@ -87,7 +88,8 @@ class Dynamic_Tag_Post_Author extends \Elementor\Core\DynamicTags\Tag {
 				$output = get_the_author_meta( 'last_name', $author_id );
 				break;
 			case 'user_login':
-				$output = get_the_author_meta( 'user_login', $author_id );
+				// Login name helps brute-force attacks: same rule as email.
+				$output = $this->can_show_private_user_data( $author_id ) ? get_the_author_meta( 'user_login', $author_id ) : '';
 				break;
 			case 'user_role':
 				$user   = get_userdata( $author_id );
@@ -101,6 +103,7 @@ class Dynamic_Tag_Post_Author extends \Elementor\Core\DynamicTags\Tag {
 				$output = get_the_author_meta( 'display_name', $author_id );
 				break;
 		}
-		echo wp_kses_post( $this->apply_word_limit( $output ) );
+		// The author writes these fields: encode [ ] so do_shortcode() cannot run them.
+		echo $this->neutralize_shortcodes( wp_kses_post( $this->apply_word_limit( $output ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped, then brackets encoded.
 	}
 }

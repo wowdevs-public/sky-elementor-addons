@@ -127,24 +127,7 @@ class Template_Router {
 	private function route_singular( $fallback ) {
 		$template_id = $this->get_template_id( 'single' );
 
-		if ( ! $template_id ) {
-			return $fallback;
-		}
-
-		$post_type = (string) get_post_type( get_queried_object_id() );
-		$target    = Builder_Context::instance()->get_template_post_type( $template_id );
-
-		if ( self::SCOPE_ANY === $target ) {
-			// Every singular screen: pages with no page template, the static
-			// front page, attachments, products, any custom post type.
-			$matched = true;
-		} elseif ( $target ) {
-			$matched = ( $post_type === $target );
-		} else {
-			$matched = $this->matches_legacy_singular_scope( $post_type );
-		}
-
-		if ( ! $matched ) {
+		if ( ! $template_id || ! $this->singular_fits( $template_id ) ) {
 			return $fallback;
 		}
 
@@ -167,20 +150,96 @@ class Template_Router {
 	private function route_search( $fallback ) {
 		$template_id = $this->get_template_id( 'archive' );
 
-		if ( ! $template_id ) {
-			return $fallback;
-		}
-
-		$context = Builder_Context::instance();
-
-		if (
-			self::SCOPE_ANY !== $context->get_template_post_type( $template_id )
-			&& ! $context->template_targets_search( $template_id )
-		) {
+		if ( ! $template_id || ! $this->search_fits( $template_id ) ) {
 			return $fallback;
 		}
 
 		return $this->route( 'search', [ 'pages/search', 'posts/archive' ], $fallback );
+	}
+
+	/**
+	 * Can this template render the current screen, judged by its post-type scope?
+	 *
+	 * The same checks route_*() apply, exposed so Theme_Builder can drop a
+	 * Single/Archive candidate that targets another post type *before* picking
+	 * one. Without that, the last matching template won even when it targeted a
+	 * different post type, and the screen fell back to the theme — a Services
+	 * Single knocked out the Posts Single on every post.
+	 *
+	 * Screens the type never routes (a Single on an archive, header/footer, …)
+	 * return true, so candidate selection there is exactly as before.
+	 *
+	 * @param string $type        Template type meta: 'single' or 'archive'.
+	 * @param int    $template_id
+	 * @return bool
+	 */
+	public function fits_screen( $type, $template_id ) {
+		if ( is_404() ) {
+			return true;
+		}
+
+		if ( 'single' === $type && ! is_search() && is_singular() ) {
+			return $this->singular_fits( $template_id );
+		}
+
+		if ( 'archive' === $type ) {
+			if ( is_search() ) {
+				return $this->search_fits( $template_id );
+			}
+
+			if ( ! is_singular() && ( is_archive() || is_home() ) ) {
+				return $this->archive_fits( $template_id );
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * @param int $template_id
+	 * @return bool
+	 */
+	private function singular_fits( $template_id ) {
+		$post_type = (string) get_post_type( get_queried_object_id() );
+		$target    = Builder_Context::instance()->get_template_post_type( $template_id );
+
+		if ( self::SCOPE_ANY === $target ) {
+			// Every singular screen: pages with no page template, the static
+			// front page, attachments, products, any custom post type.
+			return true;
+		}
+
+		if ( $target ) {
+			return $post_type === $target;
+		}
+
+		return $this->matches_legacy_singular_scope( $post_type );
+	}
+
+	/**
+	 * @param int $template_id
+	 * @return bool
+	 */
+	private function search_fits( $template_id ) {
+		$context = Builder_Context::instance();
+
+		return self::SCOPE_ANY === $context->get_template_post_type( $template_id )
+			|| $context->template_targets_search( $template_id );
+	}
+
+	/**
+	 * @param int $template_id
+	 * @return bool
+	 */
+	private function archive_fits( $template_id ) {
+		$target = Builder_Context::instance()->get_template_post_type( $template_id );
+
+		if ( self::SCOPE_ANY === $target ) {
+			return true;
+		}
+
+		// No target = legacy scope: the `post` post type only.
+		return ( $target ? $target : 'post' ) === $this->get_archive_post_type();
 	}
 
 	/**
@@ -213,19 +272,8 @@ class Template_Router {
 	private function route_archive( $fallback ) {
 		$template_id = $this->get_template_id( 'archive' );
 
-		if ( ! $template_id ) {
+		if ( ! $template_id || ! $this->archive_fits( $template_id ) ) {
 			return $fallback;
-		}
-
-		$target = Builder_Context::instance()->get_template_post_type( $template_id );
-
-		if ( self::SCOPE_ANY !== $target ) {
-			// No target = legacy scope: the `post` post type only.
-			$post_type = $this->get_archive_post_type();
-
-			if ( ( $target ? $target : 'post' ) !== $post_type ) {
-				return $fallback;
-			}
 		}
 
 		if ( is_category() ) {

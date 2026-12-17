@@ -1,0 +1,666 @@
+// Variables
+@primary-color: #e0528d;
+@text-color: #181a1e;
+@bg-white: #fff;
+@bg-light: #f7f7f7;
+@text-dark: #333;
+
+// Modern surface tokens
+@border-soft: rgba(16, 24, 40, 0.08);
+@accent-soft: rgba(224, 82, 141, 0.08);
+@shadow-menu: 0 12px 32px -12px rgba(16, 24, 40, 0.22), 0 4px 10px -6px rgba(16, 24, 40, 0.12);
+
+.elementor-widget-sky-nav-menu {
+  .sky-nav-menu-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    width: 100%;
+    position: relative; // anchor for full-width mega panels
+  }
+
+  .sky-nav-menu {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .sa-arrow {
+    display: flex;
+    font-size: 16px;
+
+    svg {
+      height: 1em;
+      width: 1em;
+    }
+  }
+
+  // Menu item badge — small pill next to the title. Default look; fully
+  // restyle via the "Menu Badge" style section.
+  .sa-menu-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: @bg-white;
+    background: @primary-color;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+}
+
+.sky-nav-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+
+
+  // :not(...) + child combinators keep these rules on menu structure only,
+  // so they never bleed into Elementor template content in a mega panel.
+  li:not(.sky-mega-panel-inner li) {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    position: relative;
+
+    >ul.sky-nav-menu-dropdown-nav {
+      display: none;
+    }
+
+    >a {
+      color: @text-color;
+
+      i {
+        padding-right: 5px;
+        color: @primary-color;
+      }
+    }
+
+    &.menu-active>a {
+      color: @primary-color;
+    }
+
+    .menu-active {
+      position: relative;
+    }
+  }
+
+  >li>a {
+    display: flex;
+    align-items: center;
+    padding: 18px 20px 18px 12px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: @text-color;
+    white-space: nowrap;
+
+    >.sa-arrow {
+      margin-left: 15px;
+      font-size: 16px;
+      font-weight: 300;
+    }
+  }
+
+  // Sub Menu Styles
+  li ul.sub-menu {
+    background: @bg-white;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    position: absolute;
+    z-index: 99;
+    display: none;
+    flex-direction: column;
+    min-width: 220px;
+    top: 100%;
+    left: 0;
+    border: 1px solid @border-soft;
+    box-shadow: @shadow-menu;
+    border-radius: 12px;
+
+    >li {
+      width: 100%;
+      position: relative;
+      display: flex;
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        width: 100%;
+        border-radius: 8px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        i {
+          padding-right: 10px;
+        }
+
+        >.sa-arrow {
+          margin-left: auto;
+          font-size: 16px;
+          font-weight: 300;
+        }
+
+        &:hover {
+          background-color: @accent-soft;
+          color: @primary-color;
+        }
+      }
+
+      ul.sub-menu {
+        position: absolute;
+        left: 100%;
+        top: -6px;
+      }
+    }
+  }
+}
+
+// Mega Menu (template) dropdown — horizontal
+// Panel offset. The Offset controls only set `--sa-dropdown-offset` / `--sa-mega-offset`
+// on the top-level <li>; the margin and the hover bridge are both derived from them
+// here, so the two can never drift apart.
+//
+// The bridge matters. An absolutely positioned panel is still a DOM descendant of the
+// <li>, so hovering the panel never fires `mouseleave` — but the gap between them
+// belongs to neither box, and crossing it closes the panel before you arrive. The
+// `::after` fills exactly that strip. It sits on the <li>, not on the panel, because
+// `mega_menu_border_radius` puts `overflow:hidden` on the panel and would clip anything
+// drawn outside it. An unset offset resolves to `0px`, so the strip has no height and
+// intercepts nothing.
+//
+// `.sky-nav-menu-wrapper` is in the selector for weight: `.sky-nav-menu li ul.sub-menu`
+// sets `margin:0` at the same (0,2,2) as an unprefixed rule here would be, and wins the
+// tie on source order — the margin silently never applies.
+.sky-nav-menu-wrapper .sky-nav-menu > li {
+  > ul.sky-nav-menu-dropdown-nav {
+    margin-top: var(--sa-dropdown-offset, 0px);
+  }
+
+  > .sky-nav-mega-menu-panel {
+    margin-top: var(--sa-mega-offset, 0px);
+  }
+
+  &.sky-nav-menu-parent::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: var(--sa-dropdown-offset, 0px);
+  }
+
+  &.sky-nav-mega-menu::after {
+    height: var(--sa-mega-offset, 0px);
+  }
+}
+
+.sky-nav-menu {
+  .sky-nav-mega-menu-panel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 99;
+    min-width: 300px;
+    background: @bg-white;
+    border: 1px solid @border-soft;
+    box-shadow: @shadow-menu;
+    border-radius: 14px;
+
+    .sky-mega-panel-inner {
+      padding: 24px;
+    }
+  }
+
+  // A dropdown panel is anchored to its item's left edge, so a wide one on a
+  // right-hand item runs off the screen. The clamp keeps it inside the viewport;
+  // the flip class — added by the JS when the panel would overshoot — re-anchors it
+  // to the item's right edge instead. Only dropdown layout: `center` owns its
+  // transform and `full` spans the nav bar, so neither can overshoot this way.
+  .sky-mega-dropdown > .sky-nav-mega-menu-panel {
+    max-width: calc(100vw - 32px);
+  }
+
+  .sky-nav-mega-menu-panel.sky-mega-flip {
+    left: auto;
+    right: 0;
+  }
+
+  // Aligned to the header's own container. `left`/`width` are measured and set
+  // inline by the JS: the container that has to be matched (`.e-con-inner` on a
+  // boxed header) is not a positioned ancestor, so no CSS selector inside this
+  // widget can reach it — `left:0;right:0` would only ever span the <nav>, which
+  // is as wide as whatever column the widget sits in.
+  .sky-mega-container > .sky-nav-mega-menu-panel {
+    right: auto;
+    max-width: none;
+  }
+
+  // Centered under the item
+  .sky-mega-center > .sky-nav-mega-menu-panel {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+  // Full width — panel spans the whole nav bar (Stripe/Shopify style).
+  // High-specificity selector needed to beat the scoped li{position:relative}.
+  li.sky-nav-mega-menu.sky-mega-full {
+    position: static;
+  }
+
+  .sky-mega-full > .sky-nav-mega-menu-panel {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+
+  // Entrance motion — runs when jQuery reveals the panel (display none -> block).
+  // Opacity-only on the mega panel so it never fights the centered/full transforms.
+  li ul.sub-menu {
+    animation: saDropIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sky-nav-mega-menu-panel {
+    animation: saFadeIn 0.22s ease;
+  }
+
+  .sky-mega-panel-inner {
+    animation: saDropIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  // Open-state feedback: spin the top-level dropdown arrow.
+  .sa-arrow svg {
+    transition: transform 0.25s ease;
+  }
+
+  > li.menu-active > a > .sa-arrow svg {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes saDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes saFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sky-nav-menu li ul.sub-menu,
+  .sky-nav-menu .sky-nav-mega-menu-panel,
+  .sky-nav-menu .sky-mega-panel-inner {
+    animation: none;
+  }
+}
+
+// Hamburger Menu Styles
+.elementor-widget-sky-nav-menu {
+  .sa-hb-btn {
+    font-size: 24px;
+    font-weight: 600;
+    color: @text-color;
+    cursor: pointer;
+    background: transparent;
+    color: #000;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+
+    svg {
+      height: 1em;
+      width: 1em;
+      fill: currentColor;
+    }
+
+    &:hover {
+      color: #fff;
+      background: var(--e-global-color-primary, @primary-color);
+      border-color: var(--e-global-color-primary, @primary-color);
+    }
+  }
+    .sa-hb-wrapper {
+      display: none;
+    }
+    
+    .sa-offcanvas-wrapper {
+      position: fixed;
+      top: 0;
+      left: var(--offcanvas-left-offset, -450px);
+      z-index: 99999;
+      display: flex;
+      // Being off-screen is not enough on its own. `left` is resolved against the
+      // containing block, and any ancestor with transform, filter or backdrop-filter
+      // becomes the containing block for a fixed element — a header container with a
+      // glass blur pulls the panel back inside itself, so part of it lands on screen.
+      // `visibility` doesn't depend on where the box ends up. The JS portal keeps the
+      // geometry right too; this is the guard that holds even before it runs.
+      visibility: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      // Plain column, packed from the top. `column-reverse` + `justify-content:flex-end`
+      // put the overflow past the container's start edge, which browsers refuse to
+      // scroll to: a long menu measured scrollHeight === clientHeight while its last
+      // item sat 900px below the fold, so the panel could not be scrolled at all.
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 0 0 10px;
+      max-width: 350px;
+      width: 100%;
+      height: 100%;
+      background: @bg-light;
+      // Visibility flips instantly on open, and only after the slide-out finishes on
+      // close, so the panel stays paintable for the whole 600ms exit.
+      transition: left 600ms cubic-bezier(.6, .1, .68, .53) 0ms, visibility 0s linear 600ms;
+
+      // Slim overlay-style scrollbar. Firefox takes the standard properties; WebKit
+      // still needs the pseudo-elements, and both are scoped to the panel so nothing
+      // else on the page inherits them.
+      scrollbar-width: thin;
+      scrollbar-color: rgba(16, 24, 40, 0.2) transparent;
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(16, 24, 40, 0.2);
+        border-radius: 999px;
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        background: rgba(16, 24, 40, 0.35);
+      }
+      box-shadow: 0 10px 30px 0 transparent(0, 0, 0, 0.1);
+    
+      .sky-logo-link img {
+        width: 80px;
+        height: auto;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      }
+    
+      .sky-offcanvas-header {
+        padding: 24px 20px;
+        background: linear-gradient(135deg, #fff 0%, #fcfcfc 100%);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+    
+      .sa-hb-btn-close {
+        transition: transform 0.3s ease;
+        cursor: pointer;
+    
+        svg {
+          width: 16px;
+          height: 16px;
+          fill: currentColor;
+        }
+    
+        &:hover {
+          transform: rotate(90deg);
+          color: @primary-color;
+        }
+      }
+    }
+    
+    // PHP prints `hidden` on the wrapper so it can never paint in the content
+    // flow before this file applies. Author rules beat the UA origin, so the
+    // panel goes back to being merely off-screen as soon as this lands; the
+    // attribute-qualified selector also outranks a bare `[hidden]` reset from a
+    // theme, which would otherwise kill the slide-out transition on close.
+    .sa-offcanvas-wrapper[hidden] {
+      display: flex;
+    }
+
+    .sa-offcanvas-wrapper.active {
+      left: 0;
+      visibility: visible;
+      transition: left 600ms cubic-bezier(.6, .1, .68, .53) 0ms, visibility 0s;
+    }
+    
+    // The overlay ships in the markup and the JS closes the panel when it is clicked, but
+    // it had no CSS at all — a zero-height box, so the click target did not exist and
+    // clicking outside the panel never closed it. It stays transparent until the Overlay
+    // Color control sets one, so nothing dims unless the user asks for it.
+    //
+    // It used to sit *inside* the wrapper at `z-index: -1`, on the theory that a negative
+    // z-index puts it behind the panel's own background. It does not: within a stacking
+    // context the element's own background paints first and negative-z children paint on
+    // top of it, so the overlay colour tinted the panel — a panel set to #FFFFFF rendered
+    // grey. It is a sibling now, one step under the wrapper's 99999, so it can only ever
+    // cover the page. Being a sibling it also needs its own visibility, delayed on close
+    // so it stays painted for the whole 600ms slide-out.
+    .sky-offcanvas-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: transparent;
+      z-index: 99998;
+      visibility: hidden;
+      transition: visibility 0s linear 600ms;
+    }
+
+    .sa-offcanvas-wrapper.active + .sky-offcanvas-overlay {
+      visibility: visible;
+      transition: visibility 0s;
+    }
+    
+    .sa-offcanvas {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    
+      ul.sky-nav-menu-dropdown-nav {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      // :not(...) + child combinator keep these on menu structure only,
+      // so they never bleed into template content in a mega panel.
+      li:not(.sky-mega-panel-inner li) {
+        position: relative;
+        display: block;
+        width: 100%;
+        // border-bottom: 1px solid @bg-light;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+        >a {
+          color: @text-color;
+          text-decoration: none;
+          font-size: 16px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          padding: 15px 20px;
+          transition: all 0.3s ease;
+    
+          &:hover {
+            color: @primary-color;
+            background-color: rgba(255, 87, 55, 0.05);
+          }
+    
+          &:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0px;
+            background: linear-gradient(135deg, @primary-color, @primary-color);
+            transition: width .3s cubic-bezier(.25, .46, .45, .94);
+          }
+    
+          &:hover:before {
+            width: 3px;
+          }
+        }
+    
+        // Submenu styles with accordion animation.
+        // Inside the panel a closed submenu is a collapsed `max-height:0` box, not a
+        // `display:none` one, so the `hidden` attribute PHP prints for the anti-flash
+        // guard has to be overturned here — otherwise the accordion could not animate
+        // shut. The attribute-qualified twin also outranks a bare `[hidden]` reset.
+        ul.sky-nav-menu-dropdown-nav,
+        ul.sky-nav-menu-dropdown-nav[hidden] {
+          display: block;
+        }
+
+        ul.sky-nav-menu-dropdown-nav {
+          max-height: 0;
+          overflow: hidden;
+          background-color: rgba(0, 0, 0, 0.03);
+          transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+          &.active {
+            max-height: 500px; // Adjust based on content needs
+          }
+    
+          li {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    
+            a {
+              padding: 12px 20px 12px 40px;
+              font-size: 14px;
+              font-weight: 500;
+              color: lighten(@text-color, 10%);
+    
+              &:hover {
+                color: @primary-color;
+                background-color: rgba(255, 87, 55, 0.08);
+                padding-left: 45px;
+              }
+            }
+    
+            // Third level submenu
+            ul.sky-nav-menu-dropdown-nav {
+              background-color: rgba(0, 0, 0, 0.06);
+    
+              li a {
+                padding-left: 60px;
+                font-size: 13px;
+    
+                &:hover {
+                  padding-left: 65px;
+                }
+              }
+            }
+          }
+        }
+      }
+    
+      .sky-nav-menu-parent {
+        >a {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+    
+          >.sa-arrow {
+            margin-left: auto;
+            font-size: 16px;
+            font-weight: 300;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            margin: -5px;
+            border-radius: 3px;
+            cursor: pointer;
+    
+            &:hover {
+              background-color: rgba(255, 87, 55, 0.1);
+            }
+    
+            svg {
+              width: 16px;
+              height: 16px;
+              transition: transform 0.3s ease;
+              pointer-events: none; // Ensure clicks go to parent
+            }
+          }
+        }
+    
+        // When accordion is open
+        &.accordion-open {
+          >a {
+            color: @primary-color;
+            background-color: rgba(255, 87, 55, 0.1);
+    
+            >.sa-arrow {
+              background-color: rgba(255, 87, 55, 0.2);
+    
+              svg {
+                transform: rotate(180deg);
+              }
+            }
+          }
+        }
+      }
+
+      // Mega Menu (template) panel — accordion reveal inside offcanvas.
+      // Same `hidden` override as the submenu above.
+      .sky-nav-mega-menu-panel,
+      .sky-nav-mega-menu-panel[hidden] {
+        display: block;
+      }
+
+      .sky-nav-mega-menu-panel {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+        &.active {
+          max-height: 2000px;
+        }
+
+        .sky-mega-panel-inner {
+          padding: 15px 20px;
+        }
+      }
+    }
+}
+
+// Responsive collapse (horizontal -> offcanvas) is emitted as a scoped inline
+// <style> per widget in render_responsive_style(), using Elementor's configured
+// breakpoint values. Base state only: hamburger hidden until the media query
+// flips it to flex. See modules/nav-menu/widgets/nav-menu.php.
+//
+// Those inline rules must out-specify the base state, not merely match it: this
+// file is enqueued through get_style_depends(), so in per-widget asset mode its
+// <link> lands in the footer, after the inline <style>. On an equal-specificity
+// tie the later rule wins and the hamburger stays hidden at every width. Keep
+// `.sa-hb-wrapper{display:none}` and `.sky-nav-menu-wrapper{display:flex}` at
+// (0,2,0) — the inline selector is deliberately one class heavier.

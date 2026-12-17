@@ -1,0 +1,276 @@
+@import url(../utils/variables.less);
+
+.sa-ultra-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 1fr;
+    // grid-template-rows: repeat(2, 1fr);
+    grid-row-gap: 20px;
+    grid-column-gap: 20px;
+
+    .sa-post-item {
+        position: relative;
+        grid-column: span 2 / auto;
+        // The item is `display: flex` from `sa-d-flex` in the markup. Stated here because
+        // it is load-bearing once Min Height is set: the image wrapper is the only in-flow
+        // child, and it is the cross-axis stretch — not a height of its own — that grows it
+        // to the item's height. Anything setting `align-items` on this element (a theme
+        // flex utility, an Elementor container default) collapses the wrapper to the
+        // image's natural height and leaves the extra height as bare item background.
+        align-items: stretch;
+
+        &:nth-child(5n+1),
+        &:nth-child(5n+2) {
+            grid-column: span 3 / auto;
+        }
+
+        // Symmetric reveal: the text lifts out as it fades, the button rises in. Both
+        // directions now agree, and neither state offsets content at rest.
+        &:hover {
+
+            .sa-post-meta,
+            .sa-post-category,
+            .sa-post-title,
+            .sa-post-text {
+                transform: translateY(-20px);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            .sa-general-button {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    }
+
+    .sa-post-img-wrapper {
+        position: relative;
+        width: 100%;
+        // Second half of the chain above: as a flex item it takes the item's full height
+        // from the stretch, and `flex: 1 1 auto` keeps it filling the main axis too, so the
+        // photo spans the card in both directions without either dimension being declared
+        // as a length. `.sa-post-img` then fills it via `height: 100%` + `object-fit` from
+        // base.less, which is why Min Height needs no image-height control beside it.
+        flex: 1 1 auto;
+
+        // The scrim inherits the item's corner rounding instead of hardcoding its own, so
+        // the Border Radius controls actually reach it. It was pinned at 0.25rem, which
+        // left a square scrim poking out of a rounded card at any other radius.
+        &:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0, 0, 0, .7) 0, transparent 50%);
+            border-radius: inherit;
+        }
+    }
+
+    // The text block and the Read More button share ONE grid cell, so the button costs no
+    // layout height while it is hidden. In flow it reserved its own box plus `margin-top`,
+    // which left a dead strip under the title on every un-hovered card and made the button
+    // appear well below the text it was replacing. The old `translateY(40px)` resting
+    // offset was compensating for exactly that strip — which is why removing the transform
+    // exposed it. `align-self: end` bottom-aligns the button to the text block, so the two
+    // states occupy the same spot.
+    .sa-post-content-wrapper {
+        position: absolute;
+        bottom: 0px;
+        // `left: 0; right: 0; width: auto` renders identically to the markup's `sa-w-100`,
+        // but leaves right/left as real offsets for the Padding control to write into.
+        left: 0;
+        right: 0;
+        width: auto;
+        display: grid;
+    }
+
+    .sa-post-content-main,
+    .sa-post-content-cta {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    // Stretches on purpose. Do not put `justify-self` on the button — a grid item's own
+    // justify-self always beats the container's justify-items, so the Alignment control
+    // could never move it. Stretched wrapper + inline-block anchor = `text-align` places
+    // it, exactly as it did before the button left the flow.
+    .sa-post-content-cta {
+        align-self: end;
+    }
+
+
+    .sa-post-title {
+        font-size: 1.65rem;
+
+        a {
+            color: #000;
+            background: #fff;
+            padding: 6px;
+            // Not `word-break: break-all` — that splits ordinary words at an arbitrary
+            // letter ("showcase th / eir latest"). `anywhere` only breaks when a word
+            // genuinely cannot fit, which is what a long URL or CJK title needs.
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .sa-post-text {
+        color: #fff;
+    }
+
+    .sa-post-category {
+        font-size: 10px;
+
+        a {
+            border: 1px solid var(--e-global-color-secondary, @color-secondary);
+            padding: 7px 12px;
+            color: #fff;
+            background: var(--e-global-color-secondary, @color-secondary);
+        }
+    }
+
+    .sa-post-meta {
+        grid-gap: 16px;
+        flex-wrap: wrap;
+
+        a {
+            &:hover span {
+                color: var(--e-global-color-secondary, @color-secondary);
+            }
+        }
+    }
+
+    .sa-post-meta .sa-icon-wrap,
+    .sa-post-meta span {
+        font-size: var(--sa-post-meta-size, 14px);
+        color: var(--sa-post-meta-color, #fff);
+    }
+
+    // Resting state must be translateY(0). It used to be translateY(40px) for the whole
+    // group, which pushed the visible content 40px BELOW where the box actually sits — so
+    // Content Padding (and every spacing control) looked like it did nothing: adding 40px
+    // of bottom padding just moved the box up by the same amount the transform pushed it
+    // back down. Only the hidden button rests offset, because it is the thing that moves in.
+    .sa-post-meta,
+    .sa-post-category,
+    .sa-post-title,
+    .sa-post-text,
+    .sa-general-button {
+        transform: translateY(0);
+        transition: transform .8s cubic-bezier(.17, .73, .66, .99) 0s, opacity .4s ease, visibility .4s ease;
+    }
+
+    .sa-general-button {
+        color: #edf2f4;
+        text-transform: capitalize;
+        padding: 0;
+        // No `margin-top` any more — it only existed to space the button below the text in
+        // flow, and the two now share a grid cell.
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+}
+
+@media (min-width:1025px) {
+    .sa-ultra-grid-layout_1 {
+        .sa-ultra-grid {
+            .sa-post-item {
+                position: relative;
+                grid-column: span 2 / auto;
+
+                &:nth-child(5n+1) {
+                    grid-column: span 4 / auto;
+                }
+            }
+        }
+    }
+
+    .sa-ultra-grid-layout_2 {
+        .sa-ultra-grid {
+            .sa-post-item {
+                position: relative;
+                grid-column: span 3 / auto;
+            }
+        }
+    }
+
+    .sa-ultra-grid-layout_3 {
+        .sa-ultra-grid {
+            .sa-post-item {
+                position: relative;
+                grid-column: span 2 / auto;
+                min-height: 360px;
+            }
+        }
+    }
+}
+
+
+@media (max-width:1024px) {
+    .sa-ultra-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        .sa-post-item {
+            position: relative;
+            grid-column: span 1 / auto;
+
+            &:nth-child(5n+1),
+            &:nth-child(5n+2) {
+                grid-column: span 1 / auto;
+            }
+        }
+    }
+}
+
+@media (max-width:767px) {
+    .sa-ultra-grid {
+        grid-template-columns: repeat(1, 1fr);
+
+        .sa-post-item {
+            position: relative;
+            grid-column: span 1;
+
+            &:nth-child(5n+1),
+            &:nth-child(5n+2) {
+                grid-column: span 1;
+            }
+        }
+
+        .sa-post-item {
+            min-height: 320px;
+        }
+    }
+}
+
+// A lone post spans the whole track instead of the 3-of-6 its `:nth-child(5n+1)` span
+// would give it. The span pattern assumes a full run of cards — 3+3+2+2+2 fills two rows
+// of six — so at Posts Per Page 1 the card sat at half width with the other half empty.
+//
+// Scoped through the layout class rather than `.sa-ultra-grid` alone: the per-layout span
+// rules are (0,4,0), and a bare `.sa-ultra-grid .sa-post-item:only-child` would be (0,3,0)
+// and lose to them above 1025px. `prefix_class` puts a `sa-ultra-grid-*` class on every
+// layout including Default, so the attribute selector matches all four and ties at (0,4,0),
+// which source order then settles in this rule's favour. Kept outside the media queries so
+// it holds at every breakpoint.
+[class*="sa-ultra-grid-"] .sa-ultra-grid .sa-post-item:only-child {
+    grid-column: 1 / -1;
+}
+
+// play button
+.sa-ultra-grid {
+    .sa-post-play-button-wrapper {
+        left: 40px;
+        top: 40px;
+        z-index: 1;
+    }
+
+    .sa-post-play-button {
+        padding: 14px;
+        font-size: 12px;
+    }
+}
+
+// end play button

@@ -1,0 +1,215 @@
+.sa-animated-heading {
+
+    .sa-main-heading,
+    .sa-prefix,
+    .sa-suffix {
+        display: inline-block;
+    }
+
+    .sa-main-heading span {
+        display: inline-block;
+    }
+
+    // Space characters in the per-character split styles (split-chars, gravity,
+    // flip-chars, vortex, wave-in). A collapsible space alone inside an
+    // inline-block collapses to zero width, so words run together.
+    //
+    // Only `white-space` belongs here. `display` cannot be set from this rule: it is
+    // `.sa-animated-heading .sa-char-space` (0,2,0) and `.sa-main-heading span` above is
+    // (0,2,1), so the blanket `inline-block` always wins. Anything that has to change the
+    // space span's `display` must go on a selector that also matches `.sa-main-heading`.
+    //
+    // KNOWN LIMITATION — these five styles wrap, but not at word boundaries. Every character
+    // is its own inline-block, i.e. an atomic inline, and UAX #14 LB20 allows a break both
+    // before and after one, so a line can break between ANY two characters and words split
+    // across lines. `white-space: pre` here does not change that: it suppresses breaking
+    // *inside* the space span, while the break opportunities at its edges belong to the
+    // parent. The fix is per-WORD wrappers in `src/js/widgets/animated-heading.js` (what
+    // GSAP's SplitText calls `type: "words,chars"`), which would mean re-indexing the
+    // per-character `animation-delay` in all five builders — deliberately not done here.
+    .sa-char-space {
+        white-space: pre;
+    }
+
+    // Highlight
+    .sa-highlight-word {
+        position: relative;
+        // Own stacking context. Without it the `z-index: -1` sweep below escapes into the
+        // nearest ancestor context and paints BEHIND that ancestor's background, so the
+        // highlight is invisible on any section/card that has one. `z-index: 0` keeps the
+        // pseudo inside this span: above the ancestor's background, still under the text.
+        z-index: 0;
+        display: inline-block;
+        padding: 0 0.1em;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0 -0.1em;
+            background: currentColor;
+            opacity: 0.15;
+            border-radius: 0.15em;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        &.sa--active::before {
+            transform: scaleX(1);
+        }
+    }
+
+    // Reveal
+    .sa-reveal-word {
+        display: inline-block;
+        animation: saRevealIn 0.55s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+
+    // Word Rotate
+    &[data-style="word-rotate"] .sa-main-heading {
+        perspective: 300px;
+        overflow: hidden;
+        vertical-align: bottom;
+        position: relative;
+    }
+
+    .sa-rotate-word {
+        display: inline-block;
+        animation: saWordRotateIn 0.45s ease forwards;
+        transform-origin: center bottom;
+    }
+
+    .sa-rotate-exit {
+        display: inline-block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        animation: saWordRotateOut 0.35s ease forwards;
+        transform-origin: center top;
+    }
+
+    // Split Chars
+    &[data-style="split-chars"] .sa-main-heading {
+        position: relative;
+    }
+
+    .sa-split-char {
+        display: inline-block;
+    }
+
+    // Gravity
+    &[data-style="gravity"] .sa-main-heading {
+        position: relative;
+    }
+
+    .sa-gravity-char {
+        display: inline-block;
+        opacity: 0;
+        animation: saGravityIn 0.5s ease forwards;
+    }
+
+    .sa-gravity-exit .sa-gravity-char {
+        animation: saGravityOut 0.35s ease forwards;
+        animation-delay: 0ms !important;
+    }
+
+    // Flip Chars
+    &[data-style="flip-chars"] .sa-main-heading {
+        perspective: 500px;
+        position: relative;
+    }
+
+    .sa-flip-char {
+        display: inline-block;
+        opacity: 0;
+        animation: saFlipCharIn 0.45s ease forwards;
+    }
+
+    .sa-flip-exit .sa-flip-char {
+        animation: saFlipCharOut 0.32s ease forwards;
+        animation-delay: 0ms !important;
+    }
+
+    // Vortex
+    &[data-style="vortex"] .sa-main-heading {
+        position: relative;
+    }
+
+    .sa-vortex-char {
+        display: inline-block;
+    }
+
+    // Wave In
+    .sa-wave-char {
+        display: inline-block;
+        opacity: 0;
+        animation: saWaveChar 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+    }
+}
+
+// RTL overrides
+.rtl {
+    .sa-highlight-word::before {
+        transform-origin: right;
+    }
+
+    .sa-reveal-word,
+    .sa-reveal-rtl {
+        animation-name: saRevealInRtl;
+    }
+}
+
+@keyframes saRevealIn {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes saRevealInRtl {
+    from { clip-path: inset(0 0 0 100%); }
+    to   { clip-path: inset(0 0 0 0%); }
+}
+
+@keyframes saWordRotateIn {
+    from { transform: rotateX(-90deg); opacity: 0; }
+    to   { transform: rotateX(0deg); opacity: 1; }
+}
+
+@keyframes saWordRotateOut {
+    from { transform: rotateX(0deg); opacity: 1; }
+    to   { transform: rotateX(90deg); opacity: 0; }
+}
+
+// Distances are `em`, not px: the drop has to stay proportional to the type. A fixed 60px
+// is a whole extra line above a 24px heading and barely a nudge under a 120px one.
+@keyframes saGravityIn {
+    0%   { transform: translateY(-1.6em); opacity: 0; }
+    55%  { transform: translateY(0); opacity: 1; }
+    70%  { transform: translateY(0.2em); }
+    82%  { transform: translateY(-0.09em); }
+    91%  { transform: translateY(0.06em); }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes saGravityOut {
+    from { transform: translateY(0); opacity: 1; }
+    to   { transform: translateY(1.6em); opacity: 0; }
+}
+
+@keyframes saFlipCharIn {
+    from { transform: rotateY(-90deg); opacity: 0; }
+    to   { transform: rotateY(0deg); opacity: 1; }
+}
+
+@keyframes saFlipCharOut {
+    from { transform: rotateY(0deg); opacity: 1; }
+    to   { transform: rotateY(90deg); opacity: 0; }
+}
+
+@keyframes saWaveChar {
+    0%   { transform: translateY(0.45em); opacity: 0; }
+    40%  { transform: translateY(-0.3em); opacity: 1; }
+    65%  { transform: translateY(0.1em); }
+    82%  { transform: translateY(-0.05em); }
+    100% { transform: translateY(0); opacity: 1; }
+}

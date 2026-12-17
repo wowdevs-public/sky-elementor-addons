@@ -1,0 +1,522 @@
+@import url(../utils/variables.less);
+
+// Carousel — a few swiper bits, shared via the `sa-team-member` style handle.
+// The Team Member Carousel widget reuses this whole file (get_style_depends => sa-team-member).
+.sa-team-member-carousel {
+    .swiper-slide {
+        height: auto;
+    }
+
+    .sa-carousel-item {
+        height: 100%;
+    }
+
+    // Default image height. This selector is three classes deep, so a plain
+    // `height` here ties with the Image > Height control's own specificity and
+    // wins on source order — the control has to go through the variable instead.
+    .sa-team-member {
+        .sa-img-area {
+            height: var(--sa-team-member-img-height, 400px);
+        }
+    }
+}
+
+// Alter image hover — `sa-alter-img-yes` prefix class is on the widget wrapper
+// (team-member or team-member-carousel); hover is scoped per member so carousel
+// slides swap independently.
+.sa-alter-img-yes .sa-team-member:hover .sa-img-area img:nth-child(2) {
+    opacity: 1;
+    visibility: visible;
+    -webkit-transition: opacity .8s ease-in-out;
+    -moz-transition: opacity .8s ease-in-out;
+    transition: opacity .8s ease-in-out;
+}
+
+// Base
+.sa-team-member {
+    svg {
+        height: 1em;
+        width: 1em;
+        color: currentColor;
+    }
+
+    .sa-img-area {
+        display: inline-block;
+        // inline-block sits on the text baseline, so the line box leaves descender
+        // space under it — that was the few-pixel gap between the image and the
+        // content block in every style. `margin: 0` drops the UA figure margin.
+        vertical-align: bottom;
+        margin: 0;
+        position: relative;
+        -webkit-transform: translate(var(--sky-media-h-offset, 0), var(--sky-media-v-offset, 0)) rotate(var(--sky-media-rotate, 0));
+        transform: translate(var(--sky-media-h-offset, 0), var(--sky-media-v-offset, 0)) rotate(var(--sky-media-rotate, 0));
+        height: var(--sa-team-member-img-height, 270px);
+        width: 100%;
+        max-width: var(--sa-team-member-img-area-width);
+
+        a {
+            display: block;
+            height: 100%;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            vertical-align: bottom;
+            -o-object-fit: var(--sa-team-member-img-fit, cover);
+            object-fit: var(--sa-team-member-img-fit, cover);
+            object-position: var(--sa-team-member-img-position, top center);
+            transition: all 0.8s;
+
+            &:nth-child(2) {
+                position: absolute;
+                left: 0;
+                top: 0;
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+    }
+
+    .sa-content-area {
+        width: 100%;
+    }
+
+    // Whatever ends a content block has nothing under it, so its bottom margin is
+    // dead space — and every part below the name (job title, text, socials, button)
+    // is optional, so which element ends the block changes per member. The Bottom
+    // Spacing controls carry the matching `:not(:last-child)`; this clears the
+    // margin baked into the `sa-mb-*` utility classes in the markup.
+    .sa-content-area > *:last-child,
+    .sa-overlay-content > *:last-child,
+    .sa-overlay-area > *:last-child {
+        margin-bottom: 0;
+    }
+
+    .sa-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        &.sa-button--full {
+            display: flex;
+            width: 100%;
+        }
+
+        &.sa-button-icon-after {
+            flex-direction: row-reverse;
+        }
+
+        &.sa-button-icon-top {
+            flex-direction: column;
+        }
+
+        &.sa-button-icon-bottom {
+            flex-direction: column-reverse;
+        }
+
+        &:hover {
+            transition: 0.3s;
+        }
+    }
+
+    .sky-social-icons-wrapper ul {
+        list-style: none;
+        // `inline-flex`, not `flex` — the list stays inline-level so the Member
+        // Alignment control (which writes `text-align`) still positions it.
+        // 0.5rem is the value the removed `sa-me-2` class used to hard-code.
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sa-social-icons-gap, 0.5rem);
+    }
+
+    .sky-social-icons-wrapper li {
+        display: flex;
+    }
+
+    .sky-social-icons-wrapper a {
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        i,
+        svg {
+            width: 1em;
+            height: 1em;
+            flex: 0 0 auto;
+            position: relative;
+            display: block;
+            transition: all 0.5s ease 0s;
+            fill: currentColor;
+        }
+
+        i:before,
+        svg:before {
+            position: absolute;
+            left: 50%;
+            -webkit-transform: translateX(-50%);
+            -ms-transform: translateX(-50%);
+            transform: translateX(-50%);
+        }
+    }
+}
+
+// Default style — content follows image vertical offset
+.sa-team-member.style-default .sa-content-area {
+    margin-top: var(--sky-media-v-offset, 0);
+}
+
+// Ardent style
+.sa-team-member.style-ardent {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    .sa-img-area {
+        width: 100%;
+        display: block;
+    }
+
+    .sa-overlay-area {
+        position: absolute;
+        bottom: 0;
+        padding-bottom: 20px;
+        width: 100%;
+        height: auto;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 3%, rgba(0, 0, 0, .31) 50%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .sa-content-area,
+    .sa-text,
+    .sa-button {
+        transition: .3s ease-out;
+        transition-property: opacity, transform, filter, max-height;
+        transform: translateY(10px);
+    }
+
+    // Hidden until hover — text/button take the job title's slot on hover.
+    // `opacity: 0` alone left them in the layout, so the overlay box stayed as tall
+    // as its hovered state and the name/job floated above an empty band on every
+    // idle slide. Collapse the height too, and restore it on hover.
+    .sa-text,
+    .sa-button,
+    .sky-social-icons-wrapper {
+        max-height: 0;
+        overflow: hidden;
+    }
+
+    .sa-text,
+    .sa-button {
+        opacity: 0;
+    }
+
+    .sa-name,
+    .sa-job-title,
+    .sa-text {
+        color: #ffffff;
+    }
+
+    .sa-text {
+        margin-bottom: 0;
+    }
+
+    .sky-social-icons-wrapper {
+        z-index: 9;
+        transition: .3s ease-out;
+        transition-property: opacity, transform, filter, max-height, margin-top;
+        opacity: 0;
+        transform: translateY(100%);
+        // Idle margin stays 0 — with the row collapsed, 10px here would still
+        // show up as a stray band under the job title.
+        margin-top: 0;
+
+        a {
+            transition: all 0.5s ease 0s;
+            color: #ffffff;
+
+            &:hover {
+                color: #ddd;
+            }
+        }
+    }
+
+    &:hover {
+        .sa-content-area {
+            transform: translate(0, 0);
+        }
+
+        .sa-job-title {
+            opacity: 0;
+        }
+
+        // 20rem is a ceiling for the transition, not a real height — the boxes are
+        // `height: auto` and never come close to it.
+        .sa-text,
+        .sa-button,
+        .sky-social-icons-wrapper {
+            max-height: 20rem;
+        }
+
+        .sa-text {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .sa-button {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .sky-social-icons-wrapper {
+            opacity: 1;
+            transform: translate(0, 0);
+            margin-top: 10px;
+        }
+    }
+}
+
+// Folk + Folker — shared base
+.sa-team-member.style-folk,
+.sa-team-member.style-folker {
+    text-align: center;
+
+    .sa-overlay-wrapper {
+        position: relative;
+    }
+
+    .sa-overlay-area {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        opacity: 0;
+
+        .sa-overlay-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    .sa-text,
+    .sky-social-icons-wrapper,
+    .sa-button {
+        color: #fff;
+        transition: .5s ease-out;
+        transition-property: opacity, transform, filter;
+        transform: translateY(15px);
+    }
+
+    .sky-social-icons-wrapper a {
+        transition: all 0.5s ease 0s;
+        color: #fff;
+        background: @color-primary;
+        padding: 10px;
+        margin: 0.5em 0;
+
+        &:hover {
+            transform: translateY(-3px);
+            background: @color-secondary;
+        }
+    }
+
+    &:hover {
+
+        .sa-text,
+        .sky-social-icons-wrapper,
+        .sa-button {
+            transform: translateY(0);
+        }
+    }
+}
+
+// Folk style — overlay slides up
+.sa-team-member.style-folk {
+    .sa-overlay-area {
+        bottom: 0;
+        transition: .5s ease-out;
+    }
+
+    &:hover .sa-overlay-area {
+        opacity: 1;
+    }
+}
+
+// Folker style — overlay rotates in
+.sa-team-member.style-folker {
+    .sa-overlay-area {
+        top: 0;
+        left: 0;
+        padding-top: 45%;
+        transform: perspective(400px) rotateX(-90deg);
+        transform-origin: center top 0;
+        transition: all 0.5s ease 0s;
+    }
+
+    &:hover .sa-overlay-area {
+        opacity: 1;
+        transform: perspective(400px) rotateX(0deg);
+    }
+}
+
+// Slide style
+.sa-team-member.style-slide {
+    text-align: center;
+    position: relative;
+
+    // Same variable route as the carousel default — a plain `height` here is three
+    // classes deep and beat the Image > Height control.
+    .sa-img-area {
+        height: var(--sa-team-member-img-height, 400px);
+    }
+
+    .sa-overlay-area {
+        position: absolute;
+        background-color: rgba(0, 0, 0, 0.6);
+        transition: .8s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-transform: capitalize;
+        letter-spacing: 1.5px;
+        overflow: hidden;
+
+        &.top-to-bottom {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+        }
+
+        &.bottom-to-top {
+            top: 100%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        &.left-to-right {
+            top: 0;
+            left: 0;
+            right: 100%;
+            bottom: 0;
+        }
+
+        &.right-to-left {
+            top: 0;
+            left: 100%;
+            right: 0;
+            bottom: 0;
+        }
+    }
+
+    .sa-overlay-content {
+        opacity: 0;
+        transform: translateY(12px);
+        transition: opacity 0.35s ease-in, transform 0.35s ease-in;
+        transition-delay: 0.45s;
+    }
+
+    .sky-social-icons-wrapper a,
+    .sa-name,
+    .sa-job-title,
+    .sa-text {
+        transition: all 0.5s ease 0s;
+        color: #fff;
+    }
+
+    &:hover {
+        .sa-overlay-area {
+            &.top-to-bottom {
+                bottom: 0;
+            }
+
+            &.bottom-to-top {
+                top: 0;
+            }
+
+            &.left-to-right {
+                right: 0;
+            }
+
+            &.right-to-left {
+                left: 0;
+            }
+        }
+
+        .sa-overlay-content {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.4s;
+        }
+    }
+}
+
+// Mold style
+.sa-team-member.style-mold {
+    text-align: center;
+    overflow: hidden;
+
+    .sa-content-area {
+        background: @color-primary;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+
+        &:before {
+            content: "";
+            background-size: 200% auto;
+            background-color: @color-secondary;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            transition: .8s ease;
+            z-index: -1;
+        }
+    }
+
+    .sky-social-icons-wrapper a {
+        opacity: 0;
+        transition: all 0.5s ease 0s;
+        color: #fff;
+    }
+
+    .sa-name,
+    .sa-job-title {
+        transform: translateY(10px);
+    }
+
+    .sa-name,
+    .sa-job-title,
+    .sa-text {
+        transition: all 0.5s ease 0s;
+        color: #fff;
+    }
+
+    &:hover {
+        .sa-content-area:before {
+            top: 0;
+        }
+
+        .sky-social-icons-wrapper a {
+            opacity: 1;
+        }
+
+        .sa-name,
+        .sa-job-title {
+            transform: translateY(0);
+        }
+
+        .sa-img-area img {
+            -webkit-transform: scale(1.2);
+            -ms-transform: scale(1.2);
+            transform: scale(1.2);
+        }
+    }
+}

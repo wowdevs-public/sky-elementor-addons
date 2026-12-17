@@ -1,0 +1,657 @@
+@import url(../utils/variables.less);
+
+//
+// Video Player
+//
+// Plyr owns the player chrome. This file does two jobs and nothing else:
+//
+//   1. Styles the parts Plyr does not own — frame, lazy-load poster overlay,
+//      chapter list, sticky mini player.
+//   2. Re-asserts Plyr's own button and range values so theme / Elementor Kit
+//      global styles cannot bleed into the controls. See "Theme reset" below.
+//
+// All player *theming* still happens from PHP by writing --plyr-* custom
+// properties onto `.sa-video-player`. The reset re-declares Plyr's values using
+// those same variables, so it never blocks a style control.
+//
+
+// Below Elementor's mobile breakpoint a flex container's width becomes a
+// percentage (`@media (max-width: 767px) { .e-con.e-flex { --width: 100% } }`),
+// which leaves this widget's own box with an indefinite inline size while the
+// container works out how tall its items are. `.sa-vp-frame` has nothing but
+// `aspect-ratio` to size from, so it contributes zero, the widget settles at
+// `height: 0`, and the player paints straight over the content beneath it.
+// A definite width breaks that cycle. Kept at (0,1,0) on purpose: Elementor's
+// own Width control writes to `.elementor-element.elementor-element-<id>`, so
+// an author-set width still wins over this default.
+.elementor-widget-sky-video-player {
+    width: 100%;
+}
+
+.sa-video-player {
+    --sa-vp-sticky-width: 360px;
+    --sa-vp-sticky-offset: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    // Max Width is a variable shared with the chapter list below, because the list
+    // is the frame's *sibling*. Capping only the frame left the list running the
+    // full widget width under a narrower, centred player.
+    .sa-vp-frame {
+        position: relative;
+        width: 100%;
+        max-width: var(--sa-vp-max-width, none);
+        overflow: hidden;
+    }
+
+    .sa-vp-media {
+        display: block;
+        width: 100%;
+    }
+
+    // Keeps a self-hosted video on its own ratio before Plyr wraps it, and stops a
+    // theme forcing a height onto it.
+    video.sa-vp-media {
+        height: auto;
+    }
+
+    // …but not once Aspect Ratio is set. Plyr then wraps the video in
+    // `.plyr__video-wrapper--fixed-ratio`, which sizes the box and stretches the
+    // video into it with `height: 100%` — at (0,1,1), which the guard above
+    // out-specifies. The result was the video pinned to the top of the box at its
+    // own ratio with all the leftover space as one black band underneath, instead
+    // of letterboxing evenly. Re-assert at (0,3,1).
+    .plyr__video-wrapper--fixed-ratio video.sa-vp-media {
+        height: 100%;
+        // Shared with `.sa-vp-poster` — see the Fit control. `contain` is the UA
+        // default for <video>; naming it here keeps both surfaces on one variable.
+        object-fit: var(--sa-vp-fit, contain);
+    }
+
+    .plyr {
+        width: 100%;
+    }
+}
+
+//
+// Theme reset
+//
+// Plyr's controls are real <button> elements, so any global button styling lands
+// on them. Elementor's Kit emits `.elementor-kit-N button { … }` — specificity
+// (0,1,1) — which outranks Plyr's own `.plyr__control` (0,1,0), and the Kit
+// stylesheet loads after plugin CSS. Result: player buttons inherit the theme's
+// background, padding and radius, the bar overflows, and the progress track gets
+// squeezed to nothing because `.plyr__progress__container` has `min-width: 0`.
+//
+// Everything below is nested under `.sa-video-player`, which lifts it to (0,2,0)
+// and wins on specificity alone — no `!important` anywhere. Values mirror Plyr's
+// own declarations, variables included, so every Style-tab control still applies.
+//
+
+.sa-video-player {
+
+    .plyr__control {
+        width: auto;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        margin: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        border-radius: var(--plyr-control-radius, 4px);
+        padding: ~'calc(var(--plyr-control-spacing, 10px) * 0.7)';
+        color: inherit;
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+        letter-spacing: normal;
+        text-align: center;
+        text-decoration: none;
+        text-shadow: none;
+        text-transform: none;
+    }
+
+    // No `transform: none` here or above. It looks like sensible defence against
+    // themes that lift buttons on hover, but Plyr centres the big play button with
+    // `transform: translate(-50%, -50%)` at (0,1,0) — this block outranks it, so the
+    // reset would push the button off centre by half its own size. Guaranteed harm to
+    // stop a hypothetical one.
+    .plyr__control:hover,
+    .plyr__control:focus,
+    .plyr__control:active,
+    .plyr__control[aria-expanded='true'] {
+        box-shadow: none;
+    }
+
+    // The overlaid play button keeps its own background, sized off the spacing var.
+    // Deliberately kept at two classes: the Play Button style controls resolve
+    // higher through {{WRAPPER}} and must stay able to override this.
+    //
+    // `aspect-ratio` is what makes it a circle rather than an oval. `border-radius:
+    // 100%` only rounds whatever box it is given, and the box is text-sized in one
+    // axis and icon-sized in the other, so it comes out wider than tall.
+    .plyr__control--overlaid {
+        aspect-ratio: 1;
+        border-radius: 100%;
+        padding: ~'calc(var(--plyr-control-spacing, 10px) * 1.5)';
+        background: var(--plyr-video-control-background-hover, var(--plyr-color-main, #00b2ff));
+        color: var(--plyr-video-control-color, #fff);
+        // Re-asserted so a theme transforming buttons cannot decentre it either.
+        transform: translate(-50%, -50%);
+    }
+
+    // Menu rows are buttons too, and they need to fill the popup.
+    .plyr__menu__container .plyr__control {
+        width: 100%;
+        text-align: left;
+        border-radius: 0;
+        padding: ~'calc(var(--plyr-control-spacing, 10px) * 0.7 / 1.5) calc(var(--plyr-control-spacing, 10px) * 0.7 * 1.5)';
+        color: var(--plyr-menu-color, #4a5464);
+    }
+
+    // Keep the seek bar from collapsing when a theme widens the buttons anyway.
+    .plyr__controls .plyr__progress__container {
+        flex: 1;
+        min-width: 60px;
+    }
+
+    // Some themes restyle range inputs globally; Plyr draws its own track and thumb.
+    .plyr--full-ui input[type='range'] {
+        appearance: none;
+        -webkit-appearance: none;
+        margin: 0;
+        padding: 0;
+        min-width: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+}
+
+//
+// Lazy load overlay — the only thing painted until the visitor clicks.
+//
+
+.sa-vp-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    // Same variable Plyr letterboxes the video with, so the Letterbox Background
+    // control paints the poster's bars and the video's identically.
+    background-color: var(--plyr-video-background, #000);
+
+    // Tint layer. The Background group control paints this pseudo element, which
+    // keeps the tint independent of the filters applied to the poster itself.
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+}
+
+// The poster always fills its frame. It followed `--sa-vp-fit` so it could never
+// disagree with the video it hands over to, but that made a set cover photo letterbox
+// by default, and it only ever governed this one of the three surfaces the poster is
+// painted on — `.plyr__poster` below was on Plyr's hardcoded `contain` throughout.
+// Cropping a still costs nothing; cropping the video would throw picture away, so the
+// Fit control keeps `contain` and now governs the video alone. Consequence: with Fit
+// on Contain the picture shifts on first click, from a filled poster to a letterboxed
+// video. That is the tradeoff, not a regression to chase.
+//
+// Held at (0,2,0), NOT the bare `.sa-vp-poster`. Elementor's frontend stylesheet ships
+// `.elementor img { height: auto }` at (0,1,1), which outranks a single class and won —
+// and `height: auto` on an absolutely positioned REPLACED element with both `top` and
+// `bottom` set does not stretch it. Per CSS 2.1 §10.6.5 the intrinsic height wins and
+// `bottom` is ignored outright, so the poster drew at its own ratio pinned to the top of
+// the frame with the leftover height below it as a black band. `object-fit` could not
+// help: the box already matched the image's ratio, so there was nothing to fit.
+.sa-video-player .sa-vp-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+// Surface two: the poster Plyr paints once it is built, a background-image div rather
+// than an <img>. Vendor CSS pins it at `background-size: contain` (0,1,0) — held at
+// (0,2,0) here so it matches the overlay above without `!important`.
+.sa-video-player .plyr__poster {
+    background-size: cover;
+}
+
+// Deliberately a copy of `.plyr__control--overlaid` above, variables included: this
+// is the same button to a visitor, just drawn before Plyr exists, and one Play Button
+// style section drives both. Any value changed there has to be changed here too, or
+// the button visibly jumps the moment the player is built.
+//
+// Held at one class so every control in that section out-specifies it.
+.sa-vp-play {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    line-height: 1;
+    padding: ~'calc(var(--plyr-control-spacing, 10px) * 1.5)';
+    color: var(--plyr-video-control-color, @text-white);
+    background-color: var(--plyr-video-control-background-hover, var(--plyr-color-main, #00b2ff));
+    border-radius: 100%;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+
+    svg {
+        display: block;
+        width: var(--plyr-control-icon-size, 18px);
+        height: var(--plyr-control-icon-size, 18px);
+        fill: currentColor;
+    }
+}
+
+// Until Plyr is built there is nothing inside the frame with height, so the frame
+// carries the ratio itself and the overlay has a box to fill. Plyr takes over once
+// it is constructed, which is exactly when this rule stops applying.
+.sa-video-player.sa-vp-lazy .sa-vp-frame {
+    aspect-ratio: var(--sa-vp-ratio, ~'16 / 9');
+}
+
+// Plyr has been built — the overlay has done its job.
+.sa-video-player:not(.sa-vp-lazy) .sa-vp-overlay {
+    display: none;
+}
+
+//
+// Segmented progress bar
+//
+// A block per chapter laid over Plyr's own track. The layer never takes pointer
+// events — Plyr's range input (z-index 2) still owns seeking and keyboard control,
+// so this is decoration only and cannot break playback.
+//
+
+.sa-video-player {
+    --sa-vp-seg-gap: 2px;
+    --sa-vp-seg-radius: 2px;
+    --sa-vp-seg-hover-scale: 1.8;
+    --sa-vp-seg-track: rgba(255, 255, 255, 0.25);
+}
+
+.sa-vp-segments {
+    position: absolute;
+    top: 50%;
+    left: ~'calc(var(--plyr-range-thumb-height, 13px) * -0.5)';
+    z-index: 1;
+    display: flex;
+    width: ~'calc(100% + var(--plyr-range-thumb-height, 13px))';
+    height: var(--plyr-range-track-height, 5px);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.sa-vp-segment {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--sa-vp-seg-track);
+    border-radius: var(--sa-vp-seg-radius);
+    transition: height 0.15s ease, transform 0.15s ease;
+
+    + .sa-vp-segment {
+        margin-left: var(--sa-vp-seg-gap);
+    }
+
+    &.sa-hover {
+        height: ~'calc(100% * var(--sa-vp-seg-hover-scale))';
+    }
+}
+
+.sa-vp-segment-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: var(--sa-vp-seg-fill, var(--plyr-color-main, #00b2ff));
+}
+
+// Plyr's own track would show through the gaps, so it is hidden while segments run.
+.sa-vp-has-segments .plyr__progress input[type='range'] {
+    color: transparent;
+}
+
+.sa-vp-has-segments .plyr__progress__buffer {
+    opacity: 0.35;
+}
+
+//
+// Seek-bar hover layer — frame preview + chapter name
+//
+// One positioned column holds both, so they never have to be stacked by hand. It
+// sits above Plyr's own time tooltip, the way YouTube stacks preview / chapter /
+// time.
+//
+
+.sa-vp-hover {
+    position: absolute;
+    bottom: ~'calc(100% + var(--plyr-control-spacing, 10px) * 2)';
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+
+    &.sa-visible {
+        opacity: 1;
+    }
+}
+
+// The frame arrives asynchronously — until the first one decodes there is nothing
+// to show, and an empty box would read as broken.
+.sa-vp-preview {
+    display: none;
+    width: var(--sa-vp-preview-width, 160px);
+    aspect-ratio: var(--sa-vp-ratio, ~'16 / 9');
+    object-fit: cover;
+    background-color: #000;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.sa-vp-hover.sa-has-frame .sa-vp-preview {
+    display: block;
+}
+
+.sa-vp-seg-tip {
+    padding: 4px 8px;
+    font-size: var(--plyr-font-size-small, 13px);
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--plyr-tooltip-color, #4a5464);
+    background-color: var(--plyr-tooltip-background, rgba(255, 255, 255, 0.9));
+    border-radius: var(--plyr-tooltip-radius, 5px);
+    box-shadow: var(--plyr-tooltip-shadow, 0 1px 2px rgba(0, 0, 0, 0.15));
+
+    &:empty {
+        display: none;
+    }
+}
+
+//
+// Chapter title overlay on the video
+//
+// Visibility rides on Plyr's own `plyr--hide-controls`, so it appears and fades
+// exactly with the control bar — no timers, no extra state.
+//
+
+.sa-vp-chapter-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    padding: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+
+    > span {
+        padding: 6px 12px;
+        color: @text-white;
+        background-color: rgba(0, 0, 0, 0.55);
+        border-radius: 4px;
+    }
+
+    &:empty {
+        display: none;
+    }
+}
+
+.sa-video-player .plyr:not(.plyr--hide-controls) ~ .sa-vp-chapter-overlay,
+.sa-video-player .plyr--stopped ~ .sa-vp-chapter-overlay,
+.sa-video-player .sa-vp-chapter-overlay--always {
+    opacity: 1;
+}
+
+//
+// Chapters
+//
+
+.sa-vp-chapters {
+    --sa-vp-thumb-width: 120px;
+
+    width: 100%;
+    // Same cap as `.sa-vp-frame`, so the list never runs wider than the player.
+    max-width: var(--sa-vp-max-width, none);
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    gap: 8px;
+}
+
+.sa-vp-chapter {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+}
+
+.sa-vp-chapter-body {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 10px;
+    min-width: 0;
+}
+
+.sa-vp-chapter-time {
+    flex: 0 0 auto;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.75;
+}
+
+.sa-vp-chapter-label {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sa-vp-chapter-thumb {
+    position: relative;
+    flex: 0 0 auto;
+    display: block;
+    width: var(--sa-vp-thumb-width);
+    aspect-ratio: var(--sa-vp-ratio, ~'16 / 9');
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.08);
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    // A captured frame arrives after paint — fade it in rather than popping.
+    &.sa-captured img {
+        animation: sa-vp-thumb-in 0.35s ease both;
+    }
+}
+
+@keyframes sa-vp-thumb-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+// Per-chapter progress: a hairline across the bottom of each item, driven by the
+// --sa-vp-chapter-progress custom property the JS writes on every timeupdate.
+.sa-vp-chapters--fill .sa-vp-chapter::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--sa-vp-chapter-progress, 0%);
+    height: 3px;
+    background-color: var(--sa-vp-chapter-fill, var(--plyr-color-main, #00b2ff));
+    transition: width 0.2s linear;
+}
+
+//
+// Chapter layouts — one markup tree, three CSS modes
+//
+
+.sa-vp-chapters--list {
+    display: flex;
+    flex-direction: column;
+}
+
+.sa-vp-chapters--rail {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+
+    .sa-vp-chapter {
+        flex: 0 0 auto;
+        flex-direction: column;
+        width: var(--sa-vp-thumb-width);
+    }
+
+    .sa-vp-chapter-body {
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+.sa-vp-chapters--grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    .sa-vp-chapter {
+        flex-direction: column;
+    }
+
+    .sa-vp-chapter-body {
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+// In rail and grid the thumbnail spans the card rather than sitting beside the text.
+.sa-vp-chapters--rail,
+.sa-vp-chapters--grid {
+    .sa-vp-chapter-thumb {
+        width: 100%;
+    }
+}
+
+//
+// Sticky mini player
+//
+
+.sa-video-player.sa-vp-is-sticky {
+    .sa-vp-frame {
+        position: fixed;
+        z-index: 999;
+        width: var(--sa-vp-sticky-width);
+        max-width: ~'calc(100vw - (var(--sa-vp-sticky-offset) * 2))';
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sa-vp-close {
+        display: flex;
+    }
+}
+
+// `rtl:ignore` on all four: the author picked a literal corner from a Left/Right
+// picker, so it must stay that corner on an RTL site. rtlcss would otherwise swap
+// "Bottom Left" to the bottom-right, which reads as a bug rather than a courtesy.
+/*! rtl:ignore */
+.sa-vp-sticky-top-left.sa-vp-is-sticky .sa-vp-frame {
+    top: var(--sa-vp-sticky-offset);
+    left: var(--sa-vp-sticky-offset);
+}
+
+/*! rtl:ignore */
+.sa-vp-sticky-top-right.sa-vp-is-sticky .sa-vp-frame {
+    top: var(--sa-vp-sticky-offset);
+    right: var(--sa-vp-sticky-offset);
+}
+
+/*! rtl:ignore */
+.sa-vp-sticky-bottom-left.sa-vp-is-sticky .sa-vp-frame {
+    bottom: var(--sa-vp-sticky-offset);
+    left: var(--sa-vp-sticky-offset);
+}
+
+/*! rtl:ignore */
+.sa-vp-sticky-bottom-right.sa-vp-is-sticky .sa-vp-frame {
+    bottom: var(--sa-vp-sticky-offset);
+    right: var(--sa-vp-sticky-offset);
+}
+
+// Only meaningful while the player is stuck — hidden the rest of the time.
+// Nested so it outranks the same global button styles the Plyr reset deals with.
+.sa-video-player .sa-vp-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 3;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    color: @text-white;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+//
+// Editor-only placeholder shown when no source is set yet.
+//
+
+.sa-vp-notice {
+    padding: 20px;
+    text-align: center;
+    color: @text-sub-title;
+    background-color: #f1f2f4;
+    border: 1px dashed #d5d8dc;
+}

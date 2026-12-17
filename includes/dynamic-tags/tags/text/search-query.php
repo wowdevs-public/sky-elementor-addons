@@ -34,6 +34,7 @@ class Dynamic_Tag_Search_Query extends \Elementor\Core\DynamicTags\Tag {
 	}
 
 	public function render(): void {
-		echo esc_html( $this->apply_word_limit( get_search_query() ) );
+		// Visitor input: encode [ ] so do_shortcode() on the_content cannot run it.
+		echo $this->neutralize_shortcodes( esc_html( $this->apply_word_limit( get_search_query() ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped with esc_html() first.
 	}
 }

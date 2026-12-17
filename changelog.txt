@@ -1,6 +1,92 @@
+= 4.4.0 [17th December 2026] =
+
+* Fixed: Unauthenticated shortcode execution via comment name & text (Post Comments) (Thanks to Santh)
+* Fixed: Earlier shortcode fixes could be bypassed (Request Parameter, Search Query & Archive Title dynamic tags)
+* Fixed: Shortcodes in user profile fields could run (User Info, User Meta, Post Author, Archive & ACF Text tags)
+* Fixed: Comments of a private post could be shown through a custom post ID (Post Comments)
+* Added: AJAX category & custom taxonomy filter tabs with AJAX pagination (Loop Grid) (Thanks to Namneesh Bharti)
+* Added: Filter default tab, hide "All", post counts, top-level only, no-results text and shareable tab URL (Loop Grid)
+* Added: Filter "+N more" toggle with per-device visible tab limit, auto-applied on mobile (Loop Grid)
+* Added: CAPTCHA settings (Turnstile / reCAPTCHA v3) can now protect Form Builder forms (Pro)
+* Fixed: Switcher Bar background & border stretched full width instead of wrapping the buttons (Content Switcher)
+* Fixed: Filled and Font Awesome arrow icons were invisible (Momentum Slider)
+* Improved: License page shows when the license is set in wp-config.php (Pro)
+* Added: Mega menu templates are now free (Nav Menu)
+* Added: Show Content, gradient Direction and reveal CSS Selector are now free (Panel Slider & 2 extensions)
+* Added: Switch to start or stop sharing usage data, off by default (Sky Addons > Advanced > Privacy)
+* Removed: Twitter / X key fields from API Settings, no widget used them
+* Removed: Dashboard news widget, deactivation survey and the old data collection notice
+* Fixed: Inserting a template no longer passes other plugins' request data, such as a license key, to our server
+* Fixed: Table was shown as a Pro widget in the dashboard, it is free
+* Fixed: Duplicator now checks the permission for the exact post it copies
+* Fixed: SVG upload now also needs the unfiltered_html permission (SVG Support)
+* Improved: Vimeo thumbnails come from Vimeo itself (Video Player & Glory Slider)
+* Improved: Dashboard icon styles load on the Sky Addons screen only
+* Fixed: Starter Sites now also checks the theme and plugin permissions of the user
+* Fixed: Floating Effects and Grid Canvas always close their output buffer
+* Improved: Data from the template library, remote tables and changelogs is sanitized before it is saved
+* Improved: Sale banner shows on the Sky Addons screen only
+* Improved: Updated anime.js, Typed.js, Popper, Tippy.js, Plyr and 5 more libraries to current versions
+
+= 4.3.3 [7th December 2026] =
+
+* Added: Form Entries tab in the dashboard to filter, read, export & resend form submissions (Pro)
+* Added: Floating Effects now works on Elementor V4 (atomic) widgets
+* Fixed: Elementor V4 styles missing in Loop Grid, Loop Carousel, Tabs & Theme Builder (Thanks to Namneesh Bharti)
+* Fixed: PHP warning from Floating Effects on Elementor V4 (atomic) elements
+* Fixed: Page crash when two templates show each other in a loop (e.g. Loop Grid template A → B → A)
+
+= 4.3.2 [1st December 2026] =
+
+* Fixed: Unauthenticated shortcode execution via Archive Title dynamic tag on search pages (Thanks to Booganteng)
+* Fixed: Contributor+ stored XSS via element ID in Animated Gradient Background (Thanks to Santh)
+* Fixed: Contributors could read user emails via User URL, Post Author & ACF dynamic tags (Thanks to Pham Cong Lap)
+* Fixed: Contributors could list non-public post types (e.g. coupons) in post widgets (Thanks to AndrewN)
+* Fixed: Contributor+ stored XSS via element ID in Image Compare entry animation
+* Fixed: Visitors could read ACF repeater rows of private posts via preview_id (Accordion, Slider & 2 more)
+* Fixed: Contributors could read draft or private posts, products & terms via dynamic tags with a selected ID
+* Improved: Dynamic tags no longer read protected meta keys unless the user may edit that item
+
+= 4.3.1 [26th November 2026] =
+
+* Fixed: Unauthenticated shortcode execution via Request Parameter & Search Query dynamic tags (Thanks to Santh)
+* Fixed: Contributors could read any user's email & user meta via User Info & User Meta tags (Thanks to Pham Cong Lap)
+* Fixed: Post Custom Field dynamic tag could read custom fields of posts the user is not allowed to read
+
+= 4.3.0 [16th November 2026] =
+
+* Added: [Starter Sites](https://skyaddons.com/website-templates/): import one of 47 ready websites in one click
+* Added: Starter Sites search by business type (dentist, plumber, salon) and filter by group, with live preview
+* Added: Remove this import puts your site back as it was, pages you edited are kept unless you choose otherwise
+* Improved: Starter Sites import keeps going on slow hosts and never leaves duplicate pages behind
+* Fixed: Authenticated (Contributor+) SSRF in Template Library import (Thanks to Phuwanai Yunchalat)
+* Fixed: Loop Grid, Loop Carousel & Nav Menu could show unpublished templates to users not allowed to read them
+* Fixed: Search & Select controls listing non-public post types to users who cannot edit them
+* Fixed: Authors could not duplicate their own posts (Duplicator)
+
+= 4.2.0 [14th November 2026] =
+
+* Added: [Nav Menu](https://skyaddons.com/elementor/nav-menu-widget/) widget is now free (Mega Menu remains a Pro feature)
+* Fixed: Theme Builder Single & Archive templates for different post types overriding each other (Thanks to George)
+
+= 4.1.1 [12th October 2026] =
+
+* Fixed: Site crash on sites with many users caused by User Avatar dynamic tag (Thanks to Abdelhadi Touil)
+* Fixed: Search & Select controls running unlimited queries when loading saved selections
+* Improved: Lighter term queries in Search & Select controls & Product Term Archive URL dynamic tag
+* Fixed: Fatal error when saving pages with WPML active (Loop Grid, Loop Carousel, Table) (Thanks to Lucas)
+* Fixed: WPML translations corrupting repeater data (Team Member, Social Icons, Advanced Slider, Table)
+* Improved: WPML translation support for 21 more widgets
+
+= 4.1.0 [7th October 2026] =
+
+* Added: [Loop Grid](https://skyaddons.com/elementor/loop-grid-widget/) & [Loop Carousel](https://skyaddons.com/elementor/loop-carousel-widget/) widgets are now free
+* Fixed: PHP 8 fatal error when using an uploaded SVG icon in Social Icons & Stellar Slider widgets (Thanks to Ali)
+* Fixed: Theme Builder "Applies To" dropdown not showing custom post types like WooCommerce Products (Thanks to Marilisa)
+
 = 4.0.0 [15th September 2026] =
 
-* Added: Dynamic Content Feature (Build Anything)
+* Added: [Dynamic Tags](https://skyaddons.com/docs/sky-addons/dynamic-content/dynamic-tags/) Feature (Build Anything)
 * Added: [Advanced Table](https://skyaddons.com/elementor/table-widget/) widget
 * Added: [Fancy Testimonial](https://skyaddons.com/elementor/testimonial-widget/) widget
 * Added: Advanced [Tilt Effect](https://skyaddons.com/elementor/tilt-effect-extension/) Extension

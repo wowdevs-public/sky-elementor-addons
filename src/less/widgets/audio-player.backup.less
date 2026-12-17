@@ -1,0 +1,786 @@
+// ── Audio Player ──────────────────────────────────────────────────────────────
+// Structure: CSS vars → shared base → shared layout groups → style blocks → animations
+// Per-style blocks only: set CSS vars + unique structural/visual overrides.
+
+.sa-audio-player {
+
+    // ── CSS custom properties ─────────────────────────────────────────────────
+    // Defaults match Modern Card. Each style overrides only what changes.
+
+    --sa-accent:     #6366f1;            // progress fill, slider thumb
+    --sa-track:      #f3f4f6;            // progress bar bg, slider track bg
+    --sa-btn-bg:     #6366f1;            // play/pause background
+    --sa-btn-h:      #4f46e5;            // play/pause hover background
+    --sa-btn-color:  #fff;               // play/pause icon color
+    --sa-btn-radius: 50%;                // play/pause corner shape
+    --sa-btn-size:   44px;               // play/pause width & height
+    --sa-icon-size:  20px;               // SVG icon size
+    --sa-time-color: #c4c9d4;            // time display text
+    --sa-vol-color:  #d1d5db;            // volume icon color
+
+    width: 100%;
+    position: relative;
+    font-family: inherit;
+
+    audio { display: none !important; }
+
+    // ── Shared structure ───────────────────────────────────────────────────────
+
+    .sa-audio-card {
+        position: relative;
+        overflow: hidden; // clips border-radius; glass overrides to visible
+    }
+
+    .sa-audio-cover {
+        flex-shrink: 0;
+        overflow: hidden;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .sa-audio-right {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sa-audio-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sa-audio-title {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sa-audio-artist {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sa-audio-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    // ── Play/pause — size, color and shape driven entirely by CSS vars ─────────
+
+    .sa-btn-play-pause {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        flex-shrink: 0;
+        transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+
+        width:         var(--sa-btn-size);
+        height:        var(--sa-btn-size);
+        background:    var(--sa-btn-bg);
+        color:         var(--sa-btn-color);
+        border-radius: var(--sa-btn-radius);
+
+        svg {
+            display: block;
+            pointer-events: none;
+            width:  var(--sa-icon-size);
+            height: var(--sa-icon-size);
+        }
+
+        .sa-icon-pause { display: none; }
+
+        &:hover  { background: var(--sa-btn-h); }
+        &:active { transform: scale(0.93) !important; }
+    }
+
+    // ── Progress — color driven by CSS vars ───────────────────────────────────
+
+    .sa-audio-progress {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .sa-progress-bar {
+        width: 100%;
+        height: 4px;
+        border-radius: 2px;
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+        background: var(--sa-track);
+    }
+
+    .sa-progress-fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 0%;
+        border-radius: 2px;
+        transition: width 0.1s linear;
+        background: var(--sa-accent);
+    }
+
+    // ── Time — color driven by CSS vars ───────────────────────────────────────
+
+    .sa-time-wrap {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 11px;
+        font-family: monospace;
+        line-height: 1;
+        color: var(--sa-time-color);
+    }
+
+    .sa-time-sep { opacity: 0.4; }
+
+    // ── Volume — color driven by CSS vars ─────────────────────────────────────
+
+    .sa-audio-volume {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+    }
+
+    .sa-volume-icon {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        color: var(--sa-vol-color);
+    }
+
+    .sa-volume-slider {
+        width: 68px;
+        height: 4px;
+        -webkit-appearance: none;
+        appearance: none;
+        border-radius: 2px;
+        outline: none;
+        cursor: pointer;
+        background: var(--sa-track);
+
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            cursor: pointer;
+            background: var(--sa-accent);
+        }
+
+        &::-moz-range-thumb {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            background: var(--sa-accent);
+        }
+    }
+
+    // ── Shared layout group: vertical centered card ────────────────────────────
+    // radial and glass share flex-column + centered padding
+
+    &.sa-audio-style-radial,
+    &.sa-audio-style-glass {
+        .sa-audio-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            padding: 28px 22px;
+            text-align: center;
+        }
+
+        .sa-audio-info     { gap: 4px; align-items: center; width: 100%; }
+        .sa-audio-controls { width: 100%; }
+    }
+
+    // ── Playing state ─────────────────────────────────────────────────────────
+
+    &.sa-is-playing {
+        .sa-btn-play-pause {
+            .sa-icon-play  { display: none; }
+            .sa-icon-pause { display: block; }
+        }
+
+        &.sa-audio-style-vinyl .sa-vinyl-record {
+            animation: sa-spin 3s linear infinite;
+        }
+
+        &.sa-audio-style-cassette {
+            .sa-spool-inner           { animation: sa-spin 2s linear infinite; }
+            .sa-cassette-title-scroll { animation: sa-marquee 10s linear infinite; }
+        }
+
+        &.sa-audio-style-wave .sa-wave-bar {
+            animation-play-state: running;
+        }
+    }
+
+    // ── 1. Modern Card ────────────────────────────────────────────────────────
+    // Vars: all defaults apply except btn-size
+
+    &.sa-audio-style-default {
+        --sa-btn-size: 48px;
+
+        .sa-audio-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.09);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 14px 40px rgba(0,0,0,0.13);
+            }
+        }
+
+        .sa-audio-cover {
+            width: 88px;
+            height: 88px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+        }
+
+        .sa-audio-right { gap: 10px; }
+        .sa-audio-info  { gap: 3px; }
+
+        .sa-audio-title  { font-size: 16px; color: #111827; }
+        .sa-audio-artist { font-size: 13px; color: #9ca3af; }
+
+        .sa-btn-play-pause {
+            box-shadow: 0 4px 14px rgba(99,102,241,0.4);
+            &:hover { transform: scale(1.07); }
+        }
+
+        .sa-progress-bar { height: 5px; }
+    }
+
+    // ── 2. Cinematic Banner ───────────────────────────────────────────────────
+    // Dark navy, flush cover, amber accent
+
+    &.sa-audio-style-card {
+        --sa-accent:     #f59e0b;
+        --sa-track:      #1e293b;
+        --sa-btn-bg:     #f59e0b;
+        --sa-btn-h:      #d97706;
+        --sa-btn-color:  #0f172a;
+        --sa-btn-radius: 10px;
+        --sa-btn-size:   38px;
+        --sa-icon-size:  17px;
+        --sa-time-color: #475569;
+        --sa-vol-color:  #475569;
+
+        .sa-audio-card {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            min-height: 110px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .sa-audio-cover {
+            width: 110px;
+            flex-shrink: 0;
+            border-radius: 0;
+        }
+
+        .sa-audio-right {
+            padding: 16px 20px;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .sa-audio-info  { gap: 3px; }
+
+        .sa-audio-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        .sa-audio-artist {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+        }
+
+        .sa-progress-bar { height: 3px; }
+    }
+
+    // ── 3. Minimal Strip ──────────────────────────────────────────────────────
+    // Inverted button: light bg, accent icon
+
+    &.sa-audio-style-minimal {
+        --sa-btn-bg:     #f3f4f6;
+        --sa-btn-h:      #e0e7ff;
+        --sa-btn-color:  #6366f1;
+        --sa-btn-radius: 8px;
+        --sa-btn-size:   34px;
+        --sa-icon-size:  15px;
+
+        .sa-audio-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 8px 4px;
+        }
+
+        .sa-audio-title    { font-size: 13px; color: #374151; flex-shrink: 0; max-width: 150px; }
+        .sa-audio-controls { flex: 1; }
+    }
+
+    // ── 4. Vinyl Record ───────────────────────────────────────────────────────
+
+    &.sa-audio-style-vinyl {
+        --sa-accent:     #f43f5e;
+        --sa-track:      rgba(255,255,255,0.1);
+        --sa-btn-bg:     #f43f5e;
+        --sa-btn-h:      #e11d48;
+        --sa-btn-size:   52px;
+        --sa-icon-size:  22px;
+        --sa-time-color: rgba(255,255,255,0.35);
+        --sa-vol-color:  rgba(255,255,255,0.35);
+
+        .sa-audio-card {
+            background: #111;
+            border-radius: 22px;
+            padding: 36px 24px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            box-shadow: 0 16px 52px rgba(0,0,0,0.55);
+        }
+
+        .sa-vinyl-record {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1c1c1c 0%, #0a0a0a 55%, #1a1a1a 100%);
+            position: relative;
+            flex-shrink: 0;
+            box-shadow: 0 12px 44px rgba(0,0,0,0.7);
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 5px;
+                border: 1px solid rgba(255,255,255,0.05);
+                border-radius: 50%;
+            }
+        }
+
+        .sa-vinyl-grooves {
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(
+                circle at center,
+                transparent 0px, transparent 3px,
+                rgba(255,255,255,0.025) 3px, rgba(255,255,255,0.025) 4px
+            );
+        }
+
+        .sa-vinyl-cover {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #111;
+            background: #333;
+            z-index: 2;
+
+            img { width: 100%; height: 100%; object-fit: cover; }
+        }
+
+        .sa-audio-info     { align-items: center; gap: 5px; }
+        .sa-audio-title    { font-size: 16px; color: #fff; }
+        .sa-audio-artist   { font-size: 13px; color: rgba(255,255,255,0.45); }
+        .sa-audio-controls { width: 100%; }
+
+        .sa-btn-play-pause {
+            box-shadow: 0 4px 16px rgba(244,63,94,0.45);
+            &:hover { transform: scale(1.07); }
+        }
+    }
+
+    // ── 5. Retro Cassette ─────────────────────────────────────────────────────
+    // accent (yellow) ≠ btn-bg (red) — the one style where they intentionally differ
+
+    &.sa-audio-style-cassette {
+        --sa-accent:     #facc15;
+        --sa-track:      rgba(255,255,255,0.1);
+        --sa-btn-bg:     #e11d48;
+        --sa-btn-h:      #be123c;
+        --sa-btn-radius: 5px;
+        --sa-icon-size:  16px;
+        --sa-time-color: rgba(255,255,255,0.35);
+        --sa-vol-color:  rgba(255,255,255,0.35);
+
+        .sa-audio-card {
+            background: #2b2b2b;
+            border: 3px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 18px;
+            max-width: 340px;
+            margin: 0 auto;
+            box-shadow: 0 8px 0 #1a1a1a, 0 16px 32px rgba(0,0,0,0.45);
+        }
+
+        .sa-cassette-body { margin-bottom: 16px; }
+
+        .sa-cassette-window {
+            background: #0d0d0d;
+            height: 80px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 16px;
+            border: 3px solid #383838;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sa-spool {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #1e1e1e;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 3px #303030;
+        }
+
+        .sa-spool-inner {
+            width: 26px;
+            height: 26px;
+            border: 3px dashed #555;
+            border-radius: 50%;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #666;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .sa-cassette-title-wrap {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .sa-cassette-title-scroll {
+            display: inline-block;
+            white-space: nowrap;
+            color: #ffcc00;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11px;
+            letter-spacing: 0.04em;
+        }
+
+        .sa-cassette-bottom-holes {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 20px 0;
+        }
+
+        .sa-cassette-hole {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #0d0d0d;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.9);
+        }
+
+        // non-square + physical press effect — override base size
+        .sa-btn-play-pause {
+            width: 40px;
+            height: 36px;
+            box-shadow: 0 4px 0 #9f1239;
+            &:active { transform: translateY(3px); box-shadow: 0 1px 0 #9f1239; }
+        }
+    }
+
+    // ── 6. Radial Ring ────────────────────────────────────────────────────────
+    // Vars: all defaults apply; only time color differs slightly
+
+    &.sa-audio-style-radial {
+        --sa-time-color: #d1d5db;
+
+        .sa-audio-card {
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 6px 26px rgba(0,0,0,0.08);
+        }
+
+        .sa-radial-ring-wrap {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sa-radial-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .sa-radial-track { stroke: #f3f4f6; }
+
+        .sa-radial-ring {
+            stroke: #6366f1;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.25s ease;
+        }
+
+        .sa-audio-cover {
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .sa-audio-title    { font-size: 15px; color: #111827; }
+        .sa-audio-artist   { font-size: 12px; color: #9ca3af; }
+        .sa-audio-controls { justify-content: center; }
+    }
+
+    // ── 7. Glassmorphism ──────────────────────────────────────────────────────
+    // overflow:visible required — overflow:hidden kills backdrop-filter
+
+    &.sa-audio-style-glass {
+        --sa-accent:     #fff;
+        --sa-track:      rgba(255,255,255,0.18);
+        --sa-btn-bg:     rgba(255,255,255,0.22);
+        --sa-btn-h:      rgba(255,255,255,0.36);
+        --sa-btn-size:   56px;
+        --sa-icon-size:  24px;
+        --sa-time-color: rgba(255,255,255,0.55);
+        --sa-vol-color:  rgba(255,255,255,0.6);
+
+        .sa-audio-card {
+            overflow: visible;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 24px;
+            box-shadow:
+                0 8px 40px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .sa-audio-cover {
+            width: 130px;
+            height: 130px;
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+            overflow: hidden;
+        }
+
+        .sa-audio-title  { font-size: 18px; color: #fff; }
+        .sa-audio-artist { font-size: 13px; color: rgba(255,255,255,0.7); }
+
+        .sa-btn-play-pause {
+            border: 1px solid rgba(255,255,255,0.4);
+            &:hover { transform: scale(1.06); }
+        }
+    }
+
+    // ── 8. Floating Pill ─────────────────────────────────────────────────────
+    // Inverted button (white bg, accent icon); progress is a bottom bar, not inline
+
+    &.sa-audio-style-compact {
+        --sa-btn-bg:     #fff;
+        --sa-btn-h:      #fff;
+        --sa-btn-color:  #6366f1;
+        --sa-btn-size:   32px;
+        --sa-icon-size:  14px;
+        --sa-time-color: rgba(255,255,255,0.75);
+
+        .sa-audio-card {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 50px;
+            padding: 8px 16px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 28px rgba(99,102,241,0.38);
+        }
+
+        .sa-audio-cover {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.28);
+            flex-shrink: 0;
+        }
+
+        .sa-audio-title {
+            flex: 1;
+            min-width: 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .sa-btn-play-pause {
+            flex-shrink: 0;
+            &:hover { transform: scale(1.1); }
+        }
+
+        .sa-time-wrap { flex-shrink: 0; gap: 2px; }
+
+        // progress runs as an absolute bottom bar instead of inline
+        .sa-compact-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 0 0 50px 50px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sa-progress-fill { background: rgba(255,255,255,0.9); }
+    }
+
+    // ── 9. Wave Bars ─────────────────────────────────────────────────────────
+
+    &.sa-audio-style-wave {
+        --sa-accent:     #38bdf8;
+        --sa-track:      rgba(56,189,248,0.14);
+        --sa-btn-bg:     #38bdf8;
+        --sa-btn-h:      #7dd3fc;
+        --sa-btn-color:  #0f172a;
+        --sa-btn-radius: 10px;
+        --sa-time-color: #475569;
+        --sa-vol-color:  rgba(56,189,248,0.55);
+
+        .sa-audio-card {
+            background: #0f172a;
+            border-radius: 18px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sa-audio-cover {
+            width: 90px;
+            height: 90px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .sa-audio-right { gap: 12px; }
+        .sa-audio-info  { gap: 3px; }
+
+        .sa-audio-title  { font-size: 15px; color: #f1f5f9; }
+        .sa-audio-artist { font-size: 13px; color: #64748b; }
+
+        .sa-wave-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 36px;
+        }
+
+        .sa-wave-bar {
+            flex: 1;
+            min-width: 3px;
+            background: #38bdf8;
+            border-radius: 2px 2px 0 0;
+            transform-origin: bottom;
+            animation: sa-wave-pulse 0.5s ease-in-out infinite alternate paused;
+        }
+
+        .sa-wave-bar:nth-child(1)  { height: 42%; animation-delay: 0.00s; }
+        .sa-wave-bar:nth-child(2)  { height: 72%; animation-delay: 0.08s; }
+        .sa-wave-bar:nth-child(3)  { height: 55%; animation-delay: 0.17s; }
+        .sa-wave-bar:nth-child(4)  { height: 88%; animation-delay: 0.04s; }
+        .sa-wave-bar:nth-child(5)  { height: 44%; animation-delay: 0.13s; }
+        .sa-wave-bar:nth-child(6)  { height: 78%; animation-delay: 0.25s; }
+        .sa-wave-bar:nth-child(7)  { height: 62%; animation-delay: 0.06s; }
+        .sa-wave-bar:nth-child(8)  { height: 33%; animation-delay: 0.21s; }
+        .sa-wave-bar:nth-child(9)  { height: 74%; animation-delay: 0.11s; }
+        .sa-wave-bar:nth-child(10) { height: 50%; animation-delay: 0.29s; }
+        .sa-wave-bar:nth-child(11) { height: 86%; animation-delay: 0.06s; }
+        .sa-wave-bar:nth-child(12) { height: 40%; animation-delay: 0.19s; }
+        .sa-wave-bar:nth-child(13) { height: 64%; animation-delay: 0.15s; }
+        .sa-wave-bar:nth-child(14) { height: 96%; animation-delay: 0.02s; }
+        .sa-wave-bar:nth-child(15) { height: 47%; animation-delay: 0.23s; }
+        .sa-wave-bar:nth-child(16) { height: 70%; animation-delay: 0.11s; }
+        .sa-wave-bar:nth-child(17) { height: 37%; animation-delay: 0.27s; }
+        .sa-wave-bar:nth-child(18) { height: 60%; animation-delay: 0.05s; }
+        .sa-wave-bar:nth-child(19) { height: 82%; animation-delay: 0.18s; }
+        .sa-wave-bar:nth-child(20) { height: 52%; animation-delay: 0.14s; }
+    }
+
+}
+
+// ── Animations ────────────────────────────────────────────────────────────────
+
+@keyframes sa-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes sa-wave-pulse {
+    from { transform: scaleY(0.25); }
+    to   { transform: scaleY(1); }
+}
+
+@keyframes sa-marquee {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(-200%); }
+}
